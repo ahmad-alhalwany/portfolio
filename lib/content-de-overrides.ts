@@ -3,16 +3,17 @@ import { Content, DeepPartial } from "@/lib/types";
 /** German overlays — merged onto English `content.json` when locale is `de`. */
 export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   hero: {
-    subtitle: "ahmad.dev / ki-anwendungen · Festanstellung",
-    title: "Hallo, ich bin Ahmad — AI Application Developer.",
+    subtitle: "",
+    title: "Ahmad Alhalwany",
     headlineLead: "",
     flipWords: [],
     headlineEnd: "",
-    availabilityBadge: "Offen für Festanstellungen",
-    description:
-      "Ich entwickle produktionsreife KI-Produkte end-to-end — ML-Modelle, LLM/RAG-Systeme und die Full-Stack-Apps darum herum.",
-    ctaLabel: "Projekte entdecken",
-    secondaryCtaLabel: "Einstellung? Kontakt",
+    availabilityBadge: "Offen für Festanstellungen in Deutschland",
+    description: "Full-Stack- & KI-Engineer — Python, FastAPI, Next.js, LLM-Agenten",
+    facts: "Arabisch (Muttersprache) · Englisch (B2) · Deutsch (B1)",
+    ctaLabel: "Lebenslauf herunterladen",
+    ctaLink: "/resume/ahmad-alhalwany-ai-de.pdf",
+    secondaryCtaLabel: "Kontakt",
     resumeLabel: "CV laden (EN)",
     resumeLabelDe: "Lebenslauf (DE)",
     resumeTagline: "CV · Englisch & Deutsch",
@@ -295,75 +296,12 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
   ],
   skillsSection: {
-    title: "Skills & Technologien, mit denen ich arbeite",
-    description:
-      "KI/ML und LLM-Systeme zuerst — dann Backend, Frontend und DevOps für produktionsreife KI-Anwendungen.",
+    title: "Skills",
+    description: "",
     categories: [
-      {
-        id: 1,
-        title: "KI / ML",
-        skills: [
-          { id: 1, name: "Machine Learning" },
-          { id: 2, name: "Deep Learning" },
-          { id: 3, name: "Computer Vision (OpenCV, Keras, CNNs, MobileNetV3)" },
-          { id: 4, name: "Grad-CAM (Explainable AI)" },
-          { id: 5, name: "NLP" },
-        ],
-      },
-      {
-        id: 2,
-        title: "Generative AI / LLMs",
-        skills: [
-          { id: 1, name: "LLM integration" },
-          { id: 2, name: "RAG (retrieval-augmented generation)" },
-          { id: 3, name: "Embeddings" },
-          { id: 4, name: "Prompt engineering" },
-          { id: 5, name: "Multi-provider LLM orchestration" },
-        ],
-      },
-      {
-        id: 3,
-        title: "Backend",
-        skills: [
-          { id: 1, name: "Python" },
-          { id: 2, name: "FastAPI" },
-          { id: 3, name: "Django" },
-          { id: 4, name: "REST APIs" },
-          { id: 5, name: "PostgreSQL" },
-        ],
-      },
-      {
-        id: 4,
-        title: "Frontend",
-        skills: [
-          { id: 1, name: "Next.js" },
-          { id: 2, name: "React" },
-          { id: 3, name: "TypeScript" },
-          { id: 4, name: "Tailwind CSS" },
-        ],
-      },
-      {
-        id: 5,
-        title: "DevOps",
-        skills: [
-          { id: 1, name: "Docker" },
-          { id: 2, name: "Linux" },
-          { id: 3, name: "Git" },
-          { id: 4, name: "CI/CD" },
-        ],
-      },
-      {
-        id: 6,
-        title: "Soft Skills",
-        skills: [
-          { id: 1, name: "Problemlösung" },
-          { id: 2, name: "Teamarbeit" },
-          { id: 3, name: "Anpassungsfähigkeit" },
-          { id: 4, name: "Projektmanagement" },
-          { id: 5, name: "Analytisches Denken" },
-          { id: 6, name: "Eigenverantwortung" },
-        ],
-      },
+      { id: 1, title: "Backend" },
+      { id: 2, title: "Frontend & Mobile" },
+      { id: 3, title: "KI & Infrastruktur" },
     ],
   },
   languagesSection: {

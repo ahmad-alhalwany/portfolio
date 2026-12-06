@@ -16,7 +16,7 @@ function navIdFromLink(link: string, key: string): string {
   if (key.startsWith("nav.cv")) return key === "nav.cvDe" ? "cv-de" : "cv-en";
   if (link.startsWith("#")) return link.slice(1);
   if (link === "/") return "home";
-  return "blog";
+  return link.split("/").filter(Boolean)[0] ?? "home";
 }
 
 const NAV_KEYS: {
@@ -26,16 +26,11 @@ const NAV_KEYS: {
   download?: boolean;
 }[] = [
   { key: "nav.home", link: "#home", primary: true },
-  { key: "nav.about", link: "#about" },
-  { key: "nav.skills", link: "#skills" },
-  { key: "nav.languages", link: "#languages" },
-  { key: "nav.services", link: "#services" },
   { key: "nav.projects", link: "#projects", primary: true },
-  { key: "nav.blog", link: "#blog", primary: true },
-  { key: "nav.education", link: "#education" },
   { key: "nav.experience", link: "#work", primary: true },
-  { key: "nav.approach", link: "#approach" },
+  { key: "nav.skills", link: "#skills" },
   { key: "nav.contact", link: "#contact", primary: true },
+  { key: "nav.blog", link: "/blog" },
   {
     key: "nav.cvEn",
     link: (resume) => resolveResumeUrl(getResumeEnUrl(resume)),

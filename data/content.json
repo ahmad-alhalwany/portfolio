@@ -1,29 +1,24 @@
 {
-  "contentVersion": 2,
+  "contentVersion": 3,
   "hero": {
-    "subtitle": "ahmad.dev / ai applications · open to hire",
-    "title": "Hi, I'm Ahmad — an AI Application Developer.",
+    "subtitle": "",
+    "title": "Ahmad Alhalwany",
     "headlineLead": "",
     "flipWords": [],
     "headlineEnd": "",
-    "availabilityBadge": "Open to full-time roles",
-    "skillChips": [
-      "RAG",
-      "LLM",
-      "Python",
-      "FastAPI",
-      "Next.js"
-    ],
-    "description": "I build production AI products end-to-end — ML models, LLM/RAG systems, and the full-stack apps around them.",
-    "ctaLabel": "Explore projects",
-    "ctaLink": "#projects",
-    "secondaryCtaLabel": "Hiring? Let's talk",
+    "availabilityBadge": "Open to full-time roles in Germany",
+    "skillChips": [],
+    "description": "Full-Stack & AI Engineer — Python, FastAPI, Next.js, LLM agents",
+    "ctaLabel": "Download CV",
+    "ctaLink": "/resume/ahmad-alhalwany-ai-en.pdf",
+    "secondaryCtaLabel": "Contact",
     "secondaryCtaLink": "#contact",
     "resumeUrl": "/resume/ahmad-alhalwany-ai-en.pdf",
     "resumeUrlDe": "/resume/ahmad-alhalwany-ai-de.pdf",
     "resumeLabel": "Download CV (EN)",
     "resumeLabelDe": "Lebenslauf (DE)",
-    "resumeTagline": "CV · English & German"
+    "resumeTagline": "CV · English & German",
+    "facts": "Arabic (native) · English (B2) · German (B1)"
   },
   "aboutSection": {
     "label": "profile.sys / decode",
@@ -218,7 +213,8 @@
         "The Critic is weaker on smaller fallback models.",
         "Competitor classification can be wrong.",
         "Cross-lingual retrieval similarity is lower than same-language."
-      ]
+      ],
+      "featured": true
     },
     {
       "id": 11,
@@ -277,7 +273,8 @@
         "Migrated hosting from AWS to Docker Compose on a Hetzner VPS behind Caddy for automatic HTTPS.",
         "One API backend serves both the Next.js web app and the Expo Android app.",
         "The demo video itself was recorded with a Playwright script using demo accounts."
-      ]
+      ],
+      "featured": true
     },
     {
       "id": 6,
@@ -423,7 +420,7 @@
           "label": "Embedded chat widget on this site"
         }
       ],
-      "featured": true
+      "featured": false
     },
     {
       "id": 8,
@@ -504,26 +501,148 @@
           "label": "UI screens in case study gallery"
         }
       ],
-      "featured": true
+      "featured": false
     },
     {
       "id": 7,
       "title": "Payment Transfer System",
       "des": "Full-stack multi-branch money transfer platform — SYP & USD, role-based dashboards, reports, profit tracking, PDF receipts, and bilingual AR/EN UI.",
       "img": "/project/pay-director-branches.png",
-      "iconLists": ["/next.svg", "/re.svg", "/ts.svg", "/tail.svg", "/s.svg", "/Axios.png", "/dockerName.svg", "/cloud.svg"],
+      "iconLists": [
+        "/next.svg",
+        "/re.svg",
+        "/ts.svg",
+        "/tail.svg",
+        "/s.svg",
+        "/Axios.png",
+        "/dockerName.svg",
+        "/cloud.svg"
+      ],
       "challenge": "Multi-branch transfers need RBAC, tax logic, and audit-ready reporting — not spreadsheets",
       "solution": "Production-grade Next.js + FastAPI + PostgreSQL with 3 role-specific dashboards",
       "liveDemoUrl": "https://payment-system-portfolio.vercel.app/money-transfer",
       "githubUrl": "https://github.com/ahmad-alhalwany/payment-system-portfolio",
-      "cards": [{"src": "/project/pay-landing.png"}, {"src": "/project/pay-login.png"}, {"src": "/project/pay-money-transfer-home.png"}, {"src": "/project/pay-new-transfer-form.png"}, {"src": "/project/pay-outgoing-transfers.png"}, {"src": "/project/pay-incoming-transfers.png"}, {"src": "/project/pay-receipt-pdf.png"}, {"src": "/project/pay-director-overview.png"}, {"src": "/project/pay-director-branches.png"}, {"src": "/project/pay-director-employees.png"}, {"src": "/project/pay-director-transactions.png"}, {"src": "/project/pay-director-reports-table.png"}, {"src": "/project/pay-director-reports-charts.png"}, {"src": "/project/pay-director-inventory.png"}, {"src": "/project/pay-director-inventory-table.png"}, {"src": "/project/pay-director-settings.png"}, {"src": "/project/pay-director-fund-history.png"}, {"src": "/project/pay-branch-dashboard.png"}, {"src": "/project/pay-branch-employees.png"}, {"src": "/project/pay-branch-reports.png"}, {"src": "/project/pay-branch-profits.png"}, {"src": "/project/pay-branch-profit-chart.png"}, {"src": "/project/pay-branch-settings.png"}, {"src": "/project/pay-employee-home.png"}, {"src": "/project/pay-employee-new-transfer.png"}, {"src": "/project/pay-employee-outgoing.png"}, {"src": "/project/pay-employee-incoming.png"}, {"src": "/project/pay-employee-search.png"}],
+      "cards": [
+        {
+          "src": "/project/pay-landing.png"
+        },
+        {
+          "src": "/project/pay-login.png"
+        },
+        {
+          "src": "/project/pay-money-transfer-home.png"
+        },
+        {
+          "src": "/project/pay-new-transfer-form.png"
+        },
+        {
+          "src": "/project/pay-outgoing-transfers.png"
+        },
+        {
+          "src": "/project/pay-incoming-transfers.png"
+        },
+        {
+          "src": "/project/pay-receipt-pdf.png"
+        },
+        {
+          "src": "/project/pay-director-overview.png"
+        },
+        {
+          "src": "/project/pay-director-branches.png"
+        },
+        {
+          "src": "/project/pay-director-employees.png"
+        },
+        {
+          "src": "/project/pay-director-transactions.png"
+        },
+        {
+          "src": "/project/pay-director-reports-table.png"
+        },
+        {
+          "src": "/project/pay-director-reports-charts.png"
+        },
+        {
+          "src": "/project/pay-director-inventory.png"
+        },
+        {
+          "src": "/project/pay-director-inventory-table.png"
+        },
+        {
+          "src": "/project/pay-director-settings.png"
+        },
+        {
+          "src": "/project/pay-director-fund-history.png"
+        },
+        {
+          "src": "/project/pay-branch-dashboard.png"
+        },
+        {
+          "src": "/project/pay-branch-employees.png"
+        },
+        {
+          "src": "/project/pay-branch-reports.png"
+        },
+        {
+          "src": "/project/pay-branch-profits.png"
+        },
+        {
+          "src": "/project/pay-branch-profit-chart.png"
+        },
+        {
+          "src": "/project/pay-branch-settings.png"
+        },
+        {
+          "src": "/project/pay-employee-home.png"
+        },
+        {
+          "src": "/project/pay-employee-new-transfer.png"
+        },
+        {
+          "src": "/project/pay-employee-outgoing.png"
+        },
+        {
+          "src": "/project/pay-employee-incoming.png"
+        },
+        {
+          "src": "/project/pay-employee-search.png"
+        }
+      ],
       "overview": "A portfolio-grade fintech demo that simulates a real multi-branch money transfer operation — handling outgoing and incoming transfers in Syrian pounds (SYP) and US dollars (USD). Three roles (Director, Branch Manager, Employee) each get scoped dashboards for branches, staff, transfers, tax/profit inventory, reports with charts, and PDF receipts — with full Arabic/English support and dark/light themes.",
       "challengeDetail": "Branch networks can't run on ad-hoc tools: directors need system-wide visibility and fund allocation, branch managers must see only their branch's employees, profits, and reports, and front-line employees need a fast path to create transfers, track status, and confirm incoming payments.",
       "solutionDetail": "Next.js 14 on Vercel talks to FastAPI on Render over HTTPS with JWT. PostgreSQL on Neon stores branches, users, transfers, and tax rates. Business logic lives in service layers with pytest coverage; the UI uses React Hook Form + Zod, Recharts for analytics, jsPDF for receipts, and a full i18n layer (AR/EN, RTL/LTR).",
-      "keyFeatures": ["3-role RBAC — Director, Branch Manager, Employee dashboards", "Transfer lifecycle — create, outgoing/incoming lists, status workflow, PDF receipts", "Multi-currency — SYP & USD with per-branch tax rates and profit formulas", "Security — JWT auth, bcrypt passwords, CORS allowlist, branch_id scoping", "i18n + theming — Arabic/English with RTL/LTR, dark/light mode", "CI/CD + deploy — GitHub Actions, Vercel frontend, Render API, Neon PostgreSQL"],
-      "outcomes": ["Live demo at payment-system-portfolio.vercel.app with one-click demo login", "28 UI screens — landing, 3 dashboards, transfers, reports, inventory, settings, receipts", "17+ backend test files — auth, transactions, reports, profits, branch scoping", "Production stack — Vercel + Render + Neon, not frontend-only mocks"],
-      "metrics": [{"id": "m1", "value": "3", "label": "Roles — Director, Manager, Employee"}, {"id": "m2", "value": "2", "label": "Currencies — SYP & USD"}, {"id": "m3", "value": "28", "label": "Documented UI screens"}],
-      "featured": false
+      "keyFeatures": [
+        "3-role RBAC — Director, Branch Manager, Employee dashboards",
+        "Transfer lifecycle — create, outgoing/incoming lists, status workflow, PDF receipts",
+        "Multi-currency — SYP & USD with per-branch tax rates and profit formulas",
+        "Security — JWT auth, bcrypt passwords, CORS allowlist, branch_id scoping",
+        "i18n + theming — Arabic/English with RTL/LTR, dark/light mode",
+        "CI/CD + deploy — GitHub Actions, Vercel frontend, Render API, Neon PostgreSQL"
+      ],
+      "outcomes": [
+        "Live demo at payment-system-portfolio.vercel.app with one-click demo login",
+        "28 UI screens — landing, 3 dashboards, transfers, reports, inventory, settings, receipts",
+        "17+ backend test files — auth, transactions, reports, profits, branch scoping",
+        "Production stack — Vercel + Render + Neon, not frontend-only mocks"
+      ],
+      "metrics": [
+        {
+          "id": "m1",
+          "value": "3",
+          "label": "Roles — Director, Manager, Employee"
+        },
+        {
+          "id": "m2",
+          "value": "2",
+          "label": "Currencies — SYP & USD"
+        },
+        {
+          "id": "m3",
+          "value": "28",
+          "label": "Documented UI screens"
+        }
+      ],
+      "featured": true
     },
     {
       "id": 1,
@@ -980,14 +1099,7 @@
       "kind": "degree",
       "featured": true,
       "timeline": [
-        "I started studying at university in 2017.",
-        "I graduated in 2023 with a degree in Information Technology and Artificial Intelligence.",
-        "ZAB-recognised in Germany."
-      ],
-      "projects": [
-        "Built an NLP based app to classify people's reactions to some emotional categories.",
-        "Built a self-driving car using Unity and Genetic Algorithm to study the effect of deep neural networks over the randomness of genetic algorithms.",
-        "Data Mining project to classify favorite songs."
+        "2017 – 2023 · ZAB-recognised in Germany."
       ]
     },
     {
@@ -1140,192 +1252,125 @@
     }
   ],
   "skillsSection": {
-    "title": "Skills & technologies I work with",
-    "description": "AI/ML and LLM systems first — then the backend, frontend, and DevOps stack I use to ship production AI applications.",
+    "title": "Skills",
+    "description": "",
     "categories": [
       {
         "id": 1,
-        "title": "AI / ML",
-        "skills": [
-          {
-            "id": 1,
-            "name": "Machine Learning",
-            "level": "Mid"
-          },
-          {
-            "id": 2,
-            "name": "Deep Learning",
-            "level": "Mid"
-          },
-          {
-            "id": 3,
-            "name": "Computer Vision (OpenCV, Keras, CNNs, MobileNetV3)",
-            "level": "Mid"
-          },
-          {
-            "id": 4,
-            "name": "Grad-CAM (Explainable AI)",
-            "level": "Mid"
-          },
-          {
-            "id": 5,
-            "name": "NLP",
-            "level": "Mid"
-          }
-        ]
-      },
-      {
-        "id": 2,
-        "title": "Generative AI / LLMs",
-        "skills": [
-          {
-            "id": 1,
-            "name": "LLM integration",
-            "level": "Mid"
-          },
-          {
-            "id": 2,
-            "name": "RAG (retrieval-augmented generation)",
-            "level": "Mid"
-          },
-          {
-            "id": 3,
-            "name": "Embeddings",
-            "level": "Mid"
-          },
-          {
-            "id": 4,
-            "name": "Prompt engineering",
-            "level": "Mid"
-          },
-          {
-            "id": 5,
-            "name": "Multi-provider LLM orchestration",
-            "level": "Mid"
-          }
-        ]
-      },
-      {
-        "id": 3,
         "title": "Backend",
         "skills": [
           {
             "id": 1,
             "name": "Python",
-            "level": "Senior"
+            "level": "Mid",
+            "display": "chip"
           },
           {
             "id": 2,
             "name": "FastAPI",
-            "level": "Mid"
+            "level": "Mid",
+            "display": "chip"
           },
           {
             "id": 3,
-            "name": "Django",
-            "level": "Mid"
+            "name": "Django / DRF",
+            "level": "Mid",
+            "display": "chip"
           },
           {
             "id": 4,
-            "name": "REST APIs",
-            "level": "Senior"
-          },
-          {
-            "id": 5,
             "name": "PostgreSQL",
-            "level": "Mid"
-          }
-        ]
-      },
-      {
-        "id": 4,
-        "title": "Frontend",
-        "skills": [
-          {
-            "id": 1,
-            "name": "Next.js",
-            "level": "Senior"
-          },
-          {
-            "id": 2,
-            "name": "React",
-            "level": "Senior"
-          },
-          {
-            "id": 3,
-            "name": "TypeScript",
-            "level": "Mid"
-          },
-          {
-            "id": 4,
-            "name": "Tailwind CSS",
-            "level": "Senior"
-          }
-        ]
-      },
-      {
-        "id": 5,
-        "title": "DevOps",
-        "skills": [
-          {
-            "id": 1,
-            "name": "Docker",
-            "level": "Mid"
-          },
-          {
-            "id": 2,
-            "name": "Linux",
-            "level": "Mid"
-          },
-          {
-            "id": 3,
-            "name": "Git",
-            "level": "Senior"
-          },
-          {
-            "id": 4,
-            "name": "CI/CD",
-            "level": "Mid"
-          }
-        ]
-      },
-      {
-        "id": 6,
-        "title": "Soft Skills",
-        "skills": [
-          {
-            "id": 1,
-            "name": "Problem solving",
-            "level": "Senior",
-            "display": "chip"
-          },
-          {
-            "id": 2,
-            "name": "Teamwork",
-            "level": "Senior",
-            "display": "chip"
-          },
-          {
-            "id": 3,
-            "name": "Adaptability",
-            "level": "Senior",
-            "display": "chip"
-          },
-          {
-            "id": 4,
-            "name": "Project management",
             "level": "Mid",
             "display": "chip"
           },
           {
             "id": 5,
-            "name": "Analytical thinking",
-            "level": "Senior",
+            "name": "Redis",
+            "level": "Mid",
             "display": "chip"
           },
           {
             "id": 6,
-            "name": "Ownership & self-reliance",
-            "level": "Senior",
+            "name": "REST & WebSocket APIs",
+            "level": "Mid",
+            "display": "chip"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Frontend & Mobile",
+        "skills": [
+          {
+            "id": 1,
+            "name": "Next.js",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 2,
+            "name": "React",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 3,
+            "name": "TypeScript",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 4,
+            "name": "Tailwind CSS",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 5,
+            "name": "React Native (Expo)",
+            "level": "Mid",
+            "display": "chip"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "AI & Infra",
+        "skills": [
+          {
+            "id": 1,
+            "name": "LLM agents (LangGraph)",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 2,
+            "name": "RAG (pgvector)",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 3,
+            "name": "ML / Computer Vision",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 4,
+            "name": "Docker",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 5,
+            "name": "GitHub Actions CI",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 6,
+            "name": "Linux",
+            "level": "Mid",
             "display": "chip"
           }
         ]
@@ -1708,24 +1753,9 @@
         "link": "https://github.com/ahmad-alhalwany"
       },
       {
-        "id": 2,
-        "img": "/twit.svg",
-        "link": "https://x.com/ahmad_alhalwany"
-      },
-      {
         "id": 3,
         "img": "/link.svg",
         "link": "https://www.linkedin.com/in/ahmad-alhalwany/"
-      },
-      {
-        "id": 4,
-        "img": "/insta.png",
-        "link": "https://www.instagram.com/ahmad_al_halwany/"
-      },
-      {
-        "id": 5,
-        "img": "/facebook.png",
-        "link": "https://www.facebook.com/ahmad.alhalwany123"
       }
     ]
   }

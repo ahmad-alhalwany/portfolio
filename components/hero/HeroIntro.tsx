@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { FaArrowRight, FaLocationArrow } from "react-icons/fa";
+import { FaArrowRight, FaDownload, FaLocationArrow } from "react-icons/fa";
 import { HeroSection } from "@/lib/types";
 import { FlipWords } from "@/components/ui/flip-words";
 import MagicButtons from "@/components/ui/Magic-buttons";
@@ -16,8 +16,6 @@ const DEFAULT_FLIP = [
   "hire-ready products",
 ];
 
-const DEFAULT_CHIPS = ["Python", "Next.js", "TypeScript", "Django"];
-
 type Props = {
   hero: HeroSection;
   className?: string;
@@ -27,19 +25,18 @@ export function HeroIntro({ hero, className }: Props) {
   const reduceMotion = useReducedMotion();
   const flipWords =
     hero.flipWords && hero.flipWords.length > 0 ? hero.flipWords : DEFAULT_FLIP;
-  const chips = hero.skillChips && hero.skillChips.length > 0 ? hero.skillChips : DEFAULT_CHIPS;
+  const chips = hero.skillChips ?? [];
+  const ctaIsFile = /\.pdf($|\?)/i.test(hero.ctaLink);
   const useFlip = Boolean(hero.headlineLead && hero.headlineEnd);
   const { t } = useLocale();
 
-  const enter = reduceMotion
-    ? { opacity: 1, x: 0, y: 0, scale: 1 }
-    : undefined;
+  const enter = reduceMotion ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined;
 
   return (
     <motion.div
       className={cn(
         "flex max-w-[89vw] flex-col items-center lg:max-w-[52vw] lg:items-start",
-        className
+        className,
       )}
       initial={reduceMotion ? false : { opacity: 0, x: -24 }}
       animate={enter ?? { opacity: 1, x: 0 }}
@@ -62,9 +59,11 @@ export function HeroIntro({ hero, className }: Props) {
         </motion.div>
       ) : null}
 
-      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.28em] text-violet-600/80 dark:text-cyan-400/70 sm:text-xs">
-        {hero.subtitle}
-      </p>
+      {hero.subtitle ? (
+        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.28em] text-violet-600/80 dark:text-cyan-400/70 sm:text-xs">
+          {hero.subtitle}
+        </p>
+      ) : null}
 
       <h1 className="text-center text-4xl font-bold leading-[1.08] tracking-tight text-page-fg sm:text-5xl md:text-6xl lg:text-left lg:text-[3.25rem] lg:leading-[1.05] xl:text-7xl dark:text-white">
         {useFlip ? (
@@ -76,7 +75,9 @@ export function HeroIntro({ hero, className }: Props) {
                 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl"
               />
             </span>
-            <span className="mt-1 block text-page-muted dark:text-slate-200">{hero.headlineEnd}</span>
+            <span className="mt-1 block text-page-muted dark:text-slate-200">
+              {hero.headlineEnd}
+            </span>
           </>
         ) : (
           <LegacyTitle title={hero.title} />
@@ -87,32 +88,43 @@ export function HeroIntro({ hero, className }: Props) {
         className="mt-5 max-w-xl text-center text-sm leading-relaxed text-page-muted md:text-lg lg:text-left lg:text-xl dark:text-slate-300"
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: reduceMotion ? 0 : 0.35, duration: reduceMotion ? 0 : 0.6 }}
+        transition={{
+          delay: reduceMotion ? 0 : 0.35,
+          duration: reduceMotion ? 0 : 0.6,
+        }}
       >
         {hero.description}
       </motion.p>
 
-      <motion.div
-        className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start"
-        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: reduceMotion ? 0 : 0.45 }}
-      >
-        {chips.map((chip, i) => (
-          <motion.span
-            key={chip}
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: reduceMotion ? 0 : 0.45 + i * 0.06 }}
-            className={cn(
-              "rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-wide shadow-sm backdrop-blur-sm sm:text-xs",
-              getHeroChipClass(chip)
-            )}
-          >
-            {chip}
-          </motion.span>
-        ))}
-      </motion.div>
+      {hero.facts ? (
+        <p className="mt-3 text-center text-sm text-page-muted lg:text-left dark:text-slate-400">
+          {hero.facts}
+        </p>
+      ) : null}
+
+      {chips.length > 0 ? (
+        <motion.div
+          className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start"
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: reduceMotion ? 0 : 0.45 }}
+        >
+          {chips.map((chip, i) => (
+            <motion.span
+              key={chip}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: reduceMotion ? 0 : 0.45 + i * 0.06 }}
+              className={cn(
+                "rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-wide shadow-sm backdrop-blur-sm sm:text-xs",
+                getHeroChipClass(chip),
+              )}
+            >
+              {chip}
+            </motion.span>
+          ))}
+        </motion.div>
+      ) : null}
 
       <motion.div
         className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
@@ -120,13 +132,13 @@ export function HeroIntro({ hero, className }: Props) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduceMotion ? 0 : 0.55 }}
       >
-        <Link href={hero.ctaLink}>
+        <a href={hero.ctaLink} {...(ctaIsFile ? { download: true } : {})}>
           <MagicButtons
             title={hero.ctaLabel}
             postion="right"
-            icon={<FaLocationArrow />}
+            icon={ctaIsFile ? <FaDownload /> : <FaLocationArrow />}
           />
-        </Link>
+        </a>
         {hero.secondaryCtaLabel && hero.secondaryCtaLink ? (
           <Link
             href={hero.secondaryCtaLink}
@@ -139,7 +151,9 @@ export function HeroIntro({ hero, className }: Props) {
       </motion.div>
 
       {reduceMotion ? (
-        <p className="mt-6 hidden font-mono text-[10px] text-page-muted lg:block">{t("hero.dossierHint")}</p>
+        <p className="mt-6 hidden font-mono text-[10px] text-page-muted lg:block">
+          {t("hero.dossierHint")}
+        </p>
       ) : (
         <motion.p
           className="mt-6 hidden font-mono text-[10px] text-page-muted lg:block"

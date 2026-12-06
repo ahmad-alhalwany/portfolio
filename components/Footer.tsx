@@ -16,9 +16,6 @@ function socialLabelFromUrl(url: string): string {
   const u = url.toLowerCase();
   if (u.includes("github")) return "GitHub profile";
   if (u.includes("linkedin")) return "LinkedIn profile";
-  if (u.includes("twitter") || u.includes("x.com")) return "X (Twitter) profile";
-  if (u.includes("instagram")) return "Instagram profile";
-  if (u.includes("facebook")) return "Facebook profile";
   if (u.includes("xing")) return "Xing profile";
   if (u.startsWith("mailto:")) return "Email Ahmad";
   return "Social profile";

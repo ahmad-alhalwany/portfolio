@@ -10,7 +10,6 @@ export const siteConfig = {
   locale: "en_US",
   language: "en",
   email: "ahmad.s.alhalwany@gmail.com",
-  twitterHandle: "@ahmad_alhalwany",
   githubUrl: "https://github.com/ahmad-alhalwany",
   linkedinUrl: "https://www.linkedin.com/in/ahmad-alhalwany/",
   defaultOgImage: "/opengraph-image",
@@ -125,7 +124,6 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
       title,
       description,
       images: [imageUrl],
-      creator: siteConfig.twitterHandle,
     },
   };
 }

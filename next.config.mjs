@@ -30,9 +30,6 @@ const nextConfig = {
       "framer-motion",
       "react-icons",
       "@tabler/icons-react",
-      "three",
-      "@react-three/drei",
-      "@react-three/fiber",
     ],
   },
   async headers() {

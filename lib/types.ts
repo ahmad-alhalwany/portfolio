@@ -16,6 +16,8 @@ export type HeroSection = {
   resumeLabel?: string;
   resumeLabelDe?: string;
   resumeTagline?: string;
+  /** One short line under the headline, e.g. spoken languages */
+  facts?: string;
 };
 
 export type AboutMeta = {
