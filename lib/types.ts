@@ -411,6 +411,8 @@ export type DeepPartial<T> = T extends readonly (infer U)[]
       : T;
 
 export type Content = {
+  /** Bump in data/content.json to make git content replace older Redis/admin copies */
+  contentVersion?: number;
   hero: HeroSection;
   aboutSection?: AboutSection;
   gridItems: GridItem[];

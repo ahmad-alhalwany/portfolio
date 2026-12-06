@@ -31,6 +31,7 @@ async function readBundledContent(): Promise<Content> {
 /**
  * CMS content: Redis/runtime edits win on conflicts, but git-bundled projects
  * are always merged in so new deploys (e.g. project #9) appear even when Redis is stale.
+ * When data/content.json has a higher `contentVersion` than the stored copy, git wins.
  */
 export async function getContent(): Promise<Content> {
   const [bundled, stored] = await Promise.all([
@@ -43,6 +44,19 @@ export async function getContent(): Promise<Content> {
   }
   if (!bundled || Object.keys(bundled).length === 0) {
     return stored;
+  }
+
+  // Git content is newer than the stored copy: git wins; keep only projects that exist solely in storage.
+  if ((bundled.contentVersion ?? 0) > (stored.contentVersion ?? 0)) {
+    return {
+      ...stored,
+      ...bundled,
+      projects: [
+        ...(bundled.projects ?? []),
+        ...(stored.projects ?? []).filter((p) => !bundled.projects?.some((b) => b.id === p.id)),
+      ],
+      localeDe: { ...(stored.localeDe ?? {}), ...(bundled.localeDe ?? {}) },
+    };
   }
 
   return {

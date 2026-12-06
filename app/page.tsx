@@ -10,7 +10,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { RESUME_PATH_DE, RESUME_PATH_EN } from "@/lib/resume";
 import { HeroSection, ApproachSection } from "@/lib/types";
 import { emptyBlogSection, emptyTestimonialsSection } from "@/lib/empty-section-defaults";
-import { getFullEducationItems, resolveStatsSection } from "@/lib/certificates-catalog";
+import { getFullEducationItems } from "@/lib/certificates-catalog";
 import { defaultContactSection, mergeContactSection } from "@/lib/contact-defaults";
 import { defaultAboutSection } from "@/lib/about-defaults";
 import { defaultWorkExperience } from "@/lib/work-defaults";
@@ -58,10 +58,6 @@ const Footer = dynamic(() => import("@/components/Footer"), {
   loading: () => <LocalizedSkeleton uiKey="loading.contact" />,
 });
 const Testimonials = dynamic(() => import("@/components/testimonials/Testimonials"), {
-  ssr: false,
-  loading: () => null,
-});
-const StatsAchievements = dynamic(() => import("@/components/stats/StatsAchievements"), {
   ssr: false,
   loading: () => null,
 });
@@ -175,7 +171,6 @@ const Home = () => {
         <ScrollReveal variant="fadeUp" delay={0.05}>
           <LanguagesSectionBlock section={languagesSection} />
         </ScrollReveal>
-        <StatsAchievements section={resolveStatsSection(content?.statsSection)} />
         <ScrollReveal variant="slideRight" delay={0.05}>
           <Services servicesSection={servicesSection} />
         </ScrollReveal>
