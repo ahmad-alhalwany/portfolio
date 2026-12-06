@@ -88,6 +88,19 @@ export type UiKey =
   | "projects.featuredDesc"
   | "projects.viewAll"
   | "projects.viewAllCount"
+  | "projects.demoLead"
+  | "projects.demoAccent"
+  | "projects.demoDesc"
+  | "projects.whatItDoes"
+  | "projects.howItWorks"
+  | "projects.techStack"
+  | "projects.decisions"
+  | "projects.limitations"
+  | "projects.codeOnRequest"
+  | "projects.viewSource"
+  | "projects.liveSite"
+  | "projects.caseStudy"
+  | "projects.videoSummary"
   | "work.titleLead"
   | "work.titleAccent"
   | "work.subtitle"
@@ -239,6 +252,19 @@ const UI: Record<Locale, Record<UiKey, string>> = {
       "A curated selection of production work — each with a full technical breakdown, live links, and outcomes.",
     "projects.viewAll": "View all projects",
     "projects.viewAllCount": "View all {n} projects",
+    "projects.demoLead": "Demo",
+    "projects.demoAccent": "videos",
+    "projects.demoDesc": "Screen recordings of two recent projects. The videos have no audio; captions are burned in.",
+    "projects.whatItDoes": "What it does",
+    "projects.howItWorks": "How it works / architecture",
+    "projects.techStack": "Tech stack",
+    "projects.decisions": "Engineering decisions",
+    "projects.limitations": "Known limitations / next steps",
+    "projects.codeOnRequest": "Code available on request",
+    "projects.viewSource": "View source code",
+    "projects.liveSite": "Live site",
+    "projects.caseStudy": "Case study",
+    "projects.videoSummary": "Video summary",
     "work.titleLead": "Work",
     "work.titleAccent": "experience",
     "work.subtitle": "Roles where I shipped real products — from internship to full-stack ownership.",
@@ -392,6 +418,20 @@ const UI: Record<Locale, Record<UiKey, string>> = {
       "Eine kuratierte Auswahl produktiver Arbeit — mit technischem Breakdown, Live-Links und Ergebnissen.",
     "projects.viewAll": "Alle Projekte ansehen",
     "projects.viewAllCount": "Alle {n} Projekte ansehen",
+    // TODO(de): translate — English placeholders until a reviewed German translation is provided
+    "projects.demoLead": "Demo",
+    "projects.demoAccent": "videos",
+    "projects.demoDesc": "Screen recordings of two recent projects. The videos have no audio; captions are burned in.",
+    "projects.whatItDoes": "What it does",
+    "projects.howItWorks": "How it works / architecture",
+    "projects.techStack": "Tech stack",
+    "projects.decisions": "Engineering decisions",
+    "projects.limitations": "Known limitations / next steps",
+    "projects.codeOnRequest": "Code available on request",
+    "projects.viewSource": "View source code",
+    "projects.liveSite": "Live site",
+    "projects.caseStudy": "Case study",
+    "projects.videoSummary": "Video summary",
     "work.titleLead": "Berufs",
     "work.titleAccent": "erfahrung",
     "work.subtitle":

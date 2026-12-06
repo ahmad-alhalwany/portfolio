@@ -17,6 +17,7 @@ import { SIZES } from "@/lib/image-config";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectCaseStudy } from "./ProjectCaseStudy";
+import { ProjectDemoVideo, ProjectLinks, ProjectWriteup } from "./ProjectVideoCard";
 
 type Props = {
   project: Project;
@@ -37,7 +38,7 @@ export function ProjectDetailView({ project, projects }: Props) {
   const router = useRouter();
   const isCompact = Boolean(project.compact);
   const tech = getProjectTechStack(project.iconLists);
-  const galleryImages = isCompact
+  const galleryImages = isCompact || project.video
     ? []
     : [project.img, ...(project.cards?.map((c) => c.src) ?? [])].filter(Boolean);
   const { prev, next, index, total } = projectNeighbors(projects, project.id);
@@ -103,7 +104,11 @@ export function ProjectDetailView({ project, projects }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05 }}
         >
-          {!isCompact && project.img ? (
+          {project.video ? (
+            <div className="relative order-1 lg:order-2">
+              <ProjectDemoVideo video={project.video} />
+            </div>
+          ) : !isCompact && project.img ? (
             <div className="relative order-1 lg:order-2">
               <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-purple/25 via-transparent to-cyan-500/10 blur-2xl" />
               <div className="relative aspect-[4/3] min-h-[220px] overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 shadow-2xl sm:min-h-[260px]">
@@ -131,39 +136,49 @@ export function ProjectDetailView({ project, projects }: Props) {
               {project.des}
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              {hasGithub && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-press focus-ring inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-purple/50 hover:bg-slate-800"
-                >
-                  <FaGithub className="h-4 w-4 text-purple" />
-                  View source code
-                </a>
-              )}
-              {hasLive && (
-                <a
-                  href={project.liveDemoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-press focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-purple/20 transition hover:opacity-95"
-                >
-                  <FaExternalLinkAlt className="h-3.5 w-3.5" />
-                  Live demo
-                </a>
-              )}
-              {!hasGithub && !hasLive && (
-                <p className="text-sm text-slate-500">
-                  Source and live links are not published for this project.
-                </p>
-              )}
-            </div>
+            {project.video ? (
+              <ProjectLinks project={project} />
+            ) : (
+              <div className="flex flex-wrap gap-3">
+                {hasGithub && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press focus-ring inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-purple/50 hover:bg-slate-800"
+                  >
+                    <FaGithub className="h-4 w-4 text-purple" />
+                    View source code
+                  </a>
+                )}
+                {hasLive && (
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-purple/20 transition hover:opacity-95"
+                  >
+                    <FaExternalLinkAlt className="h-3.5 w-3.5" />
+                    Live demo
+                  </a>
+                )}
+                {!hasGithub && !hasLive && (
+                  <p className="text-sm text-slate-500">
+                    Source and live links are not published for this project.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </motion.div>
 
-        <ProjectCaseStudy project={project} tech={tech} />
+        {project.video ? (
+          <div className="mt-16">
+            <ProjectWriteup project={project} />
+          </div>
+        ) : (
+          <ProjectCaseStudy project={project} tech={tech} />
+        )}
 
         {galleryImages.length > 0 ? (
           <div className="mt-16">

@@ -164,6 +164,122 @@
   ],
   "projects": [
     {
+      "id": 10,
+      "title": "Idea-to-Venture Agent Pipeline",
+      "des": "A multi-agent pipeline that turns a raw business idea into a reviewed venture plan, with human approval gates at each stage.",
+      "img": "/videos/idea-to-venture-demo.jpg",
+      "iconLists": [
+        "/python.svg",
+        "/dockerName.svg",
+        "/git.svg"
+      ],
+      "githubUrl": "",
+      "codeOnRequest": true,
+      "video": {
+        "src": "/videos/idea-to-venture-demo.mp4",
+        "poster": "/videos/idea-to-venture-demo.jpg",
+        "label": "Demo video of the Idea-to-Venture Agent Pipeline: submitting an idea, agent stages and human approval gates (no audio, captions burned in)",
+        "summary": "The demo shows the owner submitting a business idea, answering intake questions, and the market, financial and plan stages being produced, reviewed by the Critic agent and approved, sent back or overridden by a human."
+      },
+      "whatItDoes": [
+        "Takes a business idea and runs an intake step that asks the owner questions.",
+        "Specialised agents produce market, financial and plan outputs; a Critic agent reviews them.",
+        "A human approves, sends back, or overrides each stage; downstream stages are marked stale when an earlier one changes."
+      ],
+      "howItWorks": [
+        "LangGraph orchestration with interrupt() for human-in-the-loop gates and PostgresSaver checkpoints, so runs can pause and resume.",
+        "FastAPI backend; PostgreSQL with Row-Level Security (separate non-superuser app role, FORCE RLS, tenant id via set_config).",
+        "Append-only audit log with a hash chain (tamper-evident).",
+        "RAG with pgvector (HNSW index, nomic-embed-text embeddings, similarity threshold, embedding-model guard).",
+        "LLM wrapper with provider fallback: Groq → OpenRouter → Cloudflare → Gemini → Ollama.",
+        "Evals with a regression gate in GitHub Actions CI; Alembic migrations; Langfuse tracing; Redis rate limiting."
+      ],
+      "techTags": [
+        "Python",
+        "LangGraph",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Alembic",
+        "Redis",
+        "Langfuse",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "decisions": [
+        "Financial numbers are computed in Python, not by the LLM.",
+        "No silent mock in real mode: if every LLM provider fails, the run fails visibly.",
+        "Alembic migrations are the single source of truth for the schema.",
+        "Tenant isolation is enforced in the database (FORCE RLS with a non-superuser role), not only in application code.",
+        "Human approval gates with stale-marking keep downstream outputs consistent with upstream changes."
+      ],
+      "limitations": [
+        "Budget-vs-cost conflict detection is not yet in code.",
+        "The Critic is weaker on smaller fallback models.",
+        "Competitor classification can be wrong.",
+        "Cross-lingual retrieval similarity is lower than same-language."
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Cosonova — Creative Social Platform",
+      "des": "A full social platform for creators — web, Android and a real-time backend — designed, built and deployed by one developer.",
+      "img": "/videos/cosonova-demo.jpg",
+      "iconLists": [
+        "/python.svg",
+        "/django.png",
+        "/next.svg",
+        "/re.svg",
+        "/expo.png",
+        "/dockerName.svg"
+      ],
+      "liveDemoUrl": "https://cosonova.com",
+      "githubUrl": "",
+      "video": {
+        "src": "/videos/cosonova-demo.mp4",
+        "poster": "/videos/cosonova-demo.jpg",
+        "label": "Demo video of Cosonova, a creative social platform: home feed, reels, chat, communities and marketplace (no audio, captions burned in)",
+        "summary": "A walkthrough of Cosonova recorded with demo accounts: the home feed with daily challenges and stories, Discover, Reels, real-time chat, Communities, Bazaar, Shop, the Resource Library, Bottles on the map, and Cosmic Pass plans."
+      },
+      "whatItDoes": [
+        "Home feed with daily challenges and stories, Discover, and Reels (short vertical video).",
+        "Real-time chat and Communities.",
+        "Bazaar (marketplace for creative work), Shop (digital products) and a Resource Library.",
+        "\"Bottles\": throw a message, others catch it on a map.",
+        "Cosmic Pass premium plans."
+      ],
+      "howItWorks": [
+        "Django + Django REST Framework API; Django Channels (WebSocket) for real-time chat; voice/video calls with WebRTC.",
+        "Next.js web app and an Expo (React Native) Android app.",
+        "Google & Apple sign-in, 2FA, Stripe subscriptions, media on Cloudflare R2.",
+        "Deployed with Docker Compose on a Hetzner VPS behind Caddy (automatic HTTPS).",
+        "GitHub Actions CI with pytest and Playwright."
+      ],
+      "techTags": [
+        "Python",
+        "Django",
+        "DRF",
+        "Channels",
+        "PostgreSQL",
+        "Redis",
+        "Next.js",
+        "React Native/Expo",
+        "WebRTC",
+        "Stripe",
+        "Cloudflare R2",
+        "Docker",
+        "Caddy",
+        "Hetzner",
+        "GitHub Actions",
+        "Playwright"
+      ],
+      "decisions": [
+        "Migrated hosting from AWS to Docker Compose on a Hetzner VPS behind Caddy for automatic HTTPS.",
+        "One API backend serves both the Next.js web app and the Expo Android app.",
+        "The demo video itself was recorded with a Playwright script using demo accounts."
+      ]
+    },
+    {
       "id": 6,
       "title": "ASD Early-Detection Platform",
       "des": "Health-tech AI platform: CNN image classifier (MobileNetV3) with Grad-CAM explainability, ML questionnaire (~92%), and a RAG assistant (fastembed embeddings + semantic search over WHO/CDC, LLM generation, source citations). Next.js + FastAPI, bilingual AR/EN.",

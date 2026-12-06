@@ -97,7 +97,25 @@ export type Project = {
   compact?: boolean;
   liveDemoUrl?: string;
   githubUrl?: string;
+  /** Repo is private: render "Code available on request" instead of a source link */
+  codeOnRequest?: boolean;
   cards?: ProjectCard[];
+  /** Demo video (no audio, captions burned in) — switches the card/detail page to the video write-up layout */
+  video?: ProjectVideo;
+  whatItDoes?: string[];
+  howItWorks?: string[];
+  techTags?: string[];
+  decisions?: string[];
+  limitations?: string[];
+};
+
+export type ProjectVideo = {
+  src: string;
+  poster: string;
+  /** Accessible name for the <video> */
+  label: string;
+  /** Text summary shown under the video (videos have no audio) */
+  summary: string;
 };
 
 export type EmploymentType = "internship" | "full-time" | "freelance" | "contract";
