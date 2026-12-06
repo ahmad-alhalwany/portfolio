@@ -32,11 +32,12 @@ const Footer = dynamic(() => import("@/components/Footer"), {
 });
 
 const defaultHero: HeroSection = {
-  subtitle: "",
-  title: "Ahmad Alhalwany",
+  subtitle: "Ahmad Alhalwany",
+  title: "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
   availabilityBadge: "Open to full-time roles in Germany",
-  description: "Full-Stack & AI Engineer — Python, FastAPI, Next.js, LLM agents",
-  facts: "Arabic (native) · English (B2) · German (B1)",
+  description: "",
+  skillChips: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "TypeScript", "Next.js"],
+  facts: "Arabic (native) · English (B2) · German (B1, improving – intensive course)",
   ctaLabel: "Download CV",
   ctaLink: RESUME_PATH_EN,
   secondaryCtaLabel: "Contact",

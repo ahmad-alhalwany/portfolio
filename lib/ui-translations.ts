@@ -46,7 +46,6 @@ export type UiKey =
   | "newsletter.consentRequired"
   | "newsletter.success"
   | "newsletter.error"
-  | "hero.dossierHint"
   | "lang.en"
   | "lang.de"
   | "lang.switchToEn"
@@ -152,7 +151,6 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "newsletter.consentRequired": "Please confirm you want to receive emails.",
     "newsletter.success": "Thanks — you are on the list.",
     "newsletter.error": "Could not subscribe. Try again later.",
-    "hero.dossierHint": "↓ CV on the right — tap to download (EN / DE)",
     "lang.en": "EN",
     "lang.de": "DE",
     "lang.switchToEn": "Switch to English",
@@ -170,7 +168,7 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "projects.techStack": "Tech stack",
     "projects.decisions": "Engineering decisions",
     "projects.limitations": "Known limitations / next steps",
-    "projects.codeOnRequest": "Code available on request",
+    "projects.codeOnRequest": "Code on request",
     "projects.viewSource": "View source code",
     "projects.liveSite": "Live site",
     "projects.caseStudy": "Case study",
@@ -259,7 +257,6 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "newsletter.consentRequired": "Bitte bestätige den Erhalt von E-Mails.",
     "newsletter.success": "Danke — du bist auf der Liste.",
     "newsletter.error": "Anmeldung fehlgeschlagen. Bitte später erneut versuchen.",
-    "hero.dossierHint": "↓ Lebenslauf rechts — zum Download tippen (EN / DE)",
     "lang.en": "EN",
     "lang.de": "DE",
     "lang.switchToEn": "Auf Englisch wechseln",

@@ -1,9 +1,7 @@
 import React from "react";
 import { Spotlight } from "./ui/Spotlight";
 import { HeroSection } from "@/lib/types";
-import { CVShowcase } from "./resume/CVShowcase";
 import { HeroIntro } from "./hero/HeroIntro";
-import { RESUME_PATH_EN } from "@/lib/resume";
 
 type HeroProps = {
   hero: HeroSection;
@@ -22,16 +20,8 @@ const Hero = ({ hero }: HeroProps) => {
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-page [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:[mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       </div>
       <div className="relative z-10 my-16 flex justify-center md:my-20">
-        <div className="flex w-full max-w-6xl flex-col items-center gap-14 px-2 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-6">
+        <div className="flex w-full max-w-6xl flex-col items-center px-2">
           <HeroIntro hero={hero} />
-          <CVShowcase
-            resumeUrl={hero.resumeUrl ?? RESUME_PATH_EN}
-            resumeUrlDe={hero.resumeUrlDe}
-            label={hero.resumeLabel ?? "Download CV (EN)"}
-            labelDe={hero.resumeLabelDe ?? "Lebenslauf (DE)"}
-            tagline={hero.resumeTagline ?? "Lebenslauf · encrypted"}
-            className="lg:shrink-0"
-          />
         </div>
       </div>
     </div>

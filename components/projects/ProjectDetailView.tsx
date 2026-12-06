@@ -135,6 +135,7 @@ export function ProjectDetailView({ project, projects }: Props) {
             <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
               {project.des}
             </p>
+            {project.demoNote ? <p className="text-sm text-slate-400">{project.demoNote}</p> : null}
 
             {project.video ? (
               <ProjectLinks project={project} />

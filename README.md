@@ -1,6 +1,6 @@
 <div align="center">
 
-# Ahmad Al-Halwany — Developer Portfolio
+# Ahmad Alhalwany — Developer Portfolio
 
 **Production-grade personal portfolio & CMS — built to impress recruiters, clients, and engineering teams.**
 
@@ -19,7 +19,7 @@
 
 A **full-stack developer portfolio** that goes far beyond a static landing page. This project combines a cinematic, motion-rich public site with a **password-protected admin CMS**, bilingual content (EN / DE), blog, testimonials, analytics, and SEO tooling — all editable without touching code.
 
-Built by **Ahmad Al-Halwany** — AI Application Developer (ML · LLM/RAG · Python · Next.js).
+Built by **Ahmad Alhalwany** — AI Application Developer (ML · LLM/RAG · Python · Next.js).
 
 | | |
 |---|---|
@@ -271,7 +271,7 @@ Use the admin panel to update copy, projects, blog posts, reviews, stats, and Ge
 
 ## Author
 
-**Ahmad Al-Halwany** — AI Application Developer
+**Ahmad Alhalwany** — AI Application Developer
 
 - 🌐 Portfolio: [portfolio-xi-opal-35.vercel.app](https://portfolio-xi-opal-35.vercel.app)
 - 💼 LinkedIn: [linkedin.com/in/ahmad-alhalwany](https://www.linkedin.com/in/ahmad-alhalwany/)

@@ -3,14 +3,14 @@ import { Content, DeepPartial } from "@/lib/types";
 /** German overlays — merged onto English `content.json` when locale is `de`. */
 export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   hero: {
-    subtitle: "",
-    title: "Ahmad Alhalwany",
+    subtitle: "Ahmad Alhalwany",
+    title: "Full-Stack- & KI-Engineer – ich entwickle produktive Web-Apps und KI-Systeme von Anfang bis Ende.",
     headlineLead: "",
     flipWords: [],
     headlineEnd: "",
     availabilityBadge: "Offen für Festanstellungen in Deutschland",
-    description: "Full-Stack- & KI-Engineer — Python, FastAPI, Next.js, LLM-Agenten",
-    facts: "Arabisch (Muttersprache) · Englisch (B2) · Deutsch (B1)",
+    description: "",
+    facts: "Arabisch (Muttersprache) · Englisch (B2) · Deutsch (B1, im Ausbau – Intensivkurs)",
     ctaLabel: "Lebenslauf herunterladen",
     ctaLink: "/resume/ahmad-alhalwany-ai-de.pdf",
     secondaryCtaLabel: "Kontakt",
@@ -97,6 +97,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   projects: [
     {
       id: 10,
+      tagline: "LangGraph-Multi-Agenten-System mit menschlichen Freigabestufen",
       title: "Idea-to-Venture Agent Pipeline",
       des: "Eine Multi-Agenten-Pipeline, die aus einer rohen Geschäftsidee einen geprüften Venture-Plan macht — mit menschlichen Freigabe-Gates in jeder Phase.",
       video: {
@@ -136,6 +137,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
     {
       id: 11,
+      tagline: "Kreative Social-Plattform – Web, Android & Echtzeit",
       title: "Cosonova — Kreative Social-Plattform",
       des: "Eine vollständige Social-Plattform für Kreative — Web, Android und ein Echtzeit-Backend — von einem einzigen Entwickler konzipiert, gebaut und bereitgestellt.",
       video: {
@@ -263,6 +265,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
     {
       id: 7,
+      demoNote: "Demo-Login auf Anfrage",
       des: "Full-Stack-Plattform für Geldtransfers mit mehreren Filialen — SYP & USD, rollenbasierte Dashboards, Berichte, Gewinn-Tracking, PDF-Belege und zweisprachige AR/EN-UI.",
       challenge: "Filialübergreifende Transfers brauchen RBAC, Steuerlogik und auditfähiges Reporting — keine Tabellenkalkulation",
       solution: "Produktionsreifes Next.js + FastAPI + PostgreSQL mit 3 rollenspezifischen Dashboards",
@@ -283,7 +286,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         "CI/CD + Deploy — GitHub Actions, Vercel-Frontend, Render-API, Neon-PostgreSQL, lokal Docker Compose",
       ],
       outcomes: [
-        "Live-Demo unter payment-system-portfolio.vercel.app mit Ein-Klick-Demo-Login (director / demo123)",
+        "Live-Demo unter payment-system-portfolio.vercel.app",
         "28 UI-Screens — Landing, 3 Dashboards, Transfers, Berichte, Inventar, Einstellungen, Belege",
         "17+ Backend-Testdateien — Auth, Transaktionen, Berichte, Gewinne, Filial-Scoping",
         "Produktiv-Stack — Vercel + Render + Neon, keine reinen Frontend-Mocks",
@@ -301,7 +304,8 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     categories: [
       { id: 1, title: "Backend" },
       { id: 2, title: "Frontend & Mobile" },
-      { id: 3, title: "KI & Infrastruktur" },
+      { id: 3, title: "KI & ML" },
+      { id: 4, title: "Tools & Infrastruktur" },
     ],
   },
   languagesSection: {
@@ -326,9 +330,9 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         id: "de",
         name: "Deutsch",
         nativeLabel: "Deutsch",
-        levelLabel: "B1 (Einstufungstest) — B1-Kurs läuft",
+        levelLabel: "B1, im Ausbau (Intensivkurs)",
         progressLabel: "Kenntnisstand",
-        note: "Per Einstufungstest auf B1 eingestuft; aktuell im B1-Kurs für Arbeit und Alltag in Deutschland.",
+        note: "Aktuell im Intensivkurs für Arbeit und Alltag in Deutschland.",
         learning: true,
       },
     ],

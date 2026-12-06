@@ -19,7 +19,6 @@ const FOOTER_KEYS: {
   { key: "nav.experience", href: "#work" },
   { key: "nav.skills", href: "#skills" },
   { key: "nav.contact", href: "#contact" },
-  { key: "nav.blog", href: "/blog" },
   {
     key: "nav.cvEn",
     href: (resume) => resolveResumeUrl(getResumeEnUrl(resume)),
