@@ -5,6 +5,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { SectionHeading } from "@/components/motion/SectionHeading";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ProjectShowcaseCard } from "@/components/projects/ProjectShowcaseCard";
+import { ProjectVideoCard } from "@/components/projects/ProjectVideoCard";
 import { Project } from "@/lib/types";
 import { getFeaturedProjects } from "@/lib/project-utils";
 import { projects as defaultProjects } from "@/data/indxe";
@@ -23,6 +24,7 @@ const RecentProject = ({ projects = defaultProjects }: Props) => {
   const sidebar = rest.slice(0, 2);
   const bottomRow = rest.slice(2);
   const totalCount = projects.length;
+  const videoProjects = projects.filter((p) => p.video);
 
   if (!hero) return null;
 
@@ -66,6 +68,24 @@ const RecentProject = ({ projects = defaultProjects }: Props) => {
                 <ProjectShowcaseCard project={project} variant="standard" />
               </ScrollReveal>
             ))}
+          </div>
+        )}
+
+        {videoProjects.length > 0 && (
+          <div className="mt-16">
+            <h3 className="section-title text-center text-2xl md:text-3xl">
+              {t("projects.demoLead")} <span className="text-purple">{t("projects.demoAccent")}</span>
+            </h3>
+            <p className="section-body mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed md:text-base">
+              {t("projects.demoDesc")}
+            </p>
+            <div className="mt-8 space-y-8">
+              {videoProjects.map((project) => (
+                <ScrollReveal key={project.id} variant="fadeUp">
+                  <ProjectVideoCard project={project} />
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         )}
 
