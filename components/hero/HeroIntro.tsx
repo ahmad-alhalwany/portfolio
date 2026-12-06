@@ -8,7 +8,6 @@ import { FlipWords } from "@/components/ui/flip-words";
 import MagicButtons from "@/components/ui/Magic-buttons";
 import { cn } from "@/lib/utils";
 import { getHeroChipClass } from "@/lib/hero-chip-styles";
-import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const DEFAULT_FLIP = [
   "production web apps",
@@ -28,14 +27,13 @@ export function HeroIntro({ hero, className }: Props) {
   const chips = hero.skillChips ?? [];
   const ctaIsFile = /\.pdf($|\?)/i.test(hero.ctaLink);
   const useFlip = Boolean(hero.headlineLead && hero.headlineEnd);
-  const { t } = useLocale();
 
   const enter = reduceMotion ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined;
 
   return (
     <motion.div
       className={cn(
-        "flex max-w-[89vw] flex-col items-center lg:max-w-[52vw] lg:items-start",
+        "flex max-w-[89vw] flex-col items-center lg:max-w-4xl",
         className,
       )}
       initial={reduceMotion ? false : { opacity: 0, x: -24 }}
@@ -60,12 +58,12 @@ export function HeroIntro({ hero, className }: Props) {
       ) : null}
 
       {hero.subtitle ? (
-        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.28em] text-violet-600/80 dark:text-cyan-400/70 sm:text-xs">
+        <p className="mb-4 text-center text-xl font-semibold text-page-fg md:text-2xl dark:text-white">
           {hero.subtitle}
         </p>
       ) : null}
 
-      <h1 className="text-center text-4xl font-bold leading-[1.08] tracking-tight text-page-fg sm:text-5xl md:text-6xl lg:text-left lg:text-[3.25rem] lg:leading-[1.05] xl:text-7xl dark:text-white">
+      <h1 className="text-center text-3xl font-bold leading-[1.12] tracking-tight text-page-fg sm:text-4xl md:text-5xl xl:text-6xl dark:text-white">
         {useFlip ? (
           <>
             <span className="block">{hero.headlineLead}</span>
@@ -84,8 +82,9 @@ export function HeroIntro({ hero, className }: Props) {
         )}
       </h1>
 
+      {hero.description ? (
       <motion.p
-        className="mt-5 max-w-xl text-center text-sm leading-relaxed text-page-muted md:text-lg lg:text-left lg:text-xl dark:text-slate-300"
+        className="mt-5 max-w-xl text-center text-sm leading-relaxed text-page-muted md:text-lg lg:text-xl dark:text-slate-300"
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{
@@ -95,16 +94,17 @@ export function HeroIntro({ hero, className }: Props) {
       >
         {hero.description}
       </motion.p>
+      ) : null}
 
       {hero.facts ? (
-        <p className="mt-3 text-center text-sm text-page-muted lg:text-left dark:text-slate-400">
+        <p className="mt-3 text-center text-sm text-page-muted dark:text-slate-400">
           {hero.facts}
         </p>
       ) : null}
 
       {chips.length > 0 ? (
         <motion.div
-          className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start"
+          className="mt-6 flex flex-wrap justify-center gap-2"
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: reduceMotion ? 0 : 0.45 }}
@@ -127,7 +127,7 @@ export function HeroIntro({ hero, className }: Props) {
       ) : null}
 
       <motion.div
-        className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+        className="mt-8 flex flex-wrap items-center justify-center gap-3"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduceMotion ? 0 : 0.55 }}
@@ -149,20 +149,6 @@ export function HeroIntro({ hero, className }: Props) {
           </Link>
         ) : null}
       </motion.div>
-
-      {reduceMotion ? (
-        <p className="mt-6 hidden font-mono text-[10px] text-page-muted lg:block">
-          {t("hero.dossierHint")}
-        </p>
-      ) : (
-        <motion.p
-          className="mt-6 hidden font-mono text-[10px] text-page-muted lg:block"
-          animate={{ opacity: [0.4, 0.8, 0.4] }}
-          transition={{ duration: 3, repeat: Infinity }}
-        >
-          {t("hero.dossierHint")}
-        </motion.p>
-      )}
     </motion.div>
   );
 }

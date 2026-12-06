@@ -101,6 +101,10 @@ export type Project = {
   githubUrl?: string;
   /** Repo is private: render "Code available on request" instead of a source link */
   codeOnRequest?: boolean;
+  /** Short card subtitle, distinct from `des` */
+  tagline?: string;
+  /** Note about demo access — never put credentials here */
+  demoNote?: string;
   cards?: ProjectCard[];
   /** Demo video (no audio, captions burned in) — switches the card/detail page to the video write-up layout */
   video?: ProjectVideo;

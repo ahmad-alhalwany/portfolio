@@ -1,3 +1,4 @@
+import { getProjectTechStack } from "@/lib/project-tech";
 import { NextRequest, NextResponse } from "next/server";
 import { getContent } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/blog";
@@ -20,7 +21,7 @@ function buildContext(content: any, posts: any[]): string {
     .map(
       (p: any) =>
         `- Project ID ${p.id}: "${p.title}" — ${(p.des ?? "").slice(0, 200)}${
-          p.iconLists?.length ? ` [tags: ${p.iconLists.join(", ")}]` : ""
+          p.iconLists?.length ? ` [tags: ${getProjectTechStack(p.iconLists).map((t) => t.name).join(", ")}]` : ""
         }`
     )
     .join("\n");

@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import HireMeSection from "@/components/contact/HireMeSection";
 import { FaCode } from "react-icons/fa";
 import { ContactSection } from "@/lib/types";
 import { mergeContactSection } from "@/lib/contact-defaults";
 import { getFooterNavLinks, getFooterLegalLinks } from "@/lib/footer-nav";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { OptimizedImage } from "@/components/ui/optimized-image";
+import { siteConfig } from "@/lib/seo";
 import { SIZES } from "@/lib/image-config";
 import { cn } from "@/lib/utils";
 
@@ -25,15 +27,6 @@ const FooterNewsletter = dynamic(
   () => import("@/components/newsletter/FooterNewsletter").then((m) => m.FooterNewsletter),
   { ssr: false }
 );
-
-const HireMeSection = dynamic(() => import("@/components/contact/HireMeSection"), {
-  ssr: false,
-  loading: () => (
-    <section id="contact" className="mt-20 py-20 text-center text-slate-500">
-      Loading contact…
-    </section>
-  ),
-});
 
 const Footer = ({ contact }: { contact: ContactSection }) => {
   const merged = mergeContactSection(contact, contact.socialMedia);
@@ -111,6 +104,13 @@ function CenteredFooterBar({ contact }: { contact: ContactSection }) {
             <FooterNavItem key={item.label} item={item} />
           ))}
         </nav>
+
+        <a
+          href={`mailto:${siteConfig.email}`}
+          className="link-underline focus-ring mt-6 rounded-sm text-sm text-page-fg"
+        >
+          {siteConfig.email}
+        </a>
 
         {contact.socialMedia.length > 0 && (
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

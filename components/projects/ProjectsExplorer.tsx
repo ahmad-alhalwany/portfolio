@@ -3,7 +3,10 @@
 import { useMemo, useState } from "react";
 import { FaSearch, FaTimes } from "react-icons/fa";
 import { Project } from "@/lib/types";
+import { getProjectTechStack } from "@/lib/project-tech";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
+
+const techNames = (p: Project) => getProjectTechStack(p.iconLists).map((t) => t.name);
 
 type Props = {
   projects: Project[];
@@ -12,10 +15,7 @@ type Props = {
 function extractTags(projects: Project[]): string[] {
   const set = new Set<string>();
   for (const p of projects) {
-    for (const t of p.iconLists ?? []) {
-      const trimmed = t.trim();
-      if (trimmed) set.add(trimmed);
-    }
+    for (const name of techNames(p)) set.add(name);
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b));
 }
@@ -33,9 +33,9 @@ export function ProjectsExplorer({ projects }: Props) {
         !q ||
         p.title.toLowerCase().includes(q) ||
         (p.des ?? "").toLowerCase().includes(q) ||
-        (p.iconLists ?? []).some((t: string) => t.toLowerCase().includes(q));
+        techNames(p).some((t) => t.toLowerCase().includes(q));
 
-      const matchesTag = !activeTag || (p.iconLists ?? []).includes(activeTag);
+      const matchesTag = !activeTag || techNames(p).includes(activeTag);
 
       return matchesQuery && matchesTag;
     });

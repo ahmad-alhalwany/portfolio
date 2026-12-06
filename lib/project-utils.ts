@@ -28,6 +28,7 @@ export function getFeaturedProjects(projects: Project[], limit = 5): Project[] {
 
 /** One-line impact for cards (homepage / listing) */
 export function getProjectHighlight(project: Project): string {
+  if (project.tagline) return project.tagline;
   if (project.outcomes?.[0]) return project.outcomes[0];
   if (project.challenge) return project.challenge;
   return project.des;

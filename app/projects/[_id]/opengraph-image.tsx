@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getContent } from "@/lib/content";
+import { getProjectTechStack } from "@/lib/project-tech";
 
 export const alt = "Project case study — Ahmad Alhalwany";
 export const size = { width: 1200, height: 630 };
@@ -11,7 +12,7 @@ export default async function ProjectOGImage({ params }: { params: { _id: string
   const project = (content.projects ?? []).find((p) => p.id === id);
 
   const title = project?.title ?? "Project Case Study";
-  const tags = (project?.iconLists ?? ["Python", "Next.js"]).slice(0, 4);
+  const tags = (project ? getProjectTechStack(project.iconLists).map((t) => t.name) : ["Python", "Next.js"]).slice(0, 4);
 
   return new ImageResponse(
     (

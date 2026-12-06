@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const revalidate = 60;
 
 export const metadata = buildPageMetadata({
-  title: "Projects | Ahmad Alhalwany",
+  title: "Projects",
   description:
     "AI application projects by Ahmad Alhalwany — ML platforms, LLM assistants, RAG systems, and full-stack case studies with live demos.",
   path: "/projects",

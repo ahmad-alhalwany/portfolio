@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { buildPageMetadata, siteConfig } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Blog | ${siteConfig.shortName}`,
+  title: "Blog",
   description:
     "Technical articles on ML, LLM/RAG, and production AI development with Python and Next.js.",
   path: "/blog",

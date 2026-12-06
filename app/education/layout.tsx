@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { buildPageMetadata, siteConfig } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Education | ${siteConfig.shortName}`,
+  title: "Education",
   description: "Education background and learning journey of Ahmad Alhalwany, AI Application Developer.",
   path: "/education",
 });

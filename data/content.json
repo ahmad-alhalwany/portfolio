@@ -1,14 +1,21 @@
 {
-  "contentVersion": 3,
+  "contentVersion": 4,
   "hero": {
-    "subtitle": "",
-    "title": "Ahmad Alhalwany",
+    "subtitle": "Ahmad Alhalwany",
+    "title": "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
     "headlineLead": "",
     "flipWords": [],
     "headlineEnd": "",
     "availabilityBadge": "Open to full-time roles in Germany",
-    "skillChips": [],
-    "description": "Full-Stack & AI Engineer — Python, FastAPI, Next.js, LLM agents",
+    "skillChips": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL",
+      "TypeScript",
+      "Next.js"
+    ],
+    "description": "",
     "ctaLabel": "Download CV",
     "ctaLink": "/resume/ahmad-alhalwany-ai-en.pdf",
     "secondaryCtaLabel": "Contact",
@@ -18,7 +25,7 @@
     "resumeLabel": "Download CV (EN)",
     "resumeLabelDe": "Lebenslauf (DE)",
     "resumeTagline": "CV · English & German",
-    "facts": "Arabic (native) · English (B2) · German (B1)"
+    "facts": "Arabic (native) · English (B2) · German (B1, improving – intensive course)"
   },
   "aboutSection": {
     "label": "profile.sys / decode",
@@ -169,7 +176,6 @@
         "/dockerName.svg",
         "/git.svg"
       ],
-      "githubUrl": "https://github.com/ahmad-alhalwany/idea-to-venture-agents",
       "video": {
         "src": "/videos/idea-to-venture-demo.mp4",
         "poster": "/videos/idea-to-venture-demo.jpg",
@@ -214,7 +220,9 @@
         "Competitor classification can be wrong.",
         "Cross-lingual retrieval similarity is lower than same-language."
       ],
-      "featured": true
+      "featured": true,
+      "codeOnRequest": true,
+      "tagline": "LangGraph multi-agent system with human approval gates"
     },
     {
       "id": 11,
@@ -274,7 +282,8 @@
         "One API backend serves both the Next.js web app and the Expo Android app.",
         "The demo video itself was recorded with a Playwright script using demo accounts."
       ],
-      "featured": true
+      "featured": true,
+      "tagline": "Creative social platform – web, Android & real-time"
     },
     {
       "id": 6,
@@ -620,7 +629,7 @@
         "CI/CD + deploy — GitHub Actions, Vercel frontend, Render API, Neon PostgreSQL"
       ],
       "outcomes": [
-        "Live demo at payment-system-portfolio.vercel.app with one-click demo login",
+        "Live demo at payment-system-portfolio.vercel.app",
         "28 UI screens — landing, 3 dashboards, transfers, reports, inventory, settings, receipts",
         "17+ backend test files — auth, transactions, reports, profits, branch scoping",
         "Production stack — Vercel + Render + Neon, not frontend-only mocks"
@@ -642,7 +651,8 @@
           "label": "Documented UI screens"
         }
       ],
-      "featured": true
+      "featured": true,
+      "demoNote": "Demo login available on request"
     },
     {
       "id": 1,
@@ -1262,35 +1272,23 @@
           {
             "id": 1,
             "name": "Python",
-            "level": "Mid",
+            "level": "Senior",
             "display": "chip"
           },
           {
             "id": 2,
-            "name": "FastAPI",
-            "level": "Mid",
-            "display": "chip"
-          },
-          {
-            "id": 3,
             "name": "Django / DRF",
             "level": "Mid",
             "display": "chip"
           },
           {
-            "id": 4,
+            "id": 3,
             "name": "PostgreSQL",
             "level": "Mid",
             "display": "chip"
           },
           {
-            "id": 5,
-            "name": "Redis",
-            "level": "Mid",
-            "display": "chip"
-          },
-          {
-            "id": 6,
+            "id": 4,
             "name": "REST & WebSocket APIs",
             "level": "Mid",
             "display": "chip"
@@ -1303,25 +1301,25 @@
         "skills": [
           {
             "id": 1,
-            "name": "Next.js",
-            "level": "Mid",
+            "name": "JavaScript",
+            "level": "Senior",
             "display": "chip"
           },
           {
             "id": 2,
             "name": "React",
-            "level": "Mid",
+            "level": "Senior",
             "display": "chip"
           },
           {
             "id": 3,
-            "name": "TypeScript",
-            "level": "Mid",
+            "name": "Next.js",
+            "level": "Senior",
             "display": "chip"
           },
           {
             "id": 4,
-            "name": "Tailwind CSS",
+            "name": "TypeScript",
             "level": "Mid",
             "display": "chip"
           },
@@ -1335,40 +1333,118 @@
       },
       {
         "id": 3,
-        "title": "AI & Infra",
+        "title": "AI & ML",
         "skills": [
           {
             "id": 1,
-            "name": "LLM agents (LangGraph)",
+            "name": "LangGraph",
             "level": "Mid",
             "display": "chip"
           },
           {
             "id": 2,
-            "name": "RAG (pgvector)",
+            "name": "Multi-agent orchestration",
             "level": "Mid",
             "display": "chip"
           },
           {
             "id": 3,
-            "name": "ML / Computer Vision",
+            "name": "Human-in-the-loop",
             "level": "Mid",
             "display": "chip"
           },
           {
             "id": 4,
-            "name": "Docker",
+            "name": "RAG (pgvector)",
             "level": "Mid",
             "display": "chip"
           },
           {
             "id": 5,
-            "name": "GitHub Actions CI",
+            "name": "LLM evals",
             "level": "Mid",
             "display": "chip"
           },
           {
             "id": 6,
+            "name": "Multi-provider LLM fallback",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 7,
+            "name": "Langfuse",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 8,
+            "name": "ML / Computer Vision",
+            "level": "Mid",
+            "display": "chip"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Tools & infrastructure",
+        "skills": [
+          {
+            "id": 1,
+            "name": "FastAPI",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 2,
+            "name": "Redis",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 3,
+            "name": "Alembic",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 4,
+            "name": "GitHub Actions",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 5,
+            "name": "Docker Compose",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 6,
+            "name": "Hetzner",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 7,
+            "name": "Caddy",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 8,
+            "name": "PostgreSQL Row-Level Security",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 9,
+            "name": "Docker",
+            "level": "Mid",
+            "display": "chip"
+          },
+          {
+            "id": 10,
             "name": "Linux",
             "level": "Mid",
             "display": "chip"
@@ -1408,12 +1484,12 @@
         "id": "de",
         "name": "German",
         "nativeLabel": "Deutsch",
-        "levelLabel": "B1 (placement test) — B1 course in progress",
+        "levelLabel": "B1, improving (intensive course)",
         "level": "b1",
-        "progress": 60,
+        "progress": 55,
         "progressLabel": "Proficiency",
         "flag": "🇩🇪",
-        "note": "Placed at B1 by placement test; now taking a B1 course for work and daily life in Germany.",
+        "note": "Taking an intensive course for work and daily life in Germany.",
         "learning": true
       }
     ]

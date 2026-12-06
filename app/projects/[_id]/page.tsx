@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { getProjectTechStack } from "@/lib/project-tech";
 import { getContent } from "@/lib/content";
 import { readBundledJsonFile } from "@/lib/server-storage";
 import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/projects/${project.id}`,
     image: project.img,
     type: "article",
-    tags: project.iconLists,
+    tags: getProjectTechStack(project.iconLists).map((t) => t.name),
   });
 }
 

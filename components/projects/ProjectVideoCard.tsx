@@ -137,6 +137,7 @@ export function ProjectVideoCard({ project }: { project: Project }) {
         </div>
         <div className="space-y-4 lg:col-span-5">
           <h3 className="section-title text-xl leading-snug md:text-2xl">{project.title}</h3>
+          {project.tagline ? <p className="text-sm font-medium text-purple">{project.tagline}</p> : null}
           <p className="section-body text-sm leading-relaxed md:text-base">{project.des}</p>
           <ProjectLinks project={project} />
           <Link

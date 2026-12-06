@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { Project } from "@/lib/types";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getProjectHighlight } from "@/lib/project-utils";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { SIZES } from "@/lib/image-config";
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export function ProjectShowcaseCard({ project, variant = "standard", className }: Props) {
+  const { t } = useLocale();
   const isHero = variant === "hero";
   const highlight = getProjectHighlight(project);
   const hasLive = Boolean(project.liveDemoUrl?.trim());
@@ -77,6 +79,11 @@ export function ProjectShowcaseCard({ project, variant = "standard", className }
               GitHub
             </span>
           )}
+          {!hasGithub && project.codeOnRequest && (
+            <span className="rounded-full border border-slate-600 bg-slate-900/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-300">
+              {t("projects.codeOnRequest")}
+            </span>
+          )}
         </div>
       </div>
 
@@ -93,6 +100,8 @@ export function ProjectShowcaseCard({ project, variant = "standard", className }
         <p className="mt-2 line-clamp-2 text-sm font-medium text-purple/90">{highlight}</p>
 
         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-400">{project.des}</p>
+
+        {project.demoNote ? <p className="mt-2 text-xs text-slate-400">{project.demoNote}</p> : null}
 
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
           <div className="flex items-center">

@@ -1,6 +1,7 @@
 import { getLocalizedContent } from "./localized-content";
-import { readBundledJsonFile, readJsonFile, writeJsonFile } from "./server-storage";
+import { readJsonFile, writeJsonFile } from "./server-storage";
 import { Content, Project } from "./types";
+import bundledContent from "@/data/content.json";
 
 const CONTENT_FILE = "content.json";
 
@@ -24,9 +25,8 @@ function unionMergeProjects(bundled: Project[] = [], stored: Project[] = []): Pr
     .filter((p): p is Project => Boolean(p));
 }
 
-async function readBundledContent(): Promise<Content> {
-  return readBundledJsonFile<Content>(CONTENT_FILE, {} as Content);
-}
+// Imported, not read from disk: Vercel does not ship data/ with every page, so a runtime read returned {}.
+const bundled = bundledContent as unknown as Content;
 
 /**
  * CMS content: Redis/runtime edits win on conflicts, but git-bundled projects
@@ -34,16 +34,10 @@ async function readBundledContent(): Promise<Content> {
  * When data/content.json has a higher `contentVersion` than the stored copy, git wins.
  */
 export async function getContent(): Promise<Content> {
-  const [bundled, stored] = await Promise.all([
-    readBundledContent(),
-    readJsonFile<Content>(CONTENT_FILE, {} as Content),
-  ]);
+  const stored = await readJsonFile<Content>(CONTENT_FILE, {} as Content);
 
   if (!stored || Object.keys(stored).length === 0) {
     return bundled;
-  }
-  if (!bundled || Object.keys(bundled).length === 0) {
-    return stored;
   }
 
   // Git content is newer than the stored copy: git wins; keep only projects that exist solely in storage.
