@@ -174,8 +174,7 @@
         "/dockerName.svg",
         "/git.svg"
       ],
-      "githubUrl": "",
-      "codeOnRequest": true,
+      "githubUrl": "https://github.com/ahmad-alhalwany/idea-to-venture-agents",
       "video": {
         "src": "/videos/idea-to-venture-demo.mp4",
         "poster": "/videos/idea-to-venture-demo.jpg",
@@ -235,7 +234,7 @@
         "/dockerName.svg"
       ],
       "liveDemoUrl": "https://cosonova.com",
-      "githubUrl": "",
+      "githubUrl": "https://github.com/ahmad-alhalwany/Outverse",
       "video": {
         "src": "/videos/cosonova-demo.mp4",
         "poster": "/videos/cosonova-demo.jpg",
