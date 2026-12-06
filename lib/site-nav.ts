@@ -32,7 +32,6 @@ const NAV_KEYS: {
   { key: "nav.stats", link: "#stats" },
   { key: "nav.services", link: "#services" },
   { key: "nav.projects", link: "#projects", primary: true },
-  { key: "nav.reviews", link: "#reviews" },
   { key: "nav.blog", link: "#blog", primary: true },
   { key: "nav.education", link: "#education" },
   { key: "nav.experience", link: "#work", primary: true },

@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Uses / Tools I use",
   description:
-    "The development tools, hardware, and frameworks Ahmad Al-Halwany uses day-to-day for full-stack engineering.",
+    "The development tools, hardware, and frameworks Ahmad Alhalwany uses day-to-day for full-stack engineering.",
   path: "/uses",
 });
 

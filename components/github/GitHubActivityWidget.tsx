@@ -130,23 +130,7 @@ export function GitHubActivityWidget() {
     };
   }, []);
 
-  if (loading) {
-    return (
-      <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
-        <div className="flex items-center gap-2 text-purple">
-          <FaGithub className="h-4 w-4" />
-          <span className="text-sm font-semibold">GitHub activity</span>
-        </div>
-        <div className="mt-4 space-y-3">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-12 animate-pulse rounded-xl bg-white/5" />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (events.length === 0 && repos.length === 0) return null;
+  if (loading || (events.length === 0 && repos.length === 0)) return null;
 
   return (
     <section

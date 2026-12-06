@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Now / What I'm doing now",
   description:
-    "What Ahmad Al-Halwany is doing right now — current focus, learning, building, reading, and job search status in Trier, Germany.",
+    "What Ahmad Alhalwany is doing right now — current focus, learning, building, reading, and job search status in Trier, Germany.",
   path: "/now",
 });
 
@@ -35,7 +35,7 @@ const SECTIONS = [
     title: "Learning",
     color: "text-cyan-400",
     items: [
-      "A2 German course (Goethe-aligned) — preparing for B1.",
+      "B1 German course — placed at B1 by placement test.",
       "Refining production ML engineering: model serving, observability, drift detection.",
     ],
   },

@@ -23,7 +23,11 @@ export function ProjectDemoVideo({ video }: { video: ProjectVideo }) {
         preload="none"
         aria-label={video.label}
         title={video.label}
-      />
+      >
+        <a href={video.src} className="text-purple underline">
+          {t("projects.watchDemo")}
+        </a>
+      </video>
       <figcaption className="section-body mt-3 text-sm leading-relaxed">
         <span className="font-semibold text-purple">{t("projects.videoSummary")}: </span>
         {video.summary}

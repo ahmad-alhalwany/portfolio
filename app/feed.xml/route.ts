@@ -22,7 +22,7 @@ export async function GET() {
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.excerpt)}</description>
       <pubDate>${pubDate}</pubDate>
-      <dc:creator>${escapeXml(post.author || "Ahmad Al-Halwany")}</dc:creator>${categories}
+      <dc:creator>${escapeXml(post.author || "Ahmad Alhalwany")}</dc:creator>${categories}
     </item>`;
     })
     .join("\n");
@@ -30,7 +30,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Ahmad Al-Halwany — Blog</title>
+    <title>Ahmad Alhalwany — Blog</title>
     <link>${base}/blog</link>
     <description>Production engineering notes — FastAPI, Next.js, and full-stack systems.</description>
     <language>en</language>

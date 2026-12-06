@@ -59,27 +59,15 @@ const Footer = dynamic(() => import("@/components/Footer"), {
 });
 const Testimonials = dynamic(() => import("@/components/testimonials/Testimonials"), {
   ssr: false,
-  loading: () => (
-    <section id="reviews" className="mt-16 rounded-3xl border border-slate-800 bg-slate-950/90 p-10 text-center text-slate-400">
-      <LocalizedSkeleton uiKey="loading.testimonials" />
-    </section>
-  ),
+  loading: () => null,
 });
 const StatsAchievements = dynamic(() => import("@/components/stats/StatsAchievements"), {
   ssr: false,
-  loading: () => (
-    <section id="stats" className="mt-16 rounded-3xl border border-slate-800 bg-slate-950/90 p-10 text-center text-slate-400">
-      <LocalizedSkeleton uiKey="loading.stats" />
-    </section>
-  ),
+  loading: () => null,
 });
 const BlogSectionBlock = dynamic(() => import("@/components/blog/BlogSection"), {
   ssr: false,
-  loading: () => (
-    <section id="blog" className="mt-16 rounded-3xl border border-slate-800 bg-slate-950/90 p-10 text-center text-slate-400">
-      <LocalizedSkeleton uiKey="loading.blog" />
-    </section>
-  ),
+  loading: () => null,
 });
 
 const GitHubActivity = dynamic(
@@ -192,7 +180,7 @@ const Home = () => {
           <Services servicesSection={servicesSection} />
         </ScrollReveal>
         <ScrollReveal variant="fadeUp">
-          <RecentProject projects={projects} />
+          <RecentProject projects={projects} totalCount={content?.projects?.length} />
         </ScrollReveal>
         <ScrollReveal variant="fadeUp">
           <EducationSection items={education} variant="home" />

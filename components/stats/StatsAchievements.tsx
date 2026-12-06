@@ -51,6 +51,8 @@ export default function StatsAchievements({ section }: { section: StatsSection }
 
   const inProgressCount = section.learningItems.filter((i) => i.status === "in_progress").length;
 
+  if (!section.metrics.length && !section.chartPoints.length && !section.learningItems.length) return null;
+
   return (
     <section
       id="stats"
@@ -89,11 +91,7 @@ export default function StatsAchievements({ section }: { section: StatsSection }
         </p>
       </div>
 
-      {section.metrics.length === 0 ? (
-        <p className="relative z-10 py-10 text-center text-slate-500">
-          {t("stats.noMetrics")}
-        </p>
-      ) : (
+      {section.metrics.length > 0 && (
         <div className="relative z-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {section.metrics.map((metric, i) => {
             const accent = METRIC_ACCENT[metric.id] ?? DEFAULT_ACCENT;

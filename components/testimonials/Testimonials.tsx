@@ -1,14 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ReviewPublic, TestimonialsSection } from "@/lib/types";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { ReviewParticles } from "./ReviewParticles";
-import { ReviewsGlobe } from "./ReviewsGlobe";
 import { ReviewDetailModal } from "./ReviewDetailModal";
 import { AddReviewModal } from "./AddReviewModal";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+
+// Three.js globe only loads once there are approved reviews to show
+const ReviewsGlobe = dynamic(() => import("./ReviewsGlobe").then((m) => m.ReviewsGlobe), { ssr: false });
 
 const defaultSection: TestimonialsSection = {
   title: "Voices orbiting the globe",
@@ -61,6 +64,9 @@ export default function Testimonials({
     loadReviews();
   }, [loadReviews]);
 
+  // No real reviews → render nothing (no loading text, no placeholder testimonials)
+  if (loading || reviews.length === 0) return null;
+
   return (
     <section
       id="reviews"
@@ -98,19 +104,7 @@ export default function Testimonials({
         <div className="relative mx-auto mt-10 h-[min(640px,75vh)] w-full max-w-5xl overflow-hidden rounded-2xl border border-slate-800/80 bg-black/40">
           <ReviewsGlobe reviews={reviews} />
 
-          {!loading && reviews.length > 0 && (
-            <ReviewParticles reviews={reviews} newReviewIds={newReviewIds} onSelect={setSelected} />
-          )}
-
-          {loading && (
-            <div className="absolute inset-0 z-30 flex items-center justify-center text-slate-400">
-              Loading voices from around the world...
-            </div>
-          )}
-
-          {!loading && reviews.length === 0 && (
-            <EmptyOrbitState onAdd={() => setAddOpen(true)} ctaLabel={section.ctaLabel} />
-          )}
+          <ReviewParticles reviews={reviews} newReviewIds={newReviewIds} onSelect={setSelected} />
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-24 bg-gradient-to-t from-slate-950 to-transparent" />
         </div>
@@ -130,26 +124,5 @@ export default function Testimonials({
       <ReviewDetailModal review={selected} onClose={() => setSelected(null)} />
       <AddReviewModal open={addOpen} onClose={() => setAddOpen(false)} onSubmitted={loadReviews} />
     </section>
-  );
-}
-
-function motionGlobeBgLayer() {
-  return (
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_rgba(6,182,212,0.12)_0%,_transparent_40%)]" />
-  );
-}
-
-function EmptyOrbitState({ onAdd, ctaLabel }: { onAdd: () => void; ctaLabel: string }) {
-  return (
-    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 p-6 text-center">
-      <p className="max-w-sm text-slate-400">Be the first voice in orbit — share your experience.</p>
-      <button
-        type="button"
-        onClick={onAdd}
-        className="rounded-full border border-purple/50 px-6 py-2 text-purple hover:bg-purple/10"
-      >
-        {ctaLabel}
-      </button>
-    </div>
   );
 }

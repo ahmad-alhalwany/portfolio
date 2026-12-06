@@ -32,6 +32,8 @@ export default function BlogSection({ section = defaultSection }: { section?: Bl
   const latest = posts[0];
   const older = posts.slice(1);
 
+  if (loading || !latest) return null;
+
   return (
     <section id="blog" className="mt-16 rounded-3xl border border-slate-800 bg-slate-950/90 p-6 shadow-2xl shadow-purple/10 lg:p-10">
       <div className="mb-10 text-center">
@@ -42,13 +44,7 @@ export default function BlogSection({ section = defaultSection }: { section?: Bl
         <p className="mx-auto mt-3 max-w-2xl text-slate-300">{section.description}</p>
       </div>
 
-      {loading && <p className="text-center text-slate-400">{t("blog.loading")}</p>}
-
-      {!loading && !latest && (
-        <p className="text-center text-slate-400">{t("blog.empty")}</p>
-      )}
-
-      {!loading && latest && (
+      {latest && (
         <div className="space-y-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}

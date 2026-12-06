@@ -95,7 +95,7 @@
       },
       {
         "key": "languages",
-        "value": "AR native · EN B2 · DE A2 → B1"
+        "value": "AR native · EN B2 · DE B1"
       }
     ],
     "bentoTitle": "Identity fragments"
@@ -972,7 +972,7 @@
     {
       "id": 1,
       "institution": "Tishreen University",
-      "title": "Bachelor · AI Engineering — ZAB-recognised in Germany",
+      "title": "B.Sc. AI Engineering, Tishreen University",
       "desc": "",
       "className": "md:col-span-2",
       "thumbnail": "/education/Tishreen.jpeg",
@@ -981,7 +981,8 @@
       "featured": true,
       "timeline": [
         "I started studying at university in 2017.",
-        "I graduated in 2023 with a degree in Information Technology and Artificial Intelligence."
+        "I graduated in 2023 with a degree in Information Technology and Artificial Intelligence.",
+        "ZAB-recognised in Germany."
       ],
       "projects": [
         "Built an NLP based app to classify people's reactions to some emotional categories.",
@@ -1362,12 +1363,12 @@
         "id": "de",
         "name": "German",
         "nativeLabel": "Deutsch",
-        "levelLabel": "A2 · studying for B1",
-        "level": "a2",
-        "progress": 48,
-        "progressLabel": "Progress toward B1",
+        "levelLabel": "B1 (placement test) — B1 course in progress",
+        "level": "b1",
+        "progress": 60,
+        "progressLabel": "Proficiency",
         "flag": "🇩🇪",
-        "note": "VHS A2 course + self-study — working toward B1 for work and daily life in Germany.",
+        "note": "Placed at B1 by placement test; now taking a B1 course for work and daily life in Germany.",
         "learning": true
       }
     ]
@@ -1469,7 +1470,7 @@
   },
   "statsSection": {
     "title": "Impact, Learning & Growth",
-    "description": "Focused professional credentials from Meta and DeepLearning.AI — plus German language progress — aligned with AI application development and production ML work.",
+    "description": "Focused professional credentials from Meta and DeepLearning.AI — plus German at B1 — aligned with AI application development and production ML work.",
     "metrics": [
       {
         "id": "certs",
@@ -1481,7 +1482,7 @@
         "id": "active",
         "label": "Courses in progress",
         "value": 1,
-        "description": "German A2 — VHS learning portal"
+        "description": "German B1 — VHS learning portal"
       },
       {
         "id": "ml",
@@ -1509,17 +1510,17 @@
     "learningDescription": "Active courses with progress, plus recent completions. Open a card to continue a course or verify a certificate on Coursera.",
     "learningItems": [
       {
-        "id": "progress-a2-de",
-        "title": "A2 German Course",
+        "id": "progress-b1-de",
+        "title": "B1 German Course",
         "platform": "Other",
         "category": "Languages",
         "issuer": "VHS Learning Portal",
         "progress": 50,
         "status": "in_progress",
-        "url": "https://a2.vhs-lernportal.de/wws/9.php#/wws/home.php",
-        "summary": "Structured A2 German — grammar, vocabulary, and communication for everyday situations.",
+        "url": "https://b1.vhs-lernportal.de/wws/9.php#/wws/home.php",
+        "summary": "Structured B1 German — grammar, vocabulary, and communication for work and everyday situations.",
         "skills": [
-          "German A2",
+          "German B1",
           "Grammar",
           "Listening & reading"
         ]

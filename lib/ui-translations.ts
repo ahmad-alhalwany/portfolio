@@ -101,6 +101,7 @@ export type UiKey =
   | "projects.liveSite"
   | "projects.caseStudy"
   | "projects.videoSummary"
+  | "projects.watchDemo"
   | "work.titleLead"
   | "work.titleAccent"
   | "work.subtitle"
@@ -265,6 +266,7 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "projects.liveSite": "Live site",
     "projects.caseStudy": "Case study",
     "projects.videoSummary": "Video summary",
+    "projects.watchDemo": "Watch demo video",
     "work.titleLead": "Work",
     "work.titleAccent": "experience",
     "work.subtitle": "Roles where I shipped real products — from internship to full-stack ownership.",
@@ -432,6 +434,7 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "projects.liveSite": "Live site",
     "projects.caseStudy": "Case study",
     "projects.videoSummary": "Video summary",
+    "projects.watchDemo": "Demovideo ansehen",
     "work.titleLead": "Berufs",
     "work.titleAccent": "erfahrung",
     "work.subtitle":

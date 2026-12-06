@@ -13,17 +13,18 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type Props = {
   projects?: Project[];
+  /** Real project count; omitted while CMS content is still loading */
+  totalCount?: number;
 };
 
 const FEATURED_COUNT = 5;
 
-const RecentProject = ({ projects = defaultProjects }: Props) => {
+const RecentProject = ({ projects = defaultProjects, totalCount }: Props) => {
   const { t } = useLocale();
   const featured = getFeaturedProjects(projects, FEATURED_COUNT);
   const [hero, ...rest] = featured;
   const sidebar = rest.slice(0, 2);
   const bottomRow = rest.slice(2);
-  const totalCount = projects.length;
   const videoProjects = projects.filter((p) => p.video);
 
   if (!hero) return null;
@@ -41,6 +42,24 @@ const RecentProject = ({ projects = defaultProjects }: Props) => {
       </ScrollReveal>
 
       <div className="mx-auto mt-10 max-w-6xl px-4">
+        {videoProjects.length > 0 && (
+          <div className="mb-16">
+            <h3 className="section-title text-center text-2xl md:text-3xl">
+              {t("projects.demoLead")} <span className="text-purple">{t("projects.demoAccent")}</span>
+            </h3>
+            <p className="section-body mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed md:text-base">
+              {t("projects.demoDesc")}
+            </p>
+            <div className="mt-8 space-y-8">
+              {videoProjects.map((project) => (
+                <ScrollReveal key={project.id} variant="fadeUp">
+                  <ProjectVideoCard project={project} />
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <ScrollReveal className="lg:col-span-7" variant="fadeUp">
             <ProjectShowcaseCard project={hero} variant="hero" />
@@ -71,30 +90,14 @@ const RecentProject = ({ projects = defaultProjects }: Props) => {
           </div>
         )}
 
-        {videoProjects.length > 0 && (
-          <div className="mt-16">
-            <h3 className="section-title text-center text-2xl md:text-3xl">
-              {t("projects.demoLead")} <span className="text-purple">{t("projects.demoAccent")}</span>
-            </h3>
-            <p className="section-body mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed md:text-base">
-              {t("projects.demoDesc")}
-            </p>
-            <div className="mt-8 space-y-8">
-              {videoProjects.map((project) => (
-                <ScrollReveal key={project.id} variant="fadeUp">
-                  <ProjectVideoCard project={project} />
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        )}
-
         <ScrollReveal className="mt-10 flex justify-center" variant="fadeUp" delay={0.15}>
           <Link
             href="/projects"
             className="btn-press group inline-flex items-center gap-3 rounded-full border border-purple/40 bg-purple/10 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-purple/60 hover:bg-purple/20"
           >
-            {t("projects.viewAllCount").replace("{n}", String(totalCount))}
+            {totalCount
+              ? t("projects.viewAllCount").replace("{n}", String(totalCount))
+              : t("projects.viewAll")}
             <FaArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </Link>
         </ScrollReveal>

@@ -38,7 +38,7 @@ export default function PrivacyPage() {
               Datenschutz-Grundverordnung (DSGVO) ist:
             </p>
             <p className="mt-3 text-sm">
-              Ahmad Al-Halwany
+              Ahmad Alhalwany
               <br />
               Trier, Germany
               <br />

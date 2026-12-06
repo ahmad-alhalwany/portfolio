@@ -5,7 +5,7 @@ export const defaultEducationItems: EducationItem[] = [
   {
     id: 1,
     institution: "Tishreen University",
-    title: "Information Technology & AI Engineering (Bachelor)",
+    title: "B.Sc. AI Engineering, Tishreen University",
     desc: "",
     className: "md:col-span-2",
     thumbnail: "/education/Tishreen.jpeg",

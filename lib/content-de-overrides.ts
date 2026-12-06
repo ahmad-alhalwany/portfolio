@@ -57,7 +57,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       { key: "standort", value: "Trier, Deutschland · vor Ort, hybrid & remote" },
       { key: "arbeitserlaubnis", value: "Chancenkarte · arbeitsberechtigt · keine Arbeitgeber-Sponsorship nötig" },
       { key: "verfügbarkeit", value: "Sofort verfügbar" },
-      { key: "sprachen", value: "AR Muttersprache · EN B2 · DE A2 → B1" },
+      { key: "sprachen", value: "AR Muttersprache · EN B2 · DE B1" },
     ],
     bentoTitle: "Identitätsfragmente",
   },
@@ -317,9 +317,9 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         id: "de",
         name: "Deutsch",
         nativeLabel: "Deutsch",
-        levelLabel: "A2 · Lernziel B1",
-        progressLabel: "Fortschritt Richtung B1",
-        note: "VHS A2-Kurs + Selbststudium — auf dem Weg zu B1 für Arbeit und Alltag in Deutschland.",
+        levelLabel: "B1 (Einstufungstest) — B1-Kurs läuft",
+        progressLabel: "Kenntnisstand",
+        note: "Per Einstufungstest auf B1 eingestuft; aktuell im B1-Kurs für Arbeit und Alltag in Deutschland.",
         learning: true,
       },
     ],
@@ -447,7 +447,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   statsSection: {
     title: "Wirkung, Lernen & Wachstum",
     description:
-      "Ausgewählte Zertifikate von Meta und DeepLearning.AI — plus Deutsch A2 — abgestimmt auf AI Application Development und Production-ML-Arbeit.",
+      "Ausgewählte Zertifikate von Meta und DeepLearning.AI — plus Deutsch B1 — abgestimmt auf AI Application Development und Production-ML-Arbeit.",
     metrics: [
       {
         id: "certs",
