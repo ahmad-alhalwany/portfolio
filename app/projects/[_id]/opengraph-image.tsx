@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getContent } from "@/lib/content";
 
-export const alt = "Project case study — Ahmad Al-Halwany";
+export const alt = "Project case study — Ahmad Alhalwany";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -86,7 +86,7 @@ export default async function ProjectOGImage({ params }: { params: { _id: string
               </span>
             ))}
           </div>
-          <span style={{ fontSize: 22, color: "#64748b" }}>Ahmad Al-Halwany</span>
+          <span style={{ fontSize: 22, color: "#64748b" }}>Ahmad Alhalwany</span>
         </div>
       </div>
     ),

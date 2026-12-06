@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: {
     ...(rootMetadata.alternates as { canonical?: string } | undefined),
     types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: "Ahmad Al-Halwany — Blog RSS" }],
+      "application/rss+xml": [{ url: "/feed.xml", title: "Ahmad Alhalwany — Blog RSS" }],
     },
   },
   formatDetection: {

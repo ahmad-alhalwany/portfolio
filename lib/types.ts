@@ -16,6 +16,8 @@ export type HeroSection = {
   resumeLabel?: string;
   resumeLabelDe?: string;
   resumeTagline?: string;
+  /** One short line under the headline, e.g. spoken languages */
+  facts?: string;
 };
 
 export type AboutMeta = {
@@ -411,6 +413,8 @@ export type DeepPartial<T> = T extends readonly (infer U)[]
       : T;
 
 export type Content = {
+  /** Bump in data/content.json to make git content replace older Redis/admin copies */
+  contentVersion?: number;
   hero: HeroSection;
   aboutSection?: AboutSection;
   gridItems: GridItem[];

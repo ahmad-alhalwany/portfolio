@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   }
 
   return buildPageMetadata({
-    title: `${project.title} | Ahmad Al-Halwany`,
+    title: `${project.title} | Ahmad Alhalwany`,
     description: project.des,
     path: `/projects/${project.id}`,
     image: project.img || siteConfig.defaultOgImage,

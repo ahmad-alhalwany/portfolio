@@ -293,7 +293,7 @@ export function CVShowcase({
                 >
                   Ahmad
                   <span className="block bg-gradient-to-r from-purple via-violet-300 to-cyan-300 bg-clip-text text-transparent">
-                    Al-Halwany
+                    Alhalwany
                   </span>
                 </p>
                 <p className="relative mt-2 font-mono text-[10px] text-purple/80">{tagline}</p>

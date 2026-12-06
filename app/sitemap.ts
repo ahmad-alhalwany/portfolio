@@ -39,18 +39,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.75,
     },
     {
-      url: absoluteUrl("/now"),
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-    {
-      url: absoluteUrl("/uses"),
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
       url: absoluteUrl("/imprint"),
       lastModified: now,
       changeFrequency: "yearly",

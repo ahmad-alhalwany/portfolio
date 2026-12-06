@@ -3,16 +3,17 @@ import { Content, DeepPartial } from "@/lib/types";
 /** German overlays — merged onto English `content.json` when locale is `de`. */
 export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   hero: {
-    subtitle: "ahmad.dev / ki-anwendungen · Festanstellung",
-    title: "Hallo, ich bin Ahmad — AI Application Developer.",
+    subtitle: "",
+    title: "Ahmad Alhalwany",
     headlineLead: "",
     flipWords: [],
     headlineEnd: "",
-    availabilityBadge: "Offen für Festanstellungen",
-    description:
-      "Ich entwickle produktionsreife KI-Produkte end-to-end — ML-Modelle, LLM/RAG-Systeme und die Full-Stack-Apps darum herum.",
-    ctaLabel: "Projekte entdecken",
-    secondaryCtaLabel: "Einstellung? Kontakt",
+    availabilityBadge: "Offen für Festanstellungen in Deutschland",
+    description: "Full-Stack- & KI-Engineer — Python, FastAPI, Next.js, LLM-Agenten",
+    facts: "Arabisch (Muttersprache) · Englisch (B2) · Deutsch (B1)",
+    ctaLabel: "Lebenslauf herunterladen",
+    ctaLink: "/resume/ahmad-alhalwany-ai-de.pdf",
+    secondaryCtaLabel: "Kontakt",
     resumeLabel: "CV laden (EN)",
     resumeLabelDe: "Lebenslauf (DE)",
     resumeTagline: "CV · Englisch & Deutsch",
@@ -57,7 +58,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       { key: "standort", value: "Trier, Deutschland · vor Ort, hybrid & remote" },
       { key: "arbeitserlaubnis", value: "Chancenkarte · arbeitsberechtigt · keine Arbeitgeber-Sponsorship nötig" },
       { key: "verfügbarkeit", value: "Sofort verfügbar" },
-      { key: "sprachen", value: "AR Muttersprache · EN B2 · DE A2 → B1" },
+      { key: "sprachen", value: "AR Muttersprache · EN B2 · DE B1" },
     ],
     bentoTitle: "Identitätsfragmente",
   },
@@ -94,6 +95,77 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
   ],
   projects: [
+    {
+      id: 10,
+      title: "Idea-to-Venture Agent Pipeline",
+      des: "Eine Multi-Agenten-Pipeline, die aus einer rohen Geschäftsidee einen geprüften Venture-Plan macht — mit menschlichen Freigabe-Gates in jeder Phase.",
+      video: {
+        src: "/videos/idea-to-venture-demo.mp4",
+        poster: "/videos/idea-to-venture-demo.jpg",
+        label:
+          "Demovideo der Idea-to-Venture Agent Pipeline: Einreichen einer Idee, Agenten-Phasen und menschliche Freigabe-Gates (ohne Ton, Untertitel eingebrannt)",
+        summary:
+          "Das Demo zeigt, wie der Eigentümer eine Geschäftsidee einreicht und Intake-Fragen beantwortet. Danach werden die Markt-, Finanz- und Planphasen erstellt, vom Critic-Agenten geprüft und von einem Menschen freigegeben, zurückgeschickt oder überschrieben.",
+      },
+      whatItDoes: [
+        "Nimmt eine Geschäftsidee entgegen und führt einen Intake-Schritt mit Fragen an den Eigentümer durch.",
+        "Spezialisierte Agenten erstellen Markt-, Finanz- und Planergebnisse; ein Critic-Agent prüft sie.",
+        "Ein Mensch gibt jede Phase frei, schickt sie zurück oder überschreibt sie; nachgelagerte Phasen werden als veraltet markiert, wenn sich eine frühere ändert.",
+      ],
+      howItWorks: [
+        "LangGraph-Orchestrierung mit interrupt() für Human-in-the-Loop-Gates und PostgresSaver-Checkpoints, sodass Läufe pausieren und fortgesetzt werden können.",
+        "FastAPI-Backend; PostgreSQL mit Row-Level Security (separate App-Rolle ohne Superuser-Rechte, FORCE RLS, Tenant-ID über set_config).",
+        "Append-only-Audit-Log mit Hash-Kette (manipulationssicher).",
+        "RAG mit pgvector (HNSW-Index, nomic-embed-text-Embeddings, Ähnlichkeitsschwelle, Schutz gegen Embedding-Modellwechsel).",
+        "LLM-Wrapper mit Provider-Fallback: Groq → OpenRouter → Cloudflare → Gemini → Ollama.",
+        "Evals mit Regression-Gate in der GitHub-Actions-CI; Alembic-Migrationen; Langfuse-Tracing; Redis-Rate-Limiting.",
+      ],
+      decisions: [
+        "Finanzzahlen werden in Python berechnet, nicht vom LLM.",
+        "Kein stiller Mock im Echtbetrieb: Fallen alle LLM-Provider aus, schlägt der Lauf sichtbar fehl.",
+        "Alembic-Migrationen sind die einzige Quelle der Wahrheit für das Schema.",
+        "Die Mandantentrennung wird in der Datenbank erzwungen (FORCE RLS mit einer Rolle ohne Superuser-Rechte), nicht nur im Anwendungscode.",
+        "Menschliche Freigabe-Gates mit Veraltet-Markierung halten nachgelagerte Ergebnisse konsistent mit vorgelagerten Änderungen.",
+      ],
+      limitations: [
+        "Die Erkennung von Konflikten zwischen Budget und Kosten ist noch nicht im Code umgesetzt.",
+        "Der Critic ist auf kleineren Fallback-Modellen schwächer.",
+        "Die Klassifizierung von Wettbewerbern kann falsch sein.",
+        "Die Ähnlichkeit beim sprachübergreifenden Retrieval ist geringer als innerhalb derselben Sprache.",
+      ],
+    },
+    {
+      id: 11,
+      title: "Cosonova — Kreative Social-Plattform",
+      des: "Eine vollständige Social-Plattform für Kreative — Web, Android und ein Echtzeit-Backend — von einem einzigen Entwickler konzipiert, gebaut und bereitgestellt.",
+      video: {
+        src: "/videos/cosonova-demo.mp4",
+        poster: "/videos/cosonova-demo.jpg",
+        label:
+          "Demovideo von Cosonova, einer kreativen Social-Plattform: Home-Feed, Reels, Chat, Communities und Marktplatz (ohne Ton, Untertitel eingebrannt)",
+        summary:
+          "Ein Rundgang durch Cosonova, aufgenommen mit Demo-Konten: Home-Feed mit täglichen Challenges und Stories, Discover, Reels, Echtzeit-Chat, Communities, Bazaar, Shop, Resource Library, Bottles auf der Karte und die Cosmic-Pass-Pläne.",
+      },
+      whatItDoes: [
+        "Home-Feed mit täglichen Challenges und Stories, Discover und Reels (kurze vertikale Videos).",
+        "Echtzeit-Chat und Communities.",
+        "Bazaar (Marktplatz für kreative Arbeiten), Shop (digitale Produkte) und eine Resource Library.",
+        "„Bottles“: eine Nachricht werfen, andere fangen sie auf einer Karte.",
+        "Cosmic Pass Premium-Pläne.",
+      ],
+      howItWorks: [
+        "Django + Django REST Framework API; Django Channels (WebSocket) für Echtzeit-Chat; Sprach- und Videoanrufe mit WebRTC.",
+        "Next.js-Web-App und eine Expo-(React-Native-)Android-App.",
+        "Google- & Apple-Anmeldung, 2FA, Stripe-Abonnements, Medien auf Cloudflare R2.",
+        "Bereitgestellt mit Docker Compose auf einem Hetzner-VPS hinter Caddy (automatisches HTTPS).",
+        "GitHub-Actions-CI mit pytest und Playwright.",
+      ],
+      decisions: [
+        "Hosting von AWS auf Docker Compose auf einem Hetzner-VPS hinter Caddy mit automatischem HTTPS migriert.",
+        "Ein API-Backend bedient sowohl die Next.js-Web-App als auch die Expo-Android-App.",
+        "Das Demovideo selbst wurde mit einem Playwright-Skript und Demo-Konten aufgenommen.",
+      ],
+    },
     {
       id: 1,
       title: "Plaze-Shop — E-Commerce-Website",
@@ -224,75 +296,12 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
   ],
   skillsSection: {
-    title: "Skills & Technologien, mit denen ich arbeite",
-    description:
-      "KI/ML und LLM-Systeme zuerst — dann Backend, Frontend und DevOps für produktionsreife KI-Anwendungen.",
+    title: "Skills",
+    description: "",
     categories: [
-      {
-        id: 1,
-        title: "KI / ML",
-        skills: [
-          { id: 1, name: "Machine Learning" },
-          { id: 2, name: "Deep Learning" },
-          { id: 3, name: "Computer Vision (OpenCV, Keras, CNNs, MobileNetV3)" },
-          { id: 4, name: "Grad-CAM (Explainable AI)" },
-          { id: 5, name: "NLP" },
-        ],
-      },
-      {
-        id: 2,
-        title: "Generative AI / LLMs",
-        skills: [
-          { id: 1, name: "LLM integration" },
-          { id: 2, name: "RAG (retrieval-augmented generation)" },
-          { id: 3, name: "Embeddings" },
-          { id: 4, name: "Prompt engineering" },
-          { id: 5, name: "Multi-provider LLM orchestration" },
-        ],
-      },
-      {
-        id: 3,
-        title: "Backend",
-        skills: [
-          { id: 1, name: "Python" },
-          { id: 2, name: "FastAPI" },
-          { id: 3, name: "Django" },
-          { id: 4, name: "REST APIs" },
-          { id: 5, name: "PostgreSQL" },
-        ],
-      },
-      {
-        id: 4,
-        title: "Frontend",
-        skills: [
-          { id: 1, name: "Next.js" },
-          { id: 2, name: "React" },
-          { id: 3, name: "TypeScript" },
-          { id: 4, name: "Tailwind CSS" },
-        ],
-      },
-      {
-        id: 5,
-        title: "DevOps",
-        skills: [
-          { id: 1, name: "Docker" },
-          { id: 2, name: "Linux" },
-          { id: 3, name: "Git" },
-          { id: 4, name: "CI/CD" },
-        ],
-      },
-      {
-        id: 6,
-        title: "Soft Skills",
-        skills: [
-          { id: 1, name: "Problemlösung" },
-          { id: 2, name: "Teamarbeit" },
-          { id: 3, name: "Anpassungsfähigkeit" },
-          { id: 4, name: "Projektmanagement" },
-          { id: 5, name: "Analytisches Denken" },
-          { id: 6, name: "Eigenverantwortung" },
-        ],
-      },
+      { id: 1, title: "Backend" },
+      { id: 2, title: "Frontend & Mobile" },
+      { id: 3, title: "KI & Infrastruktur" },
     ],
   },
   languagesSection: {
@@ -317,9 +326,9 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         id: "de",
         name: "Deutsch",
         nativeLabel: "Deutsch",
-        levelLabel: "A2 · Lernziel B1",
-        progressLabel: "Fortschritt Richtung B1",
-        note: "VHS A2-Kurs + Selbststudium — auf dem Weg zu B1 für Arbeit und Alltag in Deutschland.",
+        levelLabel: "B1 (Einstufungstest) — B1-Kurs läuft",
+        progressLabel: "Kenntnisstand",
+        note: "Per Einstufungstest auf B1 eingestuft; aktuell im B1-Kurs für Arbeit und Alltag in Deutschland.",
         learning: true,
       },
     ],
@@ -447,7 +456,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   statsSection: {
     title: "Wirkung, Lernen & Wachstum",
     description:
-      "Ausgewählte Zertifikate von Meta und DeepLearning.AI — plus Deutsch A2 — abgestimmt auf AI Application Development und Production-ML-Arbeit.",
+      "Ausgewählte Zertifikate von Meta und DeepLearning.AI — plus Deutsch B1 — abgestimmt auf AI Application Development und Production-ML-Arbeit.",
     metrics: [
       {
         id: "certs",

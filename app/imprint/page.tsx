@@ -36,7 +36,7 @@ export default function ImprintPage() {
             <dl className="space-y-1.5 text-sm">
               <div className="flex gap-3">
                 <dt className="w-32 shrink-0 text-page-muted">Name:</dt>
-                <dd>Ahmad Al-Halwany</dd>
+                <dd>Ahmad Alhalwany</dd>
               </div>
               <div className="flex gap-3">
                 <dt className="w-32 shrink-0 text-page-muted">Anschrift:</dt>
@@ -91,8 +91,8 @@ export default function ImprintPage() {
           <section className="rounded-2xl border border-page bg-page-card p-6">
             <h2 className="mb-3 text-xl font-semibold text-page-fg">Inhaltlich Verantwortlicher / Responsible for content</h2>
             <p className="text-sm leading-relaxed">
-              Ahmad Al-Halwany (same as above). Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:
-              Ahmad Al-Halwany, Trier, Germany.
+              Ahmad Alhalwany (same as above). Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:
+              Ahmad Alhalwany, Trier, Germany.
             </p>
           </section>
 

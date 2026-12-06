@@ -111,16 +111,16 @@ type InProgressSeed = {
 /** Courses actively in progress — shown first in Impact & Growth. */
 const IN_PROGRESS_COURSES: InProgressSeed[] = [
   {
-    id: "progress-a2-de",
-    title: "A2 German Course",
+    id: "progress-b1-de",
+    title: "B1 German Course",
     issuer: "VHS Learning Portal",
     platform: "Other",
     category: "Languages",
     progress: 50,
-    url: "https://a2.vhs-lernportal.de/wws/9.php#/wws/home.php",
+    url: "https://b1.vhs-lernportal.de/wws/9.php#/wws/home.php",
     summary:
-      "Structured A2 German — grammar, vocabulary, and communication for everyday situations.",
-    skills: ["German A2", "Grammar", "Listening & reading"],
+      "Structured B1 German — grammar, vocabulary, and communication for work and everyday situations.",
+    skills: ["German B1", "Grammar", "Listening & reading"],
   },
 ];
 
@@ -251,7 +251,7 @@ export function getCertificatesStatsSection(): StatsSection {
       id: "active",
       label: "Courses in progress",
       value: inProgress.length,
-      description: "German A2 — VHS learning portal",
+      description: "German B1 — VHS learning portal",
     },
     {
       id: "ml",

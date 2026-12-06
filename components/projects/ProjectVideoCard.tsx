@@ -23,7 +23,11 @@ export function ProjectDemoVideo({ video }: { video: ProjectVideo }) {
         preload="none"
         aria-label={video.label}
         title={video.label}
-      />
+      >
+        <a href={video.src} className="text-purple underline">
+          {t("projects.watchDemo")}
+        </a>
+      </video>
       <figcaption className="section-body mt-3 text-sm leading-relaxed">
         <span className="font-semibold text-purple">{t("projects.videoSummary")}: </span>
         {video.summary}
@@ -121,7 +125,7 @@ export function ProjectWriteup({ project }: { project: Project }) {
   );
 }
 
-/** Homepage card: video + full write-up for projects that have a demo video. */
+/** Homepage card: video, title, tagline and links; the full write-up lives on the case-study page. */
 export function ProjectVideoCard({ project }: { project: Project }) {
   const { t } = useLocale();
   if (!project.video) return null;
@@ -143,9 +147,6 @@ export function ProjectVideoCard({ project }: { project: Project }) {
             <FaArrowRight className="h-3 w-3" />
           </Link>
         </div>
-      </div>
-      <div className="mt-6">
-        <ProjectWriteup project={project} />
       </div>
     </article>
   );

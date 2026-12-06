@@ -4,7 +4,7 @@ import { buildPageMetadata, siteConfig } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: `Work Experience | ${siteConfig.shortName}`,
   description:
-    "Career timeline of Ahmad Al-Halwany — AI application development, full-stack engineering, and production ML/LLM work.",
+    "Career timeline of Ahmad Alhalwany — AI application development, full-stack engineering, and production ML/LLM work.",
   path: "/experience",
 });
 

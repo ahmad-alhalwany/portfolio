@@ -190,7 +190,7 @@ export function SiteNavbar({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href={isFull ? "#home" : items[0]?.link ?? "/"}
-            aria-label={isFull ? "Ahmad.dev home" : "Back to home"}
+            aria-label={isFull ? "Ahmad Alhalwany — home" : "Back to home"}
             className="group flex shrink-0 items-center gap-2.5 focus-ring rounded-lg"
           >
             <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-purple/30 bg-page-card-solid transition duration-300 group-hover:border-purple/60 group-hover:shadow-[0_0_24px_-6px_var(--glow-purple)]">
@@ -199,8 +199,9 @@ export function SiteNavbar({
             </span>
             <span className="flex min-w-0 flex-col">
               <span className="text-xs font-bold tracking-tight text-page-fg sm:text-sm">
-                Ahmad<span className="text-purple">.</span>dev
+                Ahmad Alhalwany
               </span>
+              <span className="sr-only"> — </span>
               <span className="max-w-[5.5rem] truncate text-[8px] font-semibold uppercase tracking-[0.14em] text-page-muted sm:max-w-[7rem] sm:text-[9px] sm:tracking-[0.18em] xl:max-w-[9rem]">
                 {isFull ? t("nav.hireReady") : t("nav.insights")}
               </span>
@@ -398,7 +399,7 @@ export function SiteNavbar({
                   <ThemeToggle />
                 </div>
                 <p className="text-center text-[10px] uppercase tracking-[0.3em] text-page-muted">
-                  Ahmad Al-Halwany · AI Application Developer
+                  Ahmad Alhalwany · AI Application Developer
                 </p>
               </div>
             </motion.div>

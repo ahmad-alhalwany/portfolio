@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/blog";
 import { siteConfig } from "@/lib/seo";
 
-export const alt = "Article — Ahmad Al-Halwany";
+export const alt = "Article — Ahmad Alhalwany";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -85,10 +85,10 @@ export default async function BlogPostOGImage({ params }: { params: { slug: stri
                 </span>
               ))
             ) : (
-              <span style={{ fontSize: 22, color: "#64748b" }}>ahmad.dev / blog</span>
+              <span style={{ fontSize: 22, color: "#64748b" }}>Ahmad Alhalwany · Blog</span>
             )}
           </div>
-          <span style={{ fontSize: 22, color: "#64748b" }}>Ahmad Al-Halwany</span>
+          <span style={{ fontSize: 22, color: "#64748b" }}>Ahmad Alhalwany</span>
         </div>
       </div>
     ),

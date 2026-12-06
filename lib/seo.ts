@@ -2,20 +2,19 @@ import type { Metadata } from "next";
 import { BlogPostPublic, Project } from "./types";
 
 export const siteConfig = {
-  name: "Ahmad Al-Halwany",
-  shortName: "Ahmad Al-Halwany",
-  title: "Ahmad Al-Halwany | AI Application Developer",
+  name: "Ahmad Alhalwany",
+  shortName: "Ahmad Alhalwany",
+  title: "Ahmad Alhalwany | AI Application Developer",
   description:
-    "Ahmad Halwany — AI Application Developer building production AI products with ML, LLM/RAG and full-stack (Python, Next.js). Portfolio and live projects.",
+    "Ahmad Alhalwany — AI Application Developer building production AI products with ML, LLM/RAG and full-stack (Python, Next.js). Portfolio and live projects.",
   locale: "en_US",
   language: "en",
   email: "ahmad.s.alhalwany@gmail.com",
-  twitterHandle: "@ahmad_alhalwany",
   githubUrl: "https://github.com/ahmad-alhalwany",
   linkedinUrl: "https://www.linkedin.com/in/ahmad-alhalwany/",
   defaultOgImage: "/opengraph-image",
   keywords: [
-    "Ahmad Al-Halwany",
+    "Ahmad Alhalwany",
     "AI Application Developer",
     "machine learning",
     "LLM",
@@ -125,7 +124,6 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
       title,
       description,
       images: [imageUrl],
-      creator: siteConfig.twitterHandle,
     },
   };
 }

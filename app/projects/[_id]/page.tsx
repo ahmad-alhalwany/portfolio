@@ -17,7 +17,7 @@ export async function generateStaticParams() {
   const ids = new Set<number>();
   for (const p of bundled.projects ?? []) ids.add(p.id);
   for (const p of content.projects ?? []) ids.add(p.id);
-  return [...ids].map((id) => ({ _id: String(id) }));
+  return Array.from(ids, (id) => ({ _id: String(id) }));
 }
 
 type PageProps = {
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return buildPageMetadata({
     title: `${project.title} | Project case study`,
-    description: project.des || project.challenge || `Project case study by Ahmad Al-Halwany.`,
+    description: project.des || project.challenge || `Project case study by Ahmad Alhalwany.`,
     path: `/projects/${project.id}`,
     image: project.img,
     type: "article",
@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: PageProps) {
             name: project.title,
             description: project.des,
             url: `/projects/${project.id}`,
-            author: { "@type": "Person", name: "Ahmad Al-Halwany" },
+            author: { "@type": "Person", name: "Ahmad Alhalwany" },
           },
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

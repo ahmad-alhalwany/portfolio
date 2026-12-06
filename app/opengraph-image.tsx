@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
               </span>
             ))}
           </div>
-          <span style={{ fontSize: 22, color: "#64748b" }}>ahmad.dev</span>
+          <span style={{ fontSize: 22, color: "#64748b" }}>Portfolio</span>
         </div>
       </div>
     ),

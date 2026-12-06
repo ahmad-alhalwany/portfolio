@@ -37,7 +37,7 @@ export const defaultAboutSection: AboutSection = {
     { key: "mode", value: "employment · not freelance" },
     { key: "stack", value: "ml · llm/rag · python · next.js" },
     { key: "timezone", value: "Germany · CET (Trier)" },
-    { key: "languages", value: "AR native · EN B2 · DE A2 → B1" },
+    { key: "languages", value: "AR native · EN B2 · DE B1" },
   ],
   bentoTitle: "Identity fragments",
 };

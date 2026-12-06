@@ -16,9 +16,6 @@ function socialLabelFromUrl(url: string): string {
   const u = url.toLowerCase();
   if (u.includes("github")) return "GitHub profile";
   if (u.includes("linkedin")) return "LinkedIn profile";
-  if (u.includes("twitter") || u.includes("x.com")) return "X (Twitter) profile";
-  if (u.includes("instagram")) return "Instagram profile";
-  if (u.includes("facebook")) return "Facebook profile";
   if (u.includes("xing")) return "Xing profile";
   if (u.startsWith("mailto:")) return "Email Ahmad";
   return "Social profile";
@@ -70,15 +67,16 @@ function FooterBrand() {
     <Link
       href="#home"
       className="group flex flex-col items-center gap-2 focus-ring rounded-xl px-2 py-1"
-      aria-label="Ahmad Al-Halwany — back to top"
+      aria-label="Ahmad Alhalwany — back to top"
     >
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple/25 bg-page-card-solid shadow-[0_0_24px_-6px_var(--glow-purple)] transition duration-300 group-hover:border-purple/50 group-hover:shadow-[0_0_32px_-4px_var(--glow-purple)]">
         <FaCode className="h-5 w-5 text-purple transition group-hover:scale-110" />
       </span>
       <span className="text-center">
         <span className="block text-xl font-bold tracking-tight text-page-fg md:text-2xl">
-          Ahmad<span className="text-purple">.</span>dev
+          Ahmad Alhalwany
         </span>
+        <span className="sr-only"> — </span>
         <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.28em] text-page-muted transition group-hover:text-page-fg">
           {t("footer.brandTagline")}
         </span>

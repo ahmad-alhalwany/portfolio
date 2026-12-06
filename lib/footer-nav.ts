@@ -15,12 +15,11 @@ const FOOTER_KEYS: {
   download?: boolean;
 }[] = [
   { key: "nav.home", href: "#home" },
-  { key: "nav.about", href: "#about" },
   { key: "nav.projects", href: "#projects" },
   { key: "nav.experience", href: "#work" },
-  { key: "nav.education", href: "#education" },
-  { key: "nav.blog", href: "#blog" },
+  { key: "nav.skills", href: "#skills" },
   { key: "nav.contact", href: "#contact" },
+  { key: "nav.blog", href: "/blog" },
   {
     key: "nav.cvEn",
     href: (resume) => resolveResumeUrl(getResumeEnUrl(resume)),
@@ -34,8 +33,6 @@ const FOOTER_KEYS: {
 ];
 
 const LEGAL_LINKS: { labelEn: string; labelDe: string; href: string }[] = [
-  { labelEn: "Now", labelDe: "Aktuell", href: "/now" },
-  { labelEn: "Uses", labelDe: "Setup", href: "/uses" },
   { labelEn: "Impressum", labelDe: "Impressum", href: "/imprint" },
   { labelEn: "Privacy", labelDe: "Datenschutz", href: "/privacy" },
 ];
