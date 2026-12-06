@@ -95,6 +95,77 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
   ],
   projects: [
     {
+      id: 10,
+      title: "Idea-to-Venture Agent Pipeline",
+      des: "Eine Multi-Agenten-Pipeline, die aus einer rohen Geschäftsidee einen geprüften Venture-Plan macht — mit menschlichen Freigabe-Gates in jeder Phase.",
+      video: {
+        src: "/videos/idea-to-venture-demo.mp4",
+        poster: "/videos/idea-to-venture-demo.jpg",
+        label:
+          "Demovideo der Idea-to-Venture Agent Pipeline: Einreichen einer Idee, Agenten-Phasen und menschliche Freigabe-Gates (ohne Ton, Untertitel eingebrannt)",
+        summary:
+          "Das Demo zeigt, wie der Eigentümer eine Geschäftsidee einreicht und Intake-Fragen beantwortet. Danach werden die Markt-, Finanz- und Planphasen erstellt, vom Critic-Agenten geprüft und von einem Menschen freigegeben, zurückgeschickt oder überschrieben.",
+      },
+      whatItDoes: [
+        "Nimmt eine Geschäftsidee entgegen und führt einen Intake-Schritt mit Fragen an den Eigentümer durch.",
+        "Spezialisierte Agenten erstellen Markt-, Finanz- und Planergebnisse; ein Critic-Agent prüft sie.",
+        "Ein Mensch gibt jede Phase frei, schickt sie zurück oder überschreibt sie; nachgelagerte Phasen werden als veraltet markiert, wenn sich eine frühere ändert.",
+      ],
+      howItWorks: [
+        "LangGraph-Orchestrierung mit interrupt() für Human-in-the-Loop-Gates und PostgresSaver-Checkpoints, sodass Läufe pausieren und fortgesetzt werden können.",
+        "FastAPI-Backend; PostgreSQL mit Row-Level Security (separate App-Rolle ohne Superuser-Rechte, FORCE RLS, Tenant-ID über set_config).",
+        "Append-only-Audit-Log mit Hash-Kette (manipulationssicher).",
+        "RAG mit pgvector (HNSW-Index, nomic-embed-text-Embeddings, Ähnlichkeitsschwelle, Schutz gegen Embedding-Modellwechsel).",
+        "LLM-Wrapper mit Provider-Fallback: Groq → OpenRouter → Cloudflare → Gemini → Ollama.",
+        "Evals mit Regression-Gate in der GitHub-Actions-CI; Alembic-Migrationen; Langfuse-Tracing; Redis-Rate-Limiting.",
+      ],
+      decisions: [
+        "Finanzzahlen werden in Python berechnet, nicht vom LLM.",
+        "Kein stiller Mock im Echtbetrieb: Fallen alle LLM-Provider aus, schlägt der Lauf sichtbar fehl.",
+        "Alembic-Migrationen sind die einzige Quelle der Wahrheit für das Schema.",
+        "Die Mandantentrennung wird in der Datenbank erzwungen (FORCE RLS mit einer Rolle ohne Superuser-Rechte), nicht nur im Anwendungscode.",
+        "Menschliche Freigabe-Gates mit Veraltet-Markierung halten nachgelagerte Ergebnisse konsistent mit vorgelagerten Änderungen.",
+      ],
+      limitations: [
+        "Die Erkennung von Konflikten zwischen Budget und Kosten ist noch nicht im Code umgesetzt.",
+        "Der Critic ist auf kleineren Fallback-Modellen schwächer.",
+        "Die Klassifizierung von Wettbewerbern kann falsch sein.",
+        "Die Ähnlichkeit beim sprachübergreifenden Retrieval ist geringer als innerhalb derselben Sprache.",
+      ],
+    },
+    {
+      id: 11,
+      title: "Cosonova — Kreative Social-Plattform",
+      des: "Eine vollständige Social-Plattform für Kreative — Web, Android und ein Echtzeit-Backend — von einem einzigen Entwickler konzipiert, gebaut und bereitgestellt.",
+      video: {
+        src: "/videos/cosonova-demo.mp4",
+        poster: "/videos/cosonova-demo.jpg",
+        label:
+          "Demovideo von Cosonova, einer kreativen Social-Plattform: Home-Feed, Reels, Chat, Communities und Marktplatz (ohne Ton, Untertitel eingebrannt)",
+        summary:
+          "Ein Rundgang durch Cosonova, aufgenommen mit Demo-Konten: Home-Feed mit täglichen Challenges und Stories, Discover, Reels, Echtzeit-Chat, Communities, Bazaar, Shop, Resource Library, Bottles auf der Karte und die Cosmic-Pass-Pläne.",
+      },
+      whatItDoes: [
+        "Home-Feed mit täglichen Challenges und Stories, Discover und Reels (kurze vertikale Videos).",
+        "Echtzeit-Chat und Communities.",
+        "Bazaar (Marktplatz für kreative Arbeiten), Shop (digitale Produkte) und eine Resource Library.",
+        "„Bottles“: eine Nachricht werfen, andere fangen sie auf einer Karte.",
+        "Cosmic Pass Premium-Pläne.",
+      ],
+      howItWorks: [
+        "Django + Django REST Framework API; Django Channels (WebSocket) für Echtzeit-Chat; Sprach- und Videoanrufe mit WebRTC.",
+        "Next.js-Web-App und eine Expo-(React-Native-)Android-App.",
+        "Google- & Apple-Anmeldung, 2FA, Stripe-Abonnements, Medien auf Cloudflare R2.",
+        "Bereitgestellt mit Docker Compose auf einem Hetzner-VPS hinter Caddy (automatisches HTTPS).",
+        "GitHub-Actions-CI mit pytest und Playwright.",
+      ],
+      decisions: [
+        "Hosting von AWS auf Docker Compose auf einem Hetzner-VPS hinter Caddy mit automatischem HTTPS migriert.",
+        "Ein API-Backend bedient sowohl die Next.js-Web-App als auch die Expo-Android-App.",
+        "Das Demovideo selbst wurde mit einem Playwright-Skript und Demo-Konten aufgenommen.",
+      ],
+    },
+    {
       id: 1,
       title: "Plaze-Shop — E-Commerce-Website",
       des: "Produkte und Baumaterialien nahtlos entdecken — mit einer in Next.js gebauten Oberfläche.",
