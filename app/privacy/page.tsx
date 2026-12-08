@@ -116,17 +116,7 @@ export default function PrivacyPage() {
           </section>
 
           <section className="rounded-2xl border border-page bg-page-card p-6">
-            <h2 className="mb-3 text-xl font-semibold text-page-fg">7. Newsletter (Buttondown)</h2>
-            <p className="text-sm leading-relaxed">
-              Wenn Sie sich für den Newsletter anmelden, wird Ihre E-Mail-Adresse über{" "}
-              <strong>Buttondown</strong> gespeichert. Sie können jederzeit über den Link in jeder
-              E-Mail abmelden. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung, jederzeit
-              widerrufbar).
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-page bg-page-card p-6">
-            <h2 className="mb-3 text-xl font-semibold text-page-fg">8. Ihre Rechte / Your GDPR rights</h2>
+            <h2 className="mb-3 text-xl font-semibold text-page-fg">7. Ihre Rechte / Your GDPR rights</h2>
             <p className="text-sm leading-relaxed">
               Sie haben gemäß DSGVO die folgenden Rechte:
             </p>
@@ -154,7 +144,7 @@ export default function PrivacyPage() {
           </section>
 
           <section className="rounded-2xl border border-page bg-page-card p-6">
-            <h2 className="mb-3 text-xl font-semibold text-page-fg">9. Cookies</h2>
+            <h2 className="mb-3 text-xl font-semibold text-page-fg">8. Cookies</h2>
             <p className="text-sm leading-relaxed">
               Diese Website verwendet zwei Arten von Cookies:
             </p>

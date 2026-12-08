@@ -14,7 +14,6 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "verify": "next lint && tsc --noEmit",
-    "setup:community": "node scripts/setup-community.mjs",
     "sync:certs": "npx tsx scripts/sync-education-certs.mjs"
   },
   "dependencies": {

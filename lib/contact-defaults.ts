@@ -10,10 +10,9 @@ export const defaultContactSection: ContactSection = {
   email: "ahmad.s.alhalwany@gmail.com",
   calendlyUrl: "",
   linkedinUrl: "https://www.linkedin.com/in/ahmad-alhalwany/",
-  resumeUrl: "/resume/ahmad-alhalwany-ai-en.pdf",
-  resumeUrlDe: "/resume/ahmad-alhalwany-ai-de.pdf",
+  resumeUrl: "/CV_Ahmad_Halwany_EN.pdf",
+  resumeUrlDe: "/CV_Ahmad_Halwany_EN.pdf",
   highlights: [
-    { id: "h1", value: "4+", label: "years experience" },
     { id: "h2", value: "AI Apps", label: "ML · LLM/RAG · full-stack" },
     { id: "h3", value: "1–2 days", label: "recruiter reply time" },
   ],

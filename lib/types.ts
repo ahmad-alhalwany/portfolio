@@ -73,6 +73,8 @@ export type ProjectMetric = {
 export type Project = {
   id: number;
   title: string;
+  /** Plain-language summary rendered first on the case-study page, before any technical detail */
+  plainSummary?: string;
   des: string;
   img: string;
   spareImg?: string;

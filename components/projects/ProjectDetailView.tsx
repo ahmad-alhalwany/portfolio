@@ -133,13 +133,18 @@ export function ProjectDetailView({ project, projects }: Props) {
             <span className="inline-flex rounded-full border border-purple/30 bg-purple/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-purple">
               {isCompact ? "Compact case study" : "Case study"}
             </span>
-            <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-page-fg sm:text-4xl lg:text-5xl">
               {project.title}
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            {project.plainSummary ? (
+              <p className="section-body max-w-xl text-base leading-relaxed sm:text-lg">
+                {project.plainSummary}
+              </p>
+            ) : null}
+            <p className="section-body max-w-xl text-base leading-relaxed sm:text-lg">
               {project.des}
             </p>
-            {project.demoNote ? <p className="text-sm text-slate-400">{project.demoNote}</p> : null}
+            {project.demoNote ? <p className="text-sm text-page-muted">{project.demoNote}</p> : null}
 
             {project.video ? (
               <ProjectLinks project={project} />
@@ -191,8 +196,8 @@ export function ProjectDetailView({ project, projects }: Props) {
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple">
                 {t("projects.gallery")}
               </p>
-              <h2 className="mt-1 text-2xl font-bold text-white">{t("projects.galleryTitle")}</h2>
-              <p className="mt-2 text-sm text-slate-400">{t("projects.galleryHint")}</p>
+              <h2 className="mt-1 font-display text-2xl font-bold text-page-fg">{t("projects.galleryTitle")}</h2>
+              <p className="mt-2 text-sm text-page-muted">{t("projects.galleryHint")}</p>
             </div>
             <ProjectGallery images={galleryImages} title={project.title} />
           </div>
@@ -200,16 +205,16 @@ export function ProjectDetailView({ project, projects }: Props) {
 
         {/* Bottom nav */}
         <ScrollReveal className="mt-16" variant="fadeUp">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-3xl border border-slate-800 bg-slate-950/80 p-6 sm:flex-row">
+          <div className="surface-panel flex flex-col items-center justify-between gap-4 p-6 sm:flex-row">
             {prev ? (
               <Link
                 href={`/projects/${prev.id}`}
-                className="group flex items-center gap-3 text-slate-300 transition hover:text-white"
+                className="group flex items-center gap-3 text-page-muted transition hover:text-page-fg"
               >
                 <FaChevronLeft className="h-4 w-4 text-purple transition group-hover:-translate-x-0.5" />
                 <div className="text-left">
-                  <span className="text-xs uppercase tracking-wider text-slate-500">Previous</span>
-                  <span className="block font-semibold">{prev.title}</span>
+                  <span className="text-xs uppercase tracking-wider text-page-muted">Previous</span>
+                  <span className="block font-display font-semibold text-page-fg">{prev.title}</span>
                 </div>
               </Link>
             ) : (
@@ -217,18 +222,18 @@ export function ProjectDetailView({ project, projects }: Props) {
             )}
             <Link
               href={isCompact ? "/projects" : "/#projects"}
-              className="rounded-full border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:border-purple hover:text-white"
+              className="rounded-full border border-page px-5 py-2.5 text-sm font-medium text-page-fg transition hover:border-purple hover:text-purple"
             >
               All projects
             </Link>
             {next ? (
               <Link
                 href={`/projects/${next.id}`}
-                className="group flex items-center gap-3 text-slate-300 transition hover:text-white sm:text-right"
+                className="group flex items-center gap-3 text-page-muted transition hover:text-page-fg sm:text-right"
               >
                 <div className="text-right">
-                  <span className="text-xs uppercase tracking-wider text-slate-500">Next</span>
-                  <span className="block font-semibold">{next.title}</span>
+                  <span className="text-xs uppercase tracking-wider text-page-muted">Next</span>
+                  <span className="block font-display font-semibold text-page-fg">{next.title}</span>
                 </div>
                 <FaChevronRight className="h-4 w-4 text-purple transition group-hover:translate-x-0.5" />
               </Link>

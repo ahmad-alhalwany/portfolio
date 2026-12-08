@@ -9,7 +9,6 @@ import { BlogPostPublic } from "@/lib/types";
 import { extractTocFromHtml, injectHeadingIds, TocItem } from "@/lib/blog-toc";
 import { FaArrowLeft, FaClock } from "react-icons/fa";
 import { BlogComments } from "@/components/blog/BlogComments";
-import { BlogArticleNewsletter } from "@/components/newsletter/BlogArticleNewsletter";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { BlogShareButtons } from "@/components/blog/BlogShareButtons";
 import { CodeBlockCopyEnhancer } from "@/components/blog/CodeBlockCopyEnhancer";
@@ -118,7 +117,6 @@ export function BlogArticleLayout({ post }: { post: BlogPostPublic }) {
             <div className="flex justify-center">
               <BlogShareButtons title={post.title} slug={post.slug} />
             </div>
-            <BlogArticleNewsletter />
             <BlogComments postSlug={post.slug} />
           </div>
         </div>

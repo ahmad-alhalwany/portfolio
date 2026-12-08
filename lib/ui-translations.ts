@@ -36,16 +36,6 @@ export type UiKey =
   | "blog.commentSending"
   | "blog.commentPending"
   | "blog.commentError"
-  | "newsletter.kicker"
-  | "newsletter.title"
-  | "newsletter.subtitle"
-  | "newsletter.placeholder"
-  | "newsletter.cta"
-  | "newsletter.sending"
-  | "newsletter.consent"
-  | "newsletter.consentRequired"
-  | "newsletter.success"
-  | "newsletter.error"
   | "lang.en"
   | "lang.de"
   | "lang.switchToEn"
@@ -146,16 +136,6 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "blog.commentSending": "Sending…",
     "blog.commentPending": "Thanks! Your comment will appear after approval.",
     "blog.commentError": "Could not post your comment. Try again later.",
-    "newsletter.kicker": "Newsletter",
-    "newsletter.title": "Stay in the loop",
-    "newsletter.subtitle": "Occasional notes on engineering, projects, and new articles — no spam.",
-    "newsletter.placeholder": "you@company.com",
-    "newsletter.cta": "Subscribe",
-    "newsletter.sending": "Subscribing…",
-    "newsletter.consent": "I agree to receive email updates and can unsubscribe anytime.",
-    "newsletter.consentRequired": "Please confirm you want to receive emails.",
-    "newsletter.success": "Thanks — you are on the list.",
-    "newsletter.error": "Could not subscribe. Try again later.",
     "lang.en": "EN",
     "lang.de": "DE",
     "lang.switchToEn": "Switch to English",
@@ -257,16 +237,6 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "blog.commentSending": "Wird gesendet…",
     "blog.commentPending": "Danke! Dein Kommentar erscheint nach Freigabe.",
     "blog.commentError": "Kommentar konnte nicht gesendet werden.",
-    "newsletter.kicker": "Newsletter",
-    "newsletter.title": "Auf dem Laufenden bleiben",
-    "newsletter.subtitle": "Gelegentliche Updates zu Engineering, Projekten und neuen Artikeln.",
-    "newsletter.placeholder": "du@firma.de",
-    "newsletter.cta": "Abonnieren",
-    "newsletter.sending": "Wird gesendet…",
-    "newsletter.consent": "Ich möchte E-Mails erhalten und kann mich jederzeit abmelden.",
-    "newsletter.consentRequired": "Bitte bestätige den Erhalt von E-Mails.",
-    "newsletter.success": "Danke — du bist auf der Liste.",
-    "newsletter.error": "Anmeldung fehlgeschlagen. Bitte später erneut versuchen.",
     "lang.en": "EN",
     "lang.de": "DE",
     "lang.switchToEn": "Auf Englisch wechseln",

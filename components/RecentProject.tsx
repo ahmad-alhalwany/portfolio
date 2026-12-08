@@ -32,10 +32,10 @@ const RecentProject = ({ projects = [], totalCount }: Props) => {
         {t("projects.featuredLead")} <span className="text-purple">{t("projects.featuredAccent")}</span>
       </SectionHeading>
 
-      <div className="mx-auto mt-8 max-w-6xl space-y-6 px-4">
-        {withVideo.map((project) => (
-          <ScrollReveal key={project.id} variant="fadeUp">
-            <ProjectVideoCard project={project} />
+      <div className="mx-auto mt-10 max-w-6xl space-y-6 px-4">
+        {withVideo.map((project, index) => (
+          <ScrollReveal key={project.id} variant="fadeUp" delay={0.04 * index}>
+            <ProjectVideoCard project={project} index={index + 1} />
           </ScrollReveal>
         ))}
 

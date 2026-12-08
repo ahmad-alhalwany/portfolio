@@ -11,9 +11,6 @@ import {
   FaCheck,
 } from "react-icons/fa";
 import { ContactSection } from "@/lib/types";
-import { Spotlight } from "@/components/ui/Spotlight";
-import { ShootingStars } from "@/components/ui/shooting-stars";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { HireInquiryForm } from "./HireInquiryForm";
 import { cn } from "@/lib/utils";
 import { ResumeDownloads, resumeUrlsFromContent } from "@/components/resume/ResumeDownloads";
@@ -79,17 +76,14 @@ export default function HireMeSection({ contact }: { contact: ContactSection }) 
   };
 
   return (
-    <section className="relative mt-12 w-full overflow-hidden" id="contact">
-      <div className="pointer-events-none absolute inset-0">
-        <Spotlight className="-top-32 left-0 md:-left-20" fill="white" />
-        <Spotlight className="top-10 left-full h-[60vh] w-[40vw]" fill="#8b5cf6" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(139,92,246,0.15)_0%,_transparent_60%)]" />
-        <ShootingStars
-          minSpeed={8}
-          maxSpeed={18}
-          starColor="#e9d5ff"
-          trailColor="#7c3aed"
-          className="opacity-50"
+    <section className="relative mt-12 w-full overflow-hidden py-8" id="contact">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div
+          className="absolute bottom-0 left-1/2 h-[28rem] w-[52rem] -translate-x-1/2 rounded-full opacity-75 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 60%, rgba(124, 58, 237, 0.2) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 72%)",
+          }}
         />
       </div>
 
@@ -107,33 +101,26 @@ export default function HireMeSection({ contact }: { contact: ContactSection }) 
             </span>
             {contact.badge}
           </span>
-          <p className="mt-3 text-sm text-slate-400">{contact.availability}</p>
+          <p className="mt-3 text-sm text-page-muted">{contact.availability}</p>
 
           <h2 className="heading mt-6 max-w-4xl lg:max-w-[50vw]">
             {displayHeading.lead}{" "}
             <span className="text-purple">{displayHeading.highlight}</span>
           </h2>
 
-          <div className="mt-4 max-w-2xl">
-            <TextGenerateEffect
-              words={contact.description}
-              className="text-center text-sm text-slate-300 md:text-base"
-            />
-          </div>
+          <p className="section-body mt-4 max-w-2xl text-center text-sm leading-relaxed md:text-base">
+            {contact.description}
+          </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {contact.highlights.map((h, i) => (
-              <motion.span
+            {contact.highlights.map((h) => (
+              <span
                 key={h.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="rounded-full border border-slate-700 bg-slate-950/80 px-4 py-2 text-xs text-slate-300 md:text-sm"
+                className="rounded-full border border-page bg-page-card px-4 py-2 text-xs text-page-muted backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-slate-300 md:text-sm"
               >
                 <span className="font-semibold text-purple">{h.value}</span>{" "}
                 {h.label}
-              </motion.span>
+              </span>
             ))}
           </div>
 
@@ -223,26 +210,26 @@ export default function HireMeSection({ contact }: { contact: ContactSection }) 
                 <FaBriefcase className="h-5 w-5 text-purple" />
               </span>
               <div>
-                <p className="text-lg font-semibold text-white">For recruiters & hiring managers</p>
-                <p className="text-sm text-slate-500">Full-time · Based in Trier, Germany · On-site, hybrid & remote (CET)</p>
+                <p className="font-display text-lg font-semibold text-page-fg">
+                  For recruiters & hiring managers
+                </p>
+                <p className="text-sm text-page-muted">
+                  Full-time · Based in Trier, Germany · On-site, hybrid & remote (CET)
+                </p>
               </div>
             </div>
 
             <ul className="space-y-4">
-              {VALUE_PROPS.map((item, i) => (
-                <motion.li
+              {VALUE_PROPS.map((item) => (
+                <li
                   key={item.title}
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
                   className={cn(
-                    "rounded-2xl border border-slate-800 bg-slate-950/60 p-5 transition hover:border-purple/30"
+                    "surface-panel rounded-2xl p-5 transition hover:border-purple/40"
                   )}
                 >
-                  <p className="font-medium text-white">{item.title}</p>
-                  <p className="mt-1 text-sm text-slate-400">{item.body}</p>
-                </motion.li>
+                  <p className="font-display font-semibold text-page-fg">{item.title}</p>
+                  <p className="section-body mt-1 text-sm leading-relaxed">{item.body}</p>
+                </li>
               ))}
             </ul>
 

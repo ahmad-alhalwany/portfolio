@@ -13,11 +13,16 @@ type Props = {
 };
 
 function extractTags(projects: Project[]): string[] {
-  const set = new Set<string>();
+  const counts = new Map<string, number>();
   for (const p of projects) {
-    for (const name of techNames(p)) set.add(name);
+    for (const name of techNames(p)) {
+      if (name.toLowerCase().includes("gemini")) continue;
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
   }
-  return Array.from(set).sort((a, b) => a.localeCompare(b));
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([name]) => name);
 }
 
 export function ProjectsExplorer({ projects }: Props) {
@@ -43,22 +48,22 @@ export function ProjectsExplorer({ projects }: Props) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-950/40 p-4 md:flex-row md:items-center md:justify-between md:p-5">
+      <div className="surface-panel mb-8 flex flex-col gap-4 rounded-2xl p-4 md:flex-row md:items-center md:justify-between md:p-5">
         <div className="relative max-w-md flex-1">
-          <FaSearch className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <FaSearch className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-page-muted" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name, description, or tech…"
-            className="w-full rounded-xl border border-white/10 bg-black/40 py-2.5 pl-9 pr-9 text-sm text-white placeholder:text-slate-500 focus:border-purple/50 focus:outline-none focus:ring-1 focus:ring-purple/40"
+            className="w-full rounded-xl border border-page bg-page-card-solid py-2.5 pl-10 pr-9 text-sm text-page-fg placeholder:text-page-muted focus:border-purple/50 focus:outline-none focus:ring-2 focus:ring-purple/30 dark:border-slate-800 dark:bg-slate-950/80"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-500 hover:bg-white/5 hover:text-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-page-muted hover:bg-purple/10 hover:text-page-fg"
             >
               <FaTimes className="h-3 w-3" />
             </button>
@@ -70,23 +75,23 @@ export function ProjectsExplorer({ projects }: Props) {
             <button
               type="button"
               onClick={() => setActiveTag(null)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-full px-3 py-1.5 font-mono text-xs font-medium transition ${
                 !activeTag
-                  ? "bg-purple text-white"
-                  : "border border-white/10 bg-black/30 text-slate-300 hover:border-purple/40 hover:text-white"
+                  ? "bg-purple text-white shadow-sm"
+                  : "border border-page bg-page-card-solid text-page-muted hover:border-purple/40 hover:text-page-fg dark:border-slate-800 dark:bg-slate-950/70"
               }`}
             >
-              All
+              All ({projects.length})
             </button>
             {allTags.slice(0, 10).map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => setActiveTag((current) => (current === tag ? null : tag))}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                className={`rounded-full px-3 py-1.5 font-mono text-xs font-medium transition ${
                   activeTag === tag
-                    ? "bg-purple text-white"
-                    : "border border-white/10 bg-black/30 text-slate-300 hover:border-purple/40 hover:text-white"
+                    ? "bg-purple text-white shadow-sm"
+                    : "border border-page bg-page-card-solid text-page-muted hover:border-purple/40 hover:text-page-fg dark:border-slate-800 dark:bg-slate-950/70"
                 }`}
               >
                 {tag}
@@ -99,15 +104,15 @@ export function ProjectsExplorer({ projects }: Props) {
       {filtered.length > 0 ? (
         <ProjectsGrid projects={filtered} />
       ) : (
-        <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-12 text-center">
-          <p className="text-slate-400">No projects match your filters.</p>
+        <div className="surface-panel rounded-2xl p-12 text-center">
+          <p className="text-page-muted">No projects match your filters.</p>
           <button
             type="button"
             onClick={() => {
               setQuery("");
               setActiveTag(null);
             }}
-            className="mt-3 rounded-full border border-white/15 px-4 py-2 text-xs text-slate-300 transition hover:border-purple/40 hover:text-white"
+            className="mt-3 rounded-full border border-page px-4 py-2 text-xs font-medium text-page-fg transition hover:border-purple/50 hover:text-purple"
           >
             Reset filters
           </button>

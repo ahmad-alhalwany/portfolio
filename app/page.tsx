@@ -78,7 +78,7 @@ const Home = () => {
     <main id="main-content" className="relative mx-auto flex flex-col items-center justify-center overflow-hidden bg-page px-5 sm:px-10">
       <div className="max-w-7xl w-full">
         <SiteNavbar items={navItems} />
-        <Hero hero={hero} />
+        <Hero hero={hero} projectCount={content?.projects?.length} />
         <ScrollReveal variant="fadeUp">
           <RecentProject projects={projects} totalCount={content?.projects?.length} />
         </ScrollReveal>

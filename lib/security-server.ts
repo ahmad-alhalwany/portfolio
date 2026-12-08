@@ -12,8 +12,7 @@ export type GuardAction =
   | "comment"
   | "login"
   | "upload"
-  | "analytics"
-  | "newsletter";
+  | "analytics";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -24,7 +23,6 @@ const RATE_LIMITS: Record<GuardAction, { limit: number; windowMs: number }> = {
   login: { limit: 8, windowMs: 15 * 60 * 1000 },
   upload: { limit: 12, windowMs: 60 * 60 * 1000 },
   analytics: { limit: 120, windowMs: 60 * 1000 },
-  newsletter: { limit: 6, windowMs: 60 * 60 * 1000 },
 };
 
 function getHostnameFromRequest(request: NextRequest): string {

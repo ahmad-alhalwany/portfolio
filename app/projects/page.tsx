@@ -26,16 +26,20 @@ export default async function ProjectsPage() {
       <div className="mx-auto max-w-6xl">
         <Link
           href="/#projects"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-purple"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-page-muted transition hover:text-purple"
         >
           <FaHome className="h-4 w-4" />
           Back to home
         </Link>
 
         <header className="mb-12 max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple">Portfolio</p>
-          <h1 className="mt-2 text-4xl font-bold text-white md:text-5xl">All projects</h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-400">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-purple">
+            Portfolio
+          </p>
+          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-page-fg md:text-5xl">
+            All projects
+          </h1>
+          <p className="section-body mt-4 text-base leading-relaxed">
             Featured builds with full case studies and screenshots. Use the filters below to narrow
             down by technology. Additional GitHub repos are documented as compact text-only studies.
           </p>

@@ -1,30 +1,39 @@
 import React from "react";
-import { Spotlight } from "./ui/Spotlight";
 import { HeroSection } from "@/lib/types";
 import { HeroIntro } from "./hero/HeroIntro";
 
 type HeroProps = {
   hero: HeroSection;
+  projectCount?: number;
 };
 
-const Hero = ({ hero }: HeroProps) => {
+const Hero = ({ hero, projectCount }: HeroProps) => {
   return (
-    <div className="scroll-mt-24 pb-20 pt-20 md:pt-24" id="home">
-      <div>
-        <Spotlight className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen" fill="white" />
-        <Spotlight className="top-10 left-full h-[80vh] w-[50vw]" fill="purple" />
-        <Spotlight className="top-28 left-40 h-[80vh] w-[50vw]" fill="blue" />
-        <Spotlight className="top-24 left-32 h-[80vh] w-[50vw]" fill="cyan" />
+    <section
+      className="relative scroll-mt-24 pb-16 pt-24 md:pb-20 md:pt-32"
+      id="home"
+    >
+      {/* Pure CSS atmospheric mesh + crisp architectural grid (zero SVG blur cost) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 overflow-hidden"
+      >
+        <div
+          className="absolute left-1/2 top-0 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full opacity-80 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 35%, rgba(124, 58, 237, 0.24) 0%, rgba(14, 165, 233, 0.12) 45%, transparent 72%)",
+          }}
+        />
+        <div className="bg-architectural-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,black_30%,transparent_80%)]" />
       </div>
-      <div className="absolute left-0 top-0 flex h-screen w-full items-center justify-center bg-page-dots">
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-page [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:[mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-      </div>
-      <div className="relative z-10 my-16 flex justify-center md:my-20">
-        <div className="flex w-full max-w-6xl flex-col items-center px-2">
-          <HeroIntro hero={hero} />
+
+      <div className="relative z-10 flex justify-center">
+        <div className="flex w-full max-w-5xl flex-col items-center px-2">
+          <HeroIntro hero={hero} projectCount={projectCount} />
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

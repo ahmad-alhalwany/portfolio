@@ -1,14 +1,33 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ClientBoot } from "@/components/root/ClientBoot";
 import { RootJsonLd } from "@/components/seo/RootJsonLd";
-import { CookieConsent } from "@/components/cookies/CookieConsent";
-import { AskAhmadChat } from "@/components/chat/AskAhmadChat";
 import { rootMetadata } from "@/lib/seo";
 import { getCachedLocalizedContent } from "@/lib/cached-content";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", preload: true });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  variable: "--font-sans",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   ...rootMetadata,
@@ -43,15 +62,17 @@ export default async function RootLayout({
   const initialContent = await getCachedLocalizedContent("en");
 
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`dark ${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={inter.className}>
+      <body className="font-sans">
         <RootJsonLd />
         <ClientBoot initialContent={initialContent}>{children}</ClientBoot>
-        <CookieConsent />
-        <AskAhmadChat />
       </body>
     </html>
   );

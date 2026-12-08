@@ -5,6 +5,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { Project } from "@/lib/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getProjectHighlight } from "@/lib/project-utils";
+import { getProjectTechStack } from "@/lib/project-tech";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { SIZES } from "@/lib/image-config";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,7 @@ export function ProjectShowcaseCard({ project, variant = "standard", className }
   const { t } = useLocale();
   const isHero = variant === "hero";
   const highlight = getProjectHighlight(project);
+  const techItems = getProjectTechStack(project.iconLists).slice(0, isHero ? 6 : 5);
   const hasLive = Boolean(project.liveDemoUrl?.trim());
   const hasGithub = Boolean(project.githubUrl?.trim());
 
@@ -28,104 +30,97 @@ export function ProjectShowcaseCard({ project, variant = "standard", className }
     <Link
       href={`/projects/${project.id}`}
       className={cn(
-        "interactive-card group flex h-full flex-col overflow-hidden bg-slate-950/80",
-        isHero ? "lg:min-h-[420px]" : "min-h-[280px]",
+        "surface-panel hover-lift group flex h-full flex-col overflow-hidden transition-colors hover:border-purple/40",
+        isHero ? "lg:min-h-[420px]" : "min-h-[300px]",
         className
       )}
     >
       <div
         className={cn(
-          "relative w-full shrink-0 overflow-hidden border-b border-slate-800/80 bg-[#13162D]",
-          isHero ? "h-52 sm:h-60 md:h-64" : "h-40 sm:h-44"
+          "relative w-full shrink-0 overflow-hidden border-b border-page bg-slate-900 dark:border-slate-800/80",
+          isHero ? "aspect-[16/9]" : "aspect-[16/10]"
         )}
       >
         <OptimizedImage
-          src="/bg.png"
-          alt=""
+          src={project.img}
+          alt={project.title}
           fill
           sizes={isHero ? SIZES.projectCard : SIZES.projectThumb}
-          className="object-cover opacity-90"
+          className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
         />
         <div
-          className={cn(
-            "absolute inset-x-0 bottom-0 z-10 flex items-end justify-center px-3 sm:px-4",
-            isHero ? "h-[11rem] sm:h-[13rem]" : "h-[8.5rem] sm:h-[9.5rem]"
-          )}
-        >
-          <div className="relative h-full w-full max-w-md min-h-[7rem]">
-            <OptimizedImage
-              src={project.img}
-              alt={project.title}
-              fill
-              sizes={SIZES.projectThumb}
-              className="object-contain object-bottom transition duration-500 group-hover:scale-[1.02]"
-            />
-          </div>
-        </div>
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent"
+        />
 
-        <div className="absolute left-3 top-3 z-20 flex flex-wrap gap-2 sm:left-4 sm:top-4">
+        <div className="absolute left-3 top-3 z-20 flex flex-wrap gap-1.5 sm:left-4 sm:top-4">
           {isHero && (
-            <span className="rounded-full border border-purple/40 bg-purple/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-purple sm:text-xs">
+            <span className="rounded-full border border-purple/45 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-purple backdrop-blur-md">
               Featured
             </span>
           )}
           {hasLive && (
-            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-400">
+            <span className="rounded-full border border-emerald-400/40 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-emerald-300 backdrop-blur-md">
               Live
             </span>
           )}
           {hasGithub && (
-            <span className="rounded-full border border-slate-600 bg-slate-900/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-300">
+            <span className="rounded-full border border-slate-500/40 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-slate-200 backdrop-blur-md">
               GitHub
             </span>
           )}
           {!hasGithub && project.codeOnRequest && (
-            <span className="rounded-full border border-slate-600 bg-slate-900/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-300">
+            <span className="rounded-full border border-slate-500/40 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-slate-200 backdrop-blur-md">
               {t("projects.codeOnRequest")}
             </span>
           )}
         </div>
       </div>
 
-      <div className={cn("flex flex-1 flex-col", isHero ? "p-6 md:p-8" : "p-5")}>
+      <div className={cn("flex flex-1 flex-col", isHero ? "p-6 md:p-7" : "p-5")}>
         <h3
           className={cn(
-            "font-bold leading-snug text-white transition group-hover:text-purple",
+            "font-display font-bold leading-snug tracking-tight text-page-fg transition group-hover:text-purple",
             isHero ? "text-xl md:text-2xl" : "text-lg"
           )}
         >
           {project.title}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm font-medium text-purple/90">{highlight}</p>
+        <p className="mt-1.5 line-clamp-2 text-sm font-medium text-purple">{highlight}</p>
 
-        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-400">{project.des}</p>
+        <p className="section-body mt-2 line-clamp-2 flex-1 text-sm leading-relaxed">
+          {project.des}
+        </p>
 
-        {project.demoNote ? <p className="mt-2 text-xs text-slate-400">{project.demoNote}</p> : null}
+        {project.demoNote ? (
+          <p className="mt-2 text-xs text-page-muted">{project.demoNote}</p>
+        ) : null}
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-page pt-4 dark:border-slate-800/80">
           <div className="flex items-center">
-            {project.iconLists.slice(0, isHero ? 6 : 4).map((icon, index) => (
+            {techItems.map((item, index) => (
               <div
-                key={`${icon}-${index}`}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/80 lg:h-9 lg:w-9"
-                style={{ transform: `translateX(-${4 * index}px)` }}
+                key={`${item.icon}-${index}`}
+                title={item.name}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-page bg-page-card-solid shadow-sm dark:border-slate-700/80 dark:bg-slate-950"
+                style={{ transform: `translateX(-${5 * index}px)` }}
               >
                 <OptimizedImage
-                  src={icon}
-                  alt=""
-                  width={22}
-                  height={22}
+                  src={item.icon}
+                  alt={item.name}
+                  width={20}
+                  height={20}
                   sizes={SIZES.icon}
-                  className="p-1.5"
+                  className="p-1"
                 />
               </div>
             ))}
           </div>
 
-          <span className="flex shrink-0 items-center gap-2 text-sm font-medium text-purple">
-            Case study
-            <FaArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
+          <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-purple">
+            {t("projects.caseStudy")}
+            <FaArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
           </span>
         </div>
       </div>

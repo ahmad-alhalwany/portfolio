@@ -166,28 +166,88 @@ export function ProjectWriteup({ project }: { project: Project }) {
   );
 }
 
-/** Homepage card: video, title, tagline and links; the full write-up lives on the case-study page. */
-export function ProjectVideoCard({ project }: { project: Project }) {
+/** Homepage card: video, title, tagline, stack highlights and links; the full write-up lives on the case-study page. */
+export function ProjectVideoCard({ project, index }: { project: Project; index?: number }) {
   const { t } = useLocale();
   if (!project.video) return null;
+  const previewTags = (project.techTags ?? []).slice(0, 6);
+  const num = index != null ? String(index).padStart(2, "0") : null;
+
   return (
-    <article className="surface-panel p-5 md:p-8">
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+    <article className="surface-panel group relative overflow-hidden p-5 transition duration-300 hover:border-purple/40 md:p-7">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-purple/10 opacity-0 blur-[80px] transition-opacity duration-500 group-hover:opacity-100"
+      />
+
+      <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
         <div className="lg:col-span-7">
-          <ProjectDemoVideo video={project.video} />
+          <div className="rounded-2xl bg-gradient-to-br from-purple/25 via-transparent to-cyan-500/20 p-[1px]">
+            <div className="rounded-[15px] bg-page-card-solid p-2 dark:bg-slate-950/90">
+              <ProjectDemoVideo video={project.video} />
+            </div>
+          </div>
         </div>
-        <div className="space-y-4 lg:col-span-5">
-          <h3 className="section-title text-xl leading-snug md:text-2xl">{project.title}</h3>
-          {project.tagline ? <p className="text-sm font-medium text-purple">{project.tagline}</p> : null}
-          <p className="section-body text-sm leading-relaxed md:text-base">{project.des}</p>
-          <ProjectLinks project={project} />
-          <Link
-            href={`/projects/${project.id}`}
-            className="link-underline inline-flex items-center gap-2 text-sm font-medium text-purple"
-          >
-            {t("projects.caseStudy")}
-            <FaArrowRight className="h-3 w-3" />
-          </Link>
+
+        <div className="flex flex-col justify-between space-y-4 lg:col-span-5">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {num ? (
+                <span className="rounded-full border border-purple/35 bg-purple/10 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-purple">
+                  {num}
+                </span>
+              ) : null}
+              <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">
+                HD Demo
+              </span>
+              {project.liveDemoUrl ? (
+                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                  Live
+                </span>
+              ) : null}
+            </div>
+
+            <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-page-fg md:text-2xl">
+              <Link
+                href={`/projects/${project.id}`}
+                className="transition hover:text-purple"
+              >
+                {project.title}
+              </Link>
+            </h3>
+
+            {project.tagline ? (
+              <p className="text-sm font-medium text-purple">{project.tagline}</p>
+            ) : null}
+
+            <p className="section-body text-sm leading-relaxed md:text-[15px]">
+              {project.des}
+            </p>
+
+            {previewTags.length > 0 ? (
+              <ul className="flex flex-wrap gap-1.5 pt-1" aria-label={t("projects.techStack")}>
+                {previewTags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-md border border-page bg-page-elevated px-2.5 py-1 font-mono text-[11px] font-medium text-page-muted dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+
+          <div className="space-y-3 border-t border-page pt-4 dark:border-slate-800/80">
+            <ProjectLinks project={project} />
+            <Link
+              href={`/projects/${project.id}`}
+              className="link-underline group/cs inline-flex items-center gap-2 text-sm font-semibold text-purple"
+            >
+              {t("projects.caseStudy")}
+              <FaArrowRight className="h-3 w-3 transition-transform group-hover/cs:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>

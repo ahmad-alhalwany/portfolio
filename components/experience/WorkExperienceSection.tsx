@@ -12,7 +12,7 @@ type Props = {
   items: WorkExperience[];
 };
 
-/** Compact list: two lines per role (role · company · period, then one-line summary). */
+/** Architectural career timeline: crisp role, company, period and impact summary. */
 export function WorkExperienceSection({ items }: Props) {
   const { t } = useLocale();
   if (items.length === 0) return null;
@@ -23,28 +23,55 @@ export function WorkExperienceSection({ items }: Props) {
         {t("work.titleLead")} <span className="text-purple">{t("work.titleAccent")}</span>
       </SectionHeading>
 
-      <ol className="surface-panel mx-auto mt-8 max-w-4xl divide-y divide-page-border p-2 dark:divide-slate-800/80 sm:p-4">
-        {items.map((item) => (
-          <li key={item.id} className="px-3 py-3">
-            <p className="flex flex-wrap items-baseline gap-x-2 text-sm md:text-base">
-              <span className="section-title">{getRole(item)}</span>
-              <span className="text-purple">· {getCompany(item)}</span>
-              {item.period ? (
-                <span className="text-xs text-page-muted dark:text-slate-500 sm:ml-auto">{item.period}</span>
-              ) : null}
-            </p>
-            <p className="section-body mt-1 line-clamp-2 text-sm leading-relaxed">{item.desc || item.overview}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="relative mx-auto mt-10 max-w-4xl px-4">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-6 left-[1.65rem] top-6 hidden w-px bg-gradient-to-b from-purple via-purple/35 to-transparent sm:block"
+        />
 
-      <ScrollReveal className="mt-6 flex justify-center" variant="fadeUp">
+        <ol className="space-y-4">
+          {items.map((item, idx) => (
+            <li key={item.id} className="relative sm:pl-10">
+              <span
+                aria-hidden
+                className={`absolute left-0.5 top-6 hidden h-3 w-3 rounded-full border-2 sm:block ${
+                  idx === 0
+                    ? "border-purple bg-purple shadow-[0_0_12px_var(--glow-purple)]"
+                    : "border-purple/60 bg-page"
+                }`}
+              />
+              <div className="surface-panel group rounded-2xl p-5 transition duration-200 hover:border-purple/40 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <h3 className="font-display text-base font-bold tracking-tight text-page-fg md:text-lg">
+                      {getRole(item)}
+                    </h3>
+                    <span className="rounded-full border border-purple/30 bg-purple/10 px-2.5 py-0.5 text-xs font-semibold text-purple">
+                      {getCompany(item)}
+                    </span>
+                  </div>
+                  {item.period ? (
+                    <span className="font-mono text-xs font-medium text-page-muted">
+                      {item.period}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="section-body mt-2.5 text-sm leading-relaxed md:text-[15px]">
+                  {item.desc || item.overview}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <ScrollReveal className="mt-8 flex justify-center" variant="fadeUp">
         <Link
           href="/experience"
-          className="link-underline inline-flex items-center gap-2 text-sm font-medium text-purple"
+          className="link-underline group inline-flex items-center gap-2 text-sm font-semibold text-purple"
         >
           {t("work.viewTimeline")}
-          <FaArrowRight className="h-3 w-3" />
+          <FaArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
         </Link>
       </ScrollReveal>
     </section>

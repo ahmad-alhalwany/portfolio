@@ -39,7 +39,7 @@ Built by **Ahmad Alhalwany** — Full-Stack & AI Engineer (ML · LLM/RAG · Pyth
 - **📊 Impact & Growth section** — Certificate stats, learning paths, Coursera integrations, and animated charts.
 - **🌍 3D & motion** — Three.js globe for reviews, Framer Motion scroll reveals, page transitions, and micro-interactions.
 - **🔒 Production hardening** — Iron-session admin auth, honeypot + rate limits on forms, Sentry error tracking, JSON-LD SEO, sitemap & OG images.
-- **📬 Lead capture** — Hire inquiry form, Calendly embed, newsletter (Buttondown + local fallback), EmailJS contact.
+- **📬 Lead capture** — Hire inquiry form, Calendly embed, EmailJS contact.
 
 ---
 
@@ -82,7 +82,7 @@ Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Moti
 Next.js Route Handlers · JSON file store (`data/content.json`, `data/blog.json`, `data/reviews.json`) · iron-session · bcryptjs · sharp
 
 **Integrations**
-EmailJS · Nodemailer · Google Analytics 4 · Sentry · Buttondown · Calendly
+EmailJS · Nodemailer · Google Analytics 4 · Sentry · Calendly
 
 **Tooling**
 ESLint · PostCSS · Turbopack dev mode
@@ -182,11 +182,10 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SERVICE_ID` | Optional | EmailJS service ID |
 | `NEXT_PUBLIC_TEMPLATE_ID` | Optional | EmailJS template ID |
 | `NEXT_PUBLIC_USER_ID` | Optional | EmailJS public key |
-| `UPSTASH_REDIS_REST_URL` | ✅ Vercel | Shared storage for reviews, comments, subscribers |
+| `UPSTASH_REDIS_REST_URL` | ✅ Vercel | Shared storage for reviews and comments |
 | `UPSTASH_REDIS_REST_TOKEN` | ✅ Vercel | Upstash REST token |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional | Google Analytics 4 |
 | `NEXT_PUBLIC_CALENDLY_URL` | Optional | Calendly booking link |
-| `BUTTONDOWN_API_KEY` | Optional | Newsletter via Buttondown |
 | `SENTRY_AUTH_TOKEN` | Optional | Sentry build & error reporting |
 
 Generate a secure session secret:
@@ -221,7 +220,6 @@ Open [http://localhost:3000](http://localhost:3000) — admin panel at [http://l
 | `npm run preview` | Build + start (local prod test) |
 | `npm run lint` | ESLint |
 | `npm run clean` | Remove `.next` cache |
-| `npm run setup:community` | Seed community/review setup |
 | `npm run sync:certs` | Sync education certificates |
 
 ---
@@ -241,7 +239,7 @@ Open [http://localhost:3000](http://localhost:3000) — admin panel at [http://l
 - [ ] `ADMIN_PASSWORD` + `IRON_SESSION_PASSWORD` set (strong values)
 - [ ] Upstash Redis vars set for reviews/comments on Vercel
 - [ ] EmailJS or hire API configured for contact
-- [ ] CV PDFs present at `public/resume/ahmad-alhalwany-ai-en.pdf` and `public/resume/ahmad-alhalwany-ai-de.pdf`, or uploaded via admin
+- [ ] CV PDF present at `public/CV_Ahmad_Halwany_EN.pdf`, or uploaded via admin
 
 ---
 

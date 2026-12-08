@@ -31,7 +31,6 @@ yarn-error.log*
 !.env.example
 
 # runtime / local CMS data (regenerated on server)
-data/subscribers.json
 data/comments.json
 data/rate-limits.json
 data/analytics.json

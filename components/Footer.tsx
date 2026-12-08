@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import HireMeSection from "@/components/contact/HireMeSection";
 import { FaCode } from "react-icons/fa";
 import { ContactSection } from "@/lib/types";
@@ -23,11 +22,6 @@ function socialLabelFromUrl(url: string): string {
   return "Social profile";
 }
 
-const FooterNewsletter = dynamic(
-  () => import("@/components/newsletter/FooterNewsletter").then((m) => m.FooterNewsletter),
-  { ssr: false }
-);
-
 const Footer = ({ contact }: { contact: ContactSection }) => {
   const merged = mergeContactSection(contact, contact.socialMedia);
   return (
@@ -45,8 +39,6 @@ const Footer = ({ contact }: { contact: ContactSection }) => {
       </div>
 
       <HireMeSection contact={merged} />
-
-      <FooterNewsletter />
 
       <CenteredFooterBar contact={merged} />
     </footer>

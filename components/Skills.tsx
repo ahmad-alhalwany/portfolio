@@ -3,7 +3,7 @@
 import { SkillsSection } from "@/lib/types";
 import { SectionHeading } from "@/components/motion/SectionHeading";
 
-/** Three short lines: category label + tools joined by " · ". */
+/** Scannable Bento grid of skill categories and pill badges. */
 const Skills = ({ skillsSection }: { skillsSection: SkillsSection }) => {
   const categories = skillsSection.categories.filter((c) => c.skills.length > 0);
   if (categories.length === 0) return null;
@@ -16,21 +16,34 @@ const Skills = ({ skillsSection }: { skillsSection: SkillsSection }) => {
           {skillsSection.description}
         </p>
       ) : null}
-      <dl className="surface-panel mx-auto mt-8 max-w-4xl divide-y divide-page-border p-2 dark:divide-slate-800/80 sm:p-4">
-        {categories.map((category) => (
+
+      <div className="mx-auto mt-10 grid max-w-5xl gap-4 px-4 sm:grid-cols-2">
+        {categories.map((category, idx) => (
           <div
             key={category.id}
-            className="flex flex-col gap-1 px-3 py-3 sm:flex-row sm:items-baseline sm:gap-6"
+            className="surface-panel rounded-2xl p-5 transition duration-200 hover:border-purple/40 sm:p-6"
           >
-            <dt className="shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-purple sm:w-44">
-              {category.title}
-            </dt>
-            <dd className="section-body text-sm leading-relaxed md:text-base">
-              {category.skills.map((s) => s.name).join(" · ")}
-            </dd>
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-purple">
+                {category.title}
+              </h3>
+              <span className="font-mono text-[11px] text-page-muted">
+                0{idx + 1}
+              </span>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {category.skills.map((skill) => (
+                <li
+                  key={skill.id}
+                  className="rounded-lg border border-page bg-page-card-solid px-3 py-1.5 text-xs font-medium text-page-fg transition hover:border-purple/45 hover:text-purple dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 sm:text-sm"
+                >
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
-      </dl>
+      </div>
     </section>
   );
 };

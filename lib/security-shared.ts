@@ -130,22 +130,6 @@ export function normalizeReviewInput(raw: Record<string, unknown>): ReviewSubmit
   };
 }
 
-export function validateNewsletterEmail(email: string): Record<string, string> {
-  const errors: Record<string, string> = {};
-  const normalized = sanitizeText(email, 254).toLowerCase();
-
-  if (!EMAIL_REGEX.test(normalized)) errors.email = "Enter a valid email address.";
-  else if (isDisposableEmail(normalized)) errors.email = "Please use a permanent email address.";
-
-  return errors;
-}
-
-export function normalizeNewsletterInput(raw: Record<string, unknown>): { email: string } {
-  return {
-    email: sanitizeText(String(raw.email ?? ""), 254).toLowerCase(),
-  };
-}
-
 export type CommentSubmitInput = {
   postSlug: string;
   name: string;

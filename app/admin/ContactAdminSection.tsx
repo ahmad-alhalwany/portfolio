@@ -16,7 +16,6 @@ const defaultContact: ContactSection = {
   linkedinUrl: "https://www.linkedin.com/in/ahmad-alhalwany/",
   resumeUrl: "",
   highlights: [
-    { id: "h1", value: "4+", label: "years experience" },
     { id: "h2", value: "AI Apps", label: "ML · LLM/RAG · full-stack" },
     { id: "h3", value: "Fast", label: "reply to recruiters" },
   ],

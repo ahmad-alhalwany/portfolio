@@ -17,6 +17,16 @@ const AnalyticsProvider = dynamic(
   { ssr: false }
 );
 
+const CookieConsent = dynamic(
+  () => import("@/components/cookies/CookieConsent").then((m) => m.CookieConsent),
+  { ssr: false }
+);
+
+const AskAhmadChat = dynamic(
+  () => import("@/components/chat/AskAhmadChat").then((m) => m.AskAhmadChat),
+  { ssr: false }
+);
+
 type Props = {
   children: React.ReactNode;
   initialContent: Content;
@@ -36,6 +46,8 @@ export function AppProviders({ children, initialContent }: Props) {
         <LocaleProvider initialContent={initialContent} initialLocale="en">
           <SkipToContent />
           {children}
+          <CookieConsent />
+          <AskAhmadChat />
         </LocaleProvider>
       </ThemeProvider>
     </>
