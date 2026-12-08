@@ -12,7 +12,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     description: "",
     facts: "Arabisch (Muttersprache) · Englisch (B2) · Deutsch (B1, im Ausbau – Intensivkurs)",
     ctaLabel: "Lebenslauf herunterladen",
-    ctaLink: "/CV_Ahmad_Halwany_EN.pdf",
+    ctaLink: "/CV_Ahmad_Halwany_DE.pdf",
     secondaryCtaLabel: "Kontakt",
     resumeLabel: "CV laden (EN)",
     resumeLabelDe: "Lebenslauf (DE)",

@@ -6,7 +6,7 @@ export const siteConfig = {
   shortName: "Ahmad Alhalwany",
   title: "Ahmad Alhalwany | Full-Stack & AI Engineer",
   description:
-    "Ahmad Alhalwany — Full-Stack & AI Engineer building production AI products with ML, LLM/RAG and full-stack (Python, Next.js). Portfolio and live projects.",
+    "Ahmad Alhalwany — Full-Stack & AI Engineer building AI products with LLM agents, RAG and full-stack web apps (Python, Next.js). Portfolio and live projects.",
   locale: "en_US",
   language: "en",
   email: "ahmad.s.alhalwany@gmail.com",

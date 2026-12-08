@@ -239,7 +239,7 @@ Open [http://localhost:3000](http://localhost:3000) — admin panel at [http://l
 - [ ] `ADMIN_PASSWORD` + `IRON_SESSION_PASSWORD` set (strong values)
 - [ ] Upstash Redis vars set for reviews/comments on Vercel
 - [ ] EmailJS or hire API configured for contact
-- [ ] CV PDF present at `public/CV_Ahmad_Halwany_EN.pdf`, or uploaded via admin
+- [ ] CV PDFs present at `public/CV_Ahmad_Halwany_EN.pdf` and `public/CV_Ahmad_Halwany_DE.pdf`, or uploaded via admin
 
 ---
 

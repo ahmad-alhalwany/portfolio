@@ -1,12 +1,12 @@
 import { isUploadPath, toMediaServeUrl } from "@/lib/upload-url";
 
 export const RESUME_PATH_EN = "/CV_Ahmad_Halwany_EN.pdf";
-export const RESUME_PATH_DE = "/CV_Ahmad_Halwany_EN.pdf";
+export const RESUME_PATH_DE = "/CV_Ahmad_Halwany_DE.pdf";
 /** @deprecated Use RESUME_PATH_EN */
 export const RESUME_PATH = RESUME_PATH_EN;
 
 export const RESUME_DOWNLOAD_NAME_EN = "CV_Ahmad_Halwany_EN.pdf";
-export const RESUME_DOWNLOAD_NAME_DE = "CV_Ahmad_Halwany_EN.pdf";
+export const RESUME_DOWNLOAD_NAME_DE = "CV_Ahmad_Halwany_DE.pdf";
 /** @deprecated Use RESUME_DOWNLOAD_NAME_EN */
 export const RESUME_DOWNLOAD_NAME = RESUME_DOWNLOAD_NAME_EN;
 
@@ -43,7 +43,7 @@ export function triggerResumeDownload(
 
 export function downloadNameForUrl(resumeUrl: string, locale: "en" | "de"): string {
   const dePath = getResumeDeUrl({ de: resumeUrl });
-  if (locale === "de" || resumeUrl === dePath || resumeUrl.includes("-de.")) {
+  if (locale === "de" || resumeUrl === dePath || resumeUrl.includes("-de.") || resumeUrl.includes("_DE.")) {
     return RESUME_DOWNLOAD_NAME_DE;
   }
   return RESUME_DOWNLOAD_NAME_EN;

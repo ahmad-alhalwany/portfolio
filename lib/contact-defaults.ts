@@ -11,7 +11,7 @@ export const defaultContactSection: ContactSection = {
   calendlyUrl: "",
   linkedinUrl: "https://www.linkedin.com/in/ahmad-alhalwany/",
   resumeUrl: "/CV_Ahmad_Halwany_EN.pdf",
-  resumeUrlDe: "/CV_Ahmad_Halwany_EN.pdf",
+  resumeUrlDe: "/CV_Ahmad_Halwany_DE.pdf",
   highlights: [
     { id: "h2", value: "AI Apps", label: "ML · LLM/RAG · full-stack" },
     { id: "h3", value: "1–2 days", label: "recruiter reply time" },

@@ -37,16 +37,16 @@ data.workExperience = [
     period: "Jun 2023 — Aug 2024",
     location: "Lebanon — Hybrid / On-site",
     employmentType: "full-time",
-    desc: "Led web development for the Plaze e-commerce platform and WordPress ecosystem.",
+    desc: "Developed the web platform for Plaze in the team and the WordPress ecosystem.",
     className: "md:col-span-2",
     thumbnail: "/exp2.svg",
     featured: true,
     overview:
       "Drove frontend and platform work at LIT-Co — owning the Plaze e-commerce build, WordPress customizations, and a full site redesign that materially improved mobile and conversion metrics.",
     responsibilities: [
-      "Led development of the Plaze e-commerce platform with Next.js and GraphQL, raising conversion rate by 15%",
+      "Developed the Plaze e-commerce platform with Next.js and GraphQL in the team, raising conversion rate by 15%",
       "Customized 10+ WordPress themes and plugins, increasing user interaction by 20%",
-      "Led a comprehensive website redesign that improved responsiveness and grew mobile traffic by 40%",
+      "Built a comprehensive website redesign that improved responsiveness and grew mobile traffic by 40%",
       "Participated in agile stand-ups, code reviews, and incremental feature delivery in a production team",
     ],
     technologies: ["Next.js", "GraphQL", "React", "WordPress", "TypeScript", "Tailwind CSS"],
@@ -72,7 +72,7 @@ data.workExperience = [
       "Built and refined React/Next.js UI components under senior developer guidance",
       "Improved interactivity and client-side flows on the company web platform",
       "Participated in code reviews, stand-ups, and incremental feature delivery",
-      "Supported WordPress and frontend tasks that prepared me for leading Plaze development",
+      "Supported WordPress and frontend tasks that prepared me for developing Plaze in the team",
     ],
     technologies: ["Next.js", "React", "JavaScript", "TypeScript", "CSS", "WordPress", "Git"],
     outcomes: [
