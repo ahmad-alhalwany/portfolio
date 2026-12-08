@@ -29,6 +29,9 @@ const ICON_LABELS: Record<string, string> = {
   "/django.png": "Django",
   "/python.png": "Python",
   "/python.svg": "Python",
+  "/firebase.svg": "Firebase",
+  "/gemini.svg": "Gemini AI",
+  "/maplibre.svg": "MapLibre GL",
 };
 
 function labelFromPath(icon: string): string {

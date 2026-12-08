@@ -4,7 +4,7 @@ export const defaultContactSection: ContactSection = {
   heading: "Hiring managers:",
   headingHighlight: "let's build your next product together.",
   description:
-    "I'm an AI Application Developer open to full-time roles — not freelance. Reach out for interviews, technical screens, or team-fit conversations.",
+    "I'm a Full-Stack & AI Engineer open to full-time roles — not freelance. Reach out for interviews, technical screens, or team-fit conversations.",
   badge: "Open to full-time opportunities",
   availability: "Based in Trier, Germany · open to on-site, hybrid & remote roles",
   email: "ahmad.s.alhalwany@gmail.com",
@@ -13,7 +13,7 @@ export const defaultContactSection: ContactSection = {
   resumeUrl: "/resume/ahmad-alhalwany-ai-en.pdf",
   resumeUrlDe: "/resume/ahmad-alhalwany-ai-de.pdf",
   highlights: [
-    { id: "h1", value: "3+", label: "years experience" },
+    { id: "h1", value: "4+", label: "years experience" },
     { id: "h2", value: "AI Apps", label: "ML · LLM/RAG · full-stack" },
     { id: "h3", value: "1–2 days", label: "recruiter reply time" },
   ],

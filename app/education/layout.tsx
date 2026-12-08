@@ -3,7 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Education",
-  description: "Education background and learning journey of Ahmad Alhalwany, AI Application Developer.",
+  description: "Education background and learning journey of Ahmad Alhalwany, Full-Stack & AI Engineer.",
   path: "/education",
 });
 

@@ -1,7 +1,7 @@
 import { Project } from "@/lib/types";
 
 /** Default featured order when `featured` flag is not set in CMS */
-export const DEFAULT_FEATURED_IDS = [10, 11, 6, 7];
+export const DEFAULT_FEATURED_IDS = [12, 10, 11, 6, 7];
 
 export function getFullProjects(projects: Project[]): Project[] {
   return projects.filter((p) => !p.compact);

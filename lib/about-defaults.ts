@@ -5,7 +5,7 @@ export const defaultAboutSection: AboutSection = {
   title: "The engineer",
   titleAccent: "behind the product",
   intro:
-    "AI Application Developer combining a ZAB-recognised Bachelor in AI Engineering with 3+ years of full-stack experience. I build AI products end-to-end — machine learning, computer vision (OpenCV, Keras, Grad-CAM), NLP, and LLM assistants — and ship them as production apps (Python/FastAPI, Next.js, TypeScript, PostgreSQL). I care about shipping real, usable AI products, not notebooks.",
+    "Full-Stack & AI Engineer combining a ZAB-recognised Bachelor in AI Engineering with 4+ years of full-stack experience. I build AI products end-to-end — machine learning, computer vision (OpenCV, Keras, Grad-CAM), NLP, and LLM assistants — and ship them as production apps (Python/FastAPI, Next.js, TypeScript, PostgreSQL). I care about shipping real, usable AI products, not notebooks.",
   story: [
     "From AI engineering studies to production systems — I combine ML model work with the full-stack delivery that turns research into software people actually use.",
     "Recent focus: computer vision with explainability (Grad-CAM), RAG assistants with source citations, and context-grounded LLM integrations in real web apps.",

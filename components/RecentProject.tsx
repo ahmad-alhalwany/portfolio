@@ -16,7 +16,7 @@ type Props = {
   totalCount?: number;
 };
 
-const FEATURED_COUNT = 4;
+const FEATURED_COUNT = 5;
 
 const RecentProject = ({ projects = [], totalCount }: Props) => {
   const { t } = useLocale();

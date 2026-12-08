@@ -8,7 +8,7 @@ const defaultContact: ContactSection = {
   heading: "Hiring managers:",
   headingHighlight: "let's build your next product together.",
   description:
-    "I'm an AI Application Developer open to full-time roles — not freelance. Reach out for interviews, technical screens, or team fit conversations.",
+    "I'm a Full-Stack & AI Engineer open to full-time roles — not freelance. Reach out for interviews, technical screens, or team fit conversations.",
   badge: "Open to full-time opportunities",
   availability: "Remote · Hybrid · Relocation considered",
   email: "ahmad.alhalwany@example.com",
@@ -16,7 +16,7 @@ const defaultContact: ContactSection = {
   linkedinUrl: "https://www.linkedin.com/in/ahmad-alhalwany/",
   resumeUrl: "",
   highlights: [
-    { id: "h1", value: "3+", label: "years experience" },
+    { id: "h1", value: "4+", label: "years experience" },
     { id: "h2", value: "AI Apps", label: "ML · LLM/RAG · full-stack" },
     { id: "h3", value: "Fast", label: "reply to recruiters" },
   ],

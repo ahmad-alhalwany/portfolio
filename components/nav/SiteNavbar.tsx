@@ -399,7 +399,7 @@ export function SiteNavbar({
                   <ThemeToggle />
                 </div>
                 <p className="text-center text-[10px] uppercase tracking-[0.3em] text-page-muted">
-                  Ahmad Alhalwany · AI Application Developer
+                  Ahmad Alhalwany · Full-Stack & AI Engineer
                 </p>
               </div>
             </motion.div>

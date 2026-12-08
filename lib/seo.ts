@@ -4,9 +4,9 @@ import { BlogPostPublic, Project } from "./types";
 export const siteConfig = {
   name: "Ahmad Alhalwany",
   shortName: "Ahmad Alhalwany",
-  title: "Ahmad Alhalwany | AI Application Developer",
+  title: "Ahmad Alhalwany | Full-Stack & AI Engineer",
   description:
-    "Ahmad Alhalwany — AI Application Developer building production AI products with ML, LLM/RAG and full-stack (Python, Next.js). Portfolio and live projects.",
+    "Ahmad Alhalwany — Full-Stack & AI Engineer building production AI products with ML, LLM/RAG and full-stack (Python, Next.js). Portfolio and live projects.",
   locale: "en_US",
   language: "en",
   email: "ahmad.s.alhalwany@gmail.com",
@@ -15,7 +15,7 @@ export const siteConfig = {
   defaultOgImage: "/opengraph-image",
   keywords: [
     "Ahmad Alhalwany",
-    "AI Application Developer",
+    "Full-Stack & AI Engineer",
     "machine learning",
     "LLM",
     "RAG",
@@ -149,7 +149,7 @@ export function personJsonLd() {
     name: siteConfig.name,
     url: getSiteUrl(),
     email: siteConfig.email,
-    jobTitle: "AI Application Developer",
+    jobTitle: "Full-Stack & AI Engineer",
     sameAs: [siteConfig.githubUrl, siteConfig.linkedinUrl],
     knowsAbout: [
       "Machine Learning",

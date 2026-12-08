@@ -18,6 +18,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectCaseStudy } from "./ProjectCaseStudy";
 import { ProjectDemoVideo, ProjectLinks, ProjectWriteup } from "./ProjectVideoCard";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type Props = {
   project: Project;
@@ -36,11 +37,14 @@ function projectNeighbors(projects: Project[], currentId: number) {
 
 export function ProjectDetailView({ project, projects }: Props) {
   const router = useRouter();
+  const { t } = useLocale();
   const isCompact = Boolean(project.compact);
   const tech = getProjectTechStack(project.iconLists);
-  const galleryImages = isCompact || project.video
+  const galleryImages = isCompact
     ? []
-    : [project.img, ...(project.cards?.map((c) => c.src) ?? [])].filter(Boolean);
+    : project.video
+      ? (project.cards?.map((c) => c.src) ?? []).filter(Boolean)
+      : [project.img, ...(project.cards?.map((c) => c.src) ?? [])].filter(Boolean);
   const { prev, next, index, total } = projectNeighbors(projects, project.id);
 
   const hasGithub = Boolean(project.githubUrl?.trim());
@@ -185,10 +189,10 @@ export function ProjectDetailView({ project, projects }: Props) {
           <div className="mt-16">
             <div className="mb-6">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-purple">
-                Gallery
+                {t("projects.gallery")}
               </p>
-              <h2 className="mt-1 text-2xl font-bold text-white">Screenshots & UI</h2>
-              <p className="mt-2 text-sm text-slate-400">Click any image to view it full size.</p>
+              <h2 className="mt-1 text-2xl font-bold text-white">{t("projects.galleryTitle")}</h2>
+              <p className="mt-2 text-sm text-slate-400">{t("projects.galleryHint")}</p>
             </div>
             <ProjectGallery images={galleryImages} title={project.title} />
           </div>

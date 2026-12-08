@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
             Ahmad Alhalwany
           </div>
           <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.25, color: "#cbd5e1" }}>
-            AI Application Developer · ML · LLM/RAG · Full-Stack
+            Full-Stack & AI Engineer · ML · LLM/RAG
           </div>
           <div style={{ fontSize: 24, lineHeight: 1.5, color: "#94a3b8", maxWidth: 860 }}>
             {siteConfig.description}

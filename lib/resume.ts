@@ -5,8 +5,8 @@ export const RESUME_PATH_DE = "/resume/ahmad-alhalwany-ai-de.pdf";
 /** @deprecated Use RESUME_PATH_EN */
 export const RESUME_PATH = RESUME_PATH_EN;
 
-export const RESUME_DOWNLOAD_NAME_EN = "Ahmad-Alhalwany-AI-Application-Developer-CV-EN.pdf";
-export const RESUME_DOWNLOAD_NAME_DE = "Ahmad-Alhalwany-AI-Application-Developer-CV-DE.pdf";
+export const RESUME_DOWNLOAD_NAME_EN = "Ahmad-Alhalwany-Full-Stack-AI-Engineer-CV-EN.pdf";
+export const RESUME_DOWNLOAD_NAME_DE = "Ahmad-Alhalwany-Full-Stack-AI-Engineer-CV-DE.pdf";
 /** @deprecated Use RESUME_DOWNLOAD_NAME_EN */
 export const RESUME_DOWNLOAD_NAME = RESUME_DOWNLOAD_NAME_EN;
 

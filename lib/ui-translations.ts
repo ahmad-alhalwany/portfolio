@@ -69,6 +69,11 @@ export type UiKey =
   | "projects.caseStudy"
   | "projects.videoSummary"
   | "projects.watchDemo"
+  | "projects.problem"
+  | "projects.impact"
+  | "projects.gallery"
+  | "projects.galleryTitle"
+  | "projects.galleryHint"
   | "work.titleLead"
   | "work.titleAccent"
   | "work.viewTimeline"
@@ -124,10 +129,10 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "nav.portalSubtitleBlog": "Jump between portfolio and articles.",
     "nav.youAreHere": "You are here",
     "nav.downloadPdf": "Download PDF",
-    "nav.hireReady": "AI apps",
+    "nav.hireReady": "Full-Stack & AI",
     "nav.insights": "insights",
     "footer.hiringLine": "Built for hiring teams · Open to full-time roles",
-    "footer.brandTagline": "AI Application Developer",
+    "footer.brandTagline": "Full-Stack & AI Engineer",
     "blog.commentsKicker": "Discussion",
     "blog.commentsTitle": "Comments",
     "blog.commentsSubtitle": "Questions or feedback on this article — published after review.",
@@ -174,6 +179,11 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "projects.caseStudy": "Case study",
     "projects.videoSummary": "Video summary",
     "projects.watchDemo": "Watch demo video",
+    "projects.problem": "The problem & why it matters",
+    "projects.impact": "Impact & results",
+    "projects.gallery": "Gallery",
+    "projects.galleryTitle": "Screenshots & UI",
+    "projects.galleryHint": "Click any image to view it full size.",
     "work.titleLead": "Work",
     "work.titleAccent": "experience",
     "work.viewTimeline": "View full career timeline",
@@ -230,10 +240,10 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "nav.portalSubtitleBlog": "Zwischen Portfolio und Artikeln wechseln.",
     "nav.youAreHere": "Du bist hier",
     "nav.downloadPdf": "PDF herunterladen",
-    "nav.hireReady": "KI-Apps",
+    "nav.hireReady": "Full-Stack & AI",
     "nav.insights": "Einblicke",
     "footer.hiringLine": "Für HR-Teams · Offen für Festanstellung",
-    "footer.brandTagline": "AI Application Developer",
+    "footer.brandTagline": "Full-Stack & AI Engineer",
     "blog.commentsKicker": "Diskussion",
     "blog.commentsTitle": "Kommentare",
     "blog.commentsSubtitle": "Fragen oder Feedback — nach Freigabe sichtbar.",
@@ -280,6 +290,11 @@ const UI: Record<Locale, Record<UiKey, string>> = {
     "projects.caseStudy": "Fallstudie",
     "projects.videoSummary": "Videozusammenfassung",
     "projects.watchDemo": "Demovideo ansehen",
+    "projects.problem": "Das Problem & warum es wichtig ist",
+    "projects.impact": "Wirkung & Ergebnisse",
+    "projects.gallery": "Galerie",
+    "projects.galleryTitle": "Screenshots & Oberfläche",
+    "projects.galleryHint": "Klicken Sie auf ein Bild, um es in voller Größe zu sehen.",
     "work.titleLead": "Berufs",
     "work.titleAccent": "erfahrung",
     "work.viewTimeline": "Vollständige Karriere-Timeline",

@@ -23,7 +23,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     title: "Der Engineer",
     titleAccent: "hinter dem Produkt",
     intro:
-      "AI Application Developer mit ZAB-anerkanntem Bachelor in AI Engineering und 3+ Jahren Full-Stack-Erfahrung. Ich entwickle KI-Produkte end-to-end — Machine Learning, Computer Vision (OpenCV, Keras, Grad-CAM), NLP und LLM-Assistenten — und bringe sie als produktionsreife Apps (Python/FastAPI, Next.js, TypeScript, PostgreSQL) live. Mir geht es um echte, nutzbare KI-Produkte, nicht um Notebooks.",
+      "Full-Stack & AI Engineer mit ZAB-anerkanntem Bachelor in AI Engineering und 4+ Jahren Full-Stack-Erfahrung. Ich entwickle KI-Produkte end-to-end — Machine Learning, Computer Vision (OpenCV, Keras, Grad-CAM), NLP und LLM-Assistenten — und bringe sie als produktionsreife Apps (Python/FastAPI, Next.js, TypeScript, PostgreSQL) live. Mir geht es um echte, nutzbare KI-Produkte, nicht um Notebooks.",
     story: [
       "Vom KI-Studium zu Produktionssystemen — ich verbinde ML-Modellarbeit mit Full-Stack-Delivery, die Forschung in Software verwandelt, die Menschen wirklich nutzen.",
       "Aktueller Fokus: Computer Vision mit Erklärbarkeit (Grad-CAM), RAG-Assistenten mit Quellenangaben und kontextbasierte LLM-Integrationen in echten Web-Apps.",
@@ -95,6 +95,70 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
   ],
   projects: [
+    {
+      id: 12,
+      title: "Barrierefreies Trier — Ohne Hindernisse durch Trier",
+      tagline: "Open-Source-Civic-Tech-PWA · 3D-WebGL + GIS-Routing + multimodale KI · WCAG 2.1 AA/AAA",
+      des: "Eine kostenlose, gemeinnützige Progressive Web App, die Rollstuhlnutzenden, blinden und sehbehinderten, gehörlosen, sprachbeeinträchtigten und älteren Menschen den Weg durch Trier – die älteste Stadt Deutschlands – erleichtert: mit 3D-Digital-Twin, Kopfsteinpflaster-vermeidendem A → B-Routing, WebGL-Eingangsvorschauen und Gemini-gestützten Sinneshilfen in 4 Sprachen.",
+      video: {
+        src: "/videos/barrierefreies-trier-demo.mp4",
+        poster: "/videos/barrierefreies-trier-demo.jpg",
+        label:
+          "HD-Demovideo von Barrierefreies Trier: barrierefreie PWA in 4 Sprachen, A → B-Routing, OpenStreetMap-Ebenen für WC und Behindertenparkplätze, 3D-Stadtmodell, WebGL-Eingangsvorschau mit Rollstuhlperspektive, KI-Sehhilfe, Live-Untertitel, UK-Tafel und Hindernismeldungen (ohne Ton, Untertitel eingebrannt)",
+        summary:
+          "Ein 2-minütiger Rundgang in 7 Teilen: mehrsprachige Oberfläche mit Hochkontrast (DE / AR RTL / EN / UK), Live-Wetter und von der Community bestätigte Hindernismeldungen, stufenloses A → B-Routing um Kopfsteinpflaster und Baustellen, OpenStreetMap-Ebenen für WC ♿ und P ♿, der MapLibre-3D-Digital-Twin mit Besucherdichte-Heatmap und Audio-Tour, Three.js-Eingangsmodelle mit 1,15-m-Rollstuhlkamera, das Hilfe-Center (KI-Sehhilfe, Live-Untertitel, UK-Tafel) und Echtzeit-Meldungen.",
+      },
+      overview:
+        "Trier ist mit über 2.000 Jahren römischer Geschichte die älteste Stadt Deutschlands. Historisches Kopfsteinpflaster, Stufen vor denkmalgeschützten Gebäuden und temporäre Baustellen sind tägliche Hindernisse für Rollstuhlnutzende, blinde und sehbehinderte Menschen, Gehörlose, Menschen mit Sprachbeeinträchtigung und Senior:innen – und klassische kommunale Portale bieten kaum mehrsprachige Unterstützung.",
+      challenge: "Eine 2.000 Jahre alte Stadt für alle zugänglich machen – schon bevor man das Haus verlässt.",
+      challengeDetail:
+        "Klassische Karten beantworten „Wo ist es?“, aber nicht „Komme ich hinein?“. Menschen müssen wissen, ob ein Weg Kopfsteinpflaster und Baustellen meidet, wie viele Stufen ein Eingang hat, wie breit die Tür ist und ob es ein barrierefreies WC oder einen Parkplatz in der Nähe gibt – und sie brauchen Hilfe beim Lesen deutscher Amtsaushänge, beim Verfolgen von Gesprächen in Behörden oder beim Sprechen.",
+      solution: "Eine kostenlose Open-Source-PWA, die 2D-/3D-Karten, barrierefreies Routing und multimodale KI in vier Sprachen vereint.",
+      solutionDetail:
+        "Barrierefreies Trier verbindet einen MapLibre-GL-3D-Digital-Twin und eine Leaflet-2D-Karte mit Live-OpenStreetMap-Daten, einen eigenen Dijkstra-Router mit Gewichtung gegen Kopfsteinpflaster und gemeldete Hindernisse, prozedurale Three.js-Modelle wichtiger Trierer Eingänge sowie ein Hilfe-Center auf Basis von Gemini Vision und der Web Speech API – in Echtzeit über Firebase synchronisiert und nach WCAG 2.1 AA/AAA gebaut.",
+      whatItDoes: [
+        "3D-Digital-Twin von Trier: echte MapLibre-GL-3D-Extrusionen aller Gebäude und Straßen aus OpenStreetMap / OpenFreeMap – ohne kostenpflichtige API-Schlüssel – mit Live-Besucherdichte-Heatmap (deutsche Uhrzeit + Community), 3D-Audio-Stadtrundgang und Live-GPS.",
+        "Interaktive Leaflet-2D-Karte mit Live-Overpass-API-Ebenen für barrierefreie Toiletten (WC ♿) und Behindertenparkplätze (P ♿) sowie farbcodierten Barrierefreiheits-Scores (1–5) pro Ort.",
+        "Smartes A → B-Routing: eigene Dijkstra-Engine auf dem Trierer Straßennetz, meidet Kopfsteinpflaster, umgeht aktive Hindernisse und Baustellen automatisch, berechnet den Anteil glatter Wege (Smooth Pavement %) und liest die Route vor.",
+        "WebGL-/Three.js-Eingangsvorschau für Porta Nigra, Rathaus Trier, Ausländerbehörde, Trier Hauptbahnhof, Universität Trier und Klinikum Mutterhaus – prozedurale Canvas-Texturen, Rollstuhlperspektive auf 1,15 m Augenhöhe und 3D-Hotspots für Türbreite, Stufenanzahl und Rampenneigung.",
+        "Hilfe-Center für Sinne & Kommunikation: Die KI-Sehhilfe liest Straßenschilder und Amtsaushänge per Gemini Vision und spricht sie vor; Live-Untertitel wandeln Gesprochenes in Behörden und Kliniken in große, kontrastreiche Schrift um; eine UK-Tafel (AAC) spricht deutsche Alltagssätze und zeigt sie als Vollbildkarten.",
+        "Community & Sicherheit: Echtzeit-Hindernismeldungen und Orte über Firestore onSnapshot, Community-Bestätigung („Behoben“ / „Noch vorhanden“) zur automatischen Kartenbereinigung und Open-Meteo-Warnungen vor rutschigem Kopfsteinpflaster bei Regen oder Frost.",
+        "Barrierefreiheit & Sprachen: Deutsch (Standard), Arabisch (vollständiges RTL), Englisch und Ukrainisch; Hochkontrastmodus, Schriftgrößen A / A+ / A++, Touch-Ziele ≥ 48 px, installierbar und offlinefähig als PWA.",
+      ],
+      howItWorks: [
+        "Clean Architecture mit domain-, data-, context- und presentation-Schichten – Routing, Datenquellen und UI entwickeln sich unabhängig.",
+        "Next.js 15 App Router + React 19 + TypeScript + Tailwind CSS v4; Service Worker und Web App Manifest für Installation und Offline-Nutzung.",
+        "GIS: MapLibre GL JS für 3D-Stadtextrusionen, Leaflet / React-Leaflet für die 2D-Karte, OpenStreetMap + Overpass API für WC- und Parkplatz-Ebenen und eine eigene Dijkstra-Engine mit oberflächen- und hindernisabhängigen Kantengewichten.",
+        "3D: Three.js-Szenen mit prozedural erzeugten Canvas-Texturen (keine schweren Modelldateien), mehrere Kameras (Übersicht, 1,15-m-Rollstuhlperspektive, Draufsicht) und Raycast-Hotspots.",
+        "KI & Sprache: Google Gemini Vision über @google/genai für Schilder und Aushänge; SpeechSynthesis zum Vorlesen und SpeechRecognition für Live-Untertitel – die Spracherkennung läuft im Browser.",
+        "Echtzeit: Cloud Firestore onSnapshot mit Anonymous Auth und strikten firestore.rules sowie automatischem hybriden Offline-/Lokal-Fallback; Open-Meteo für Live-Wetter in Trier.",
+        "Bereitgestellt auf Vercel mit CI/CD aus GitHub.",
+      ],
+      decisions: [
+        "Nur offene Kartendaten (OpenStreetMap / OpenFreeMap / Overpass): keine kostenpflichtigen Kartenschlüssel, damit das gemeinnützige Projekt kostenlos läuft.",
+        "Die Routing-Gewichte bestrafen Kopfsteinpflaster und aktive Hindernisse statt nur die kürzeste Strecke zu suchen – der sicherste Weg zählt mehr als der schnellste.",
+        "Eingangsmodelle nutzen prozedurale Canvas-Texturen statt heruntergeladener 3D-Assets – die PWA bleibt leicht genug für Mobilgeräte und Offline-Nutzung.",
+        "Spracherkennung und -ausgabe laufen im Browser über die Web Speech API; KI-Vision wird nur bei der Analyse eines Fotos genutzt, und ein Demo-Modus funktioniert ohne Gemini-Schlüssel.",
+        "Firestore-Schreibzugriffe sind durch strikte Security Rules und Anonymous Auth geschützt, mit lokalem Fallback, falls Netz oder Backend nicht verfügbar sind.",
+        "Arabisch wird mit vollständigem Rechts-nach-links-Layout unterstützt, nicht nur mit übersetzten Texten; Deutsch bleibt Standard für Einheimische.",
+      ],
+      limitations: [
+        "Straßennetz und Eingangsmodelle decken die Trierer Innenstadt und sechs zentrale Orte ab; weitere Gebäude und Stadtteile sind geplant.",
+        "Die Besucherdichte kombiniert Tageszeit-Muster mit Community-Eingaben, keine Live-Sensordaten.",
+        "Die Unterstützung von SpeechRecognition unterscheidet sich je nach Browser (am besten in Chromium-Browsern).",
+        "Offen für Zusammenarbeit mit der Stadt Trier, der Universität Trier und lokalen Inklusionsgruppen, um Daten vor Ort zu prüfen.",
+      ],
+      metrics: [
+        { id: "m1", value: "4", label: "Sprachen inkl. vollständigem Arabisch-RTL" },
+        { id: "m2", value: "6", label: "Eingänge von Wahrzeichen in WebGL modelliert" },
+        { id: "m3", value: "0 €", label: "Kosten für Karten-APIs – 100 % offene Daten" },
+      ],
+      outcomes: [
+        "Kostenlos und Open Source für Einwohner:innen, Studierende und Gäste in Trier – ohne Werbung, ohne trackingbasiertes Geschäftsmodell.",
+        "Unterstützt fünf Gruppen zugleich: Rollstuhlnutzende, blinde / sehbehinderte, gehörlose / schwerhörige, sprachbeeinträchtigte und ältere Menschen.",
+        "Vereint 3D-WebGL, GIS-Routing und multimodale KI in einer installierbaren, offlinefähigen PWA.",
+      ],
+    },
     {
       id: 10,
       tagline: "LangGraph-Multi-Agenten-System mit menschlichen Freigabestufen",
@@ -430,11 +494,11 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     heading: "An Hiring Manager:",
     headingHighlight: "lass uns Ihr nächstes Produkt gemeinsam bauen.",
     description:
-      "AI Application Developer, offen für Festanstellungen — kein Freelance. Kontakt für Interviews, Tech-Screens oder Team-Fit.",
+      "Full-Stack & AI Engineer, offen für Festanstellungen — kein Freelance. Kontakt für Interviews, Tech-Screens oder Team-Fit.",
     badge: "Offen für Festanstellungen",
     availability: "Trier, Deutschland · sofort verfügbar · Chancenkarte (keine Arbeitgeber-Sponsorship nötig) · vor Ort, hybrid & remote",
     highlights: [
-      { id: "h1", value: "3+", label: "Jahre Erfahrung" },
+      { id: "h1", value: "4+", label: "Jahre Erfahrung" },
       { id: "h2", value: "KI-Apps", label: "ML · LLM/RAG · Full-Stack" },
       { id: "h3", value: "1–2 Tage", label: "Antwortzeit Recruiter" },
     ],

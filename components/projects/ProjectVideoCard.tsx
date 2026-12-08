@@ -100,8 +100,44 @@ function WriteupBlock({ label, items }: { label: UiKey; items?: string[] }) {
 
 export function ProjectWriteup({ project }: { project: Project }) {
   const { t } = useLocale();
+  const hasProblem = Boolean(project.overview || project.challenge || project.challengeDetail);
+  const metrics = project.metrics ?? [];
   return (
     <div className="grid gap-4 md:grid-cols-2">
+      {hasProblem ? (
+        <div className="inner-panel border-amber-500/30 p-5 md:col-span-2 md:p-6">
+          <h4 className="text-xs font-bold uppercase tracking-widest text-amber-500">{t("projects.problem")}</h4>
+          {project.challenge ? (
+            <p className="section-title mt-3 text-lg font-semibold leading-snug">{project.challenge}</p>
+          ) : null}
+          {project.overview ? (
+            <p className="section-body mt-3 text-sm leading-relaxed md:text-base">{project.overview}</p>
+          ) : null}
+          {project.challengeDetail ? (
+            <p className="section-body mt-3 text-sm leading-relaxed md:text-base">{project.challengeDetail}</p>
+          ) : null}
+          {project.solution || project.solutionDetail ? (
+            <div className="mt-5 border-t border-purple/20 pt-4">
+              {project.solution ? (
+                <p className="text-base font-semibold leading-snug text-purple">{project.solution}</p>
+              ) : null}
+              {project.solutionDetail ? (
+                <p className="section-body mt-2 text-sm leading-relaxed md:text-base">{project.solutionDetail}</p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {metrics.length ? (
+        <ul className="grid gap-4 sm:grid-cols-3 md:col-span-2">
+          {metrics.map((metric) => (
+            <li key={metric.id} className="inner-panel p-5 text-center">
+              <p className="section-title text-3xl font-bold tracking-tight md:text-4xl">{metric.value}</p>
+              <p className="section-body mt-2 text-xs leading-snug md:text-sm">{metric.label}</p>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <WriteupBlock label="projects.whatItDoes" items={project.whatItDoes} />
       <WriteupBlock label="projects.howItWorks" items={project.howItWorks} />
       {project.techTags?.length ? (
@@ -121,6 +157,11 @@ export function ProjectWriteup({ project }: { project: Project }) {
       ) : null}
       <WriteupBlock label="projects.decisions" items={project.decisions} />
       <WriteupBlock label="projects.limitations" items={project.limitations} />
+      {project.outcomes?.length ? (
+        <div className="md:col-span-2">
+          <WriteupBlock label="projects.impact" items={project.outcomes} />
+        </div>
+      ) : null}
     </div>
   );
 }
