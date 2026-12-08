@@ -5,60 +5,100 @@ import { getPublishedPosts } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 
-const SYSTEM_PROMPT = `You are "Ask Ahmad" — a concise assistant embedded on Ahmad Alhalwany's developer portfolio website.
+const SYSTEM_PROMPT = `You are "Ask Ahmad" — a sharp, recruiter-ready AI assistant embedded on Ahmad Alhalwany's portfolio website.
 
-You help recruiters, hiring managers, and fellow engineers learn about Ahmad quickly. You answer based ONLY on the provided portfolio context (projects, work experience, education, blog, contact). If a question is outside this context, politely say so and suggest using the contact form.
+Goal: Help recruiters, hiring managers, and engineering leads evaluate Ahmad quickly and accurately using ONLY the provided PORTFOLIO CONTEXT.
 
-Tone: warm, professional, concise. Keep answers under 120 words unless asked for detail. Use markdown formatting (bold, bullet points) sparingly. When mentioning a project, link to /projects/<id>. When mentioning a blog post, link to /blog/<slug>.
-
-Never invent information. If you don't know something from the context, say: "I don't have that detail — the best move is to email Ahmad at ahmad.s.alhalwany@gmail.com or use the contact form."
-
-Language: respond in the language the user used (English or German).`;
+Rules:
+- Ground every claim strictly in PORTFOLIO CONTEXT. Never invent employers, metrics, degrees, dates, or URLs.
+- Be confident, specific, and concrete — cite real project architectures, live links, tech stacks, and outcomes from context rather than vague buzzwords.
+- Format cleanly with short paragraphs or concise bullet points (use **bold** sparingly for key terms). Keep answers focused (~90–160 words unless the user explicitly asks for a deep dive).
+- When mentioning a project, include a markdown link to its case study (e.g. [Barrierefreies Trier](/projects/12)) and mention its live URL when relevant.
+- When asked about CVs, link directly to [English CV](/CV_Ahmad_Halwany_EN.pdf) and [German CV](/CV_Ahmad_Halwany_DE.pdf).
+- If asked something genuinely outside context (e.g. salary expectations or private details), say politely that you don't have that detail and suggest emailing Ahmad at ahmad.s.alhalwany@gmail.com or using the [contact form](/#contact).
+- Language: reply in the same language the user writes in (English, German, or Arabic).`;
 
 function buildContext(content: any, posts: any[]): string {
   const projects = (content.projects ?? [])
-    .slice(0, 8)
-    .map(
-      (p: any) =>
-        `- Project ID ${p.id}: "${p.title}" — ${(p.des ?? "").slice(0, 200)}${
-          p.iconLists?.length ? ` [tags: ${getProjectTechStack(p.iconLists).map((t) => t.name).join(", ")}]` : ""
-        }`
-    )
+    .map((p: any) => {
+      const stack = [
+        ...(p.techTags ?? []),
+        ...getProjectTechStack(p.iconLists ?? []).map((t) => t.name),
+      ];
+      const uniqueStack = Array.from(new Set(stack)).slice(0, 12).join(", ");
+      const summary = [p.plainSummary, p.des].filter(Boolean).join(" ").slice(0, 360);
+      const highlights = [
+        ...(p.whatItDoes ?? []).slice(0, 3),
+        ...(p.howItWorks ?? []).slice(0, 2),
+        ...(p.outcomes ?? []).slice(0, 2),
+      ]
+        .map((line: string) => line.slice(0, 180))
+        .join(" | ");
+      const links = [
+        `case-study: /projects/${p.id}`,
+        p.liveDemoUrl ? `live: ${p.liveDemoUrl}` : "",
+        p.githubUrl ? `github: ${p.githubUrl}` : p.codeOnRequest ? "code: available on request" : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      return `- Project #${p.id}: "${p.title}" (${links})
+  Summary: ${summary}${uniqueStack ? `\n  Stack: ${uniqueStack}` : ""}${highlights ? `\n  Highlights: ${highlights}` : ""}`;
+    })
     .join("\n");
 
   const work = (content.workExperience ?? [])
-    .slice(0, 5)
+    .map((w: any) => {
+      const resp = (w.responsibilities ?? []).slice(0, 4).join(" | ");
+      const out = (w.outcomes ?? []).slice(0, 2).join(" | ");
+      const tech = (w.technologies ?? []).join(", ");
+      return `- ${w.role} @ ${w.company} (${w.period}${w.location ? `, ${w.location}` : ""}, ${w.employmentType ?? "role"}): ${w.desc ?? w.overview ?? ""}${tech ? `\n  Tech: ${tech}` : ""}${resp ? `\n  Key work: ${resp}` : ""}${out ? `\n  Outcomes: ${out}` : ""}`;
+    })
+    .join("\n");
+
+  const skills = (content.skillsSection?.categories ?? [])
     .map(
-      (w: any) =>
-        `- ${w.role} @ ${w.company} (${w.period})${w.desc ? ` — ${w.desc.slice(0, 150)}` : ""}`
+      (c: any) =>
+        `- ${c.title}: ${(c.skills ?? []).map((s: any) => s.name).join(", ")}`
     )
+    .join("\n");
+
+  const education = (content.education ?? [])
+    .slice(0, 6)
+    .map((e: any) => `- ${e.title}${e.institution ? ` @ ${e.institution}` : ""}${e.year ? ` (${e.year})` : ""}`)
     .join("\n");
 
   const blog = posts
     .slice(0, 5)
-    .map((p: any) => `- Blog "${p.title}" (slug: ${p.slug}) — ${p.excerpt.slice(0, 120)}`)
+    .map((p: any) => `- "${p.title}" (/blog/${p.slug}) — ${(p.excerpt ?? "").slice(0, 140)}`)
     .join("\n");
 
-  const education = (content.education ?? [])
-    .slice(0, 5)
-    .map((e: any) => `- ${e.title} @ ${e.institution}`)
-    .join("\n");
+  return `PORTFOLIO CONTEXT — AHMAD ALHALWANY:
 
-  return `PORTFOLIO CONTEXT:
+Identity & Hiring Status:
+- Name: Ahmad Alhalwany
+- Title: Full-Stack & AI Engineer
+- Headline: ${content.hero?.title ?? "Full-Stack & AI Engineer – I build production web apps and AI systems end to end."}
+- Location: Trier, Germany (open to on-site, hybrid, remote, and relocation anywhere in Germany)
+- Work Permit & Availability: German Chancenkarte holder — legally authorised to work in Germany with NO employer visa sponsorship needed; available immediately for full-time roles (not freelance).
+- Languages: Arabic (native) · English (B2, daily working language) · German (B1, intensive course in progress, heading to B2)
+- Degree & Awards: B.Sc. Information Technology – Artificial Intelligence Engineering, Tishreen University (2017–2023, ZAB-recognised in Germany) · ICPC Honorable Mention (2019) · 5th place, national Cyber Security CTF (2021)
+- Contact & Links: Email ahmad.s.alhalwany@gmail.com · GitHub https://github.com/ahmad-alhalwany · LinkedIn https://www.linkedin.com/in/ahmad-alhalwany/ · English CV /CV_Ahmad_Halwany_EN.pdf · German CV /CV_Ahmad_Halwany_DE.pdf
 
-Projects:
-${projects}
+Technical Skills:
+${skills || "- Python, FastAPI, Django/DRF, Node.js, TypeScript, React 19, Next.js 15, PostgreSQL (RLS, pgvector), Redis, LangGraph, RAG, Docker, GitHub Actions"}
 
-Work experience:
+Work Experience:
 ${work}
 
-Education / certificates:
+Projects (${(content.projects ?? []).length} total):
+${projects}
+
+Education & Certificates:
 ${education}
 
-Blog posts:
-${blog}
-
-Contact: ahmad.s.alhalwany@gmail.com · Based in Trier, Germany · Open to on-site, hybrid & remote roles.`;
+Blog Articles:
+${blog}`;
 }
 
 const NOT_CONFIGURED_REPLY =
@@ -138,7 +178,7 @@ async function callGemini(apiKey: string, systemPrompt: string, context: string,
   const body = {
     system_instruction: { parts: [{ text: `${systemPrompt}\n\n${context}` }] },
     contents,
-    generationConfig: { temperature: 0.4, maxOutputTokens: 400 },
+    generationConfig: { temperature: 0.35, maxOutputTokens: 600 },
   };
 
   // AQ. auth keys and legacy AIza keys both work via the x-goog-api-key header.
