@@ -98,8 +98,8 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     {
       id: 12,
       title: "Barrierefreies Trier — Ohne Hindernisse durch Trier",
-      tagline: "Open-Source-Civic-Tech-PWA · 3D-WebGL + GIS-Routing + multimodale KI · WCAG 2.1 AA (guidelines)",
-      des: "Eine kostenlose, gemeinnützige Progressive Web App, die Rollstuhlnutzenden, blinden und sehbehinderten, gehörlosen, sprachbeeinträchtigten und älteren Menschen den Weg durch Trier – die älteste Stadt Deutschlands – erleichtert: mit 3D-Digital-Twin, Kopfsteinpflaster-vermeidendem A → B-Routing, WebGL-Eingangsvorschauen und Gemini-gestützten Sinneshilfen in 4 Sprachen.",
+      tagline: "Open-Source-Civic-Tech-PWA · 3D-WebGL + GIS-Routing + multimodale KI · WCAG 2.2 AA (target)",
+      des: "Eine kostenlose, ehrenamtliche, nicht-kommerzielle Progressive Web App, die Rollstuhlnutzenden, blinden und sehbehinderten, gehörlosen, sprachbeeinträchtigten und älteren Menschen den Weg durch Trier – die älteste Stadt Deutschlands – erleichtert: mit 3D-Digital-Twin, Kopfsteinpflaster-vermeidendem A → B-Routing, WebGL-Eingangsvorschauen und Gemini-gestützten Sinneshilfen in 4 Sprachen.",
       video: {
         src: "/videos/barrierefreies-trier-demo.mp4",
         poster: "/videos/barrierefreies-trier-demo.jpg",
@@ -115,7 +115,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         "Klassische Karten beantworten „Wo ist es?“, aber nicht „Komme ich hinein?“. Menschen müssen wissen, ob ein Weg Kopfsteinpflaster und Baustellen meidet, wie viele Stufen ein Eingang hat, wie breit die Tür ist und ob es ein barrierefreies WC oder einen Parkplatz in der Nähe gibt – und sie brauchen Hilfe beim Lesen deutscher Amtsaushänge, beim Verfolgen von Gesprächen in Behörden oder beim Sprechen.",
       solution: "Eine kostenlose Open-Source-PWA, die 2D-/3D-Karten, barrierefreies Routing und multimodale KI in vier Sprachen vereint.",
       solutionDetail:
-        "Barrierefreies Trier verbindet ein MapLibre-GL-3D-Stadtmodell und eine Leaflet-2D-Karte mit Live-OpenStreetMap-Daten, einen eigenen Dijkstra-Router mit Gewichtung gegen Kopfsteinpflaster und gemeldete Hindernisse, prozedurale Three.js-Modelle wichtiger Trierer Eingänge sowie ein Hilfe-Center auf Basis von Gemini Vision und der Web Speech API – in Echtzeit über Firebase synchronisiert und orientiert an WCAG-2.1-AA-Richtlinien gebaut.",
+        "Barrierefreies Trier verbindet ein MapLibre-GL-3D-Stadtmodell und eine Leaflet-2D-Karte mit Live-OpenStreetMap-Daten, einen eigenen Dijkstra-Router mit Gewichtung gegen Kopfsteinpflaster und gemeldete Hindernisse, prozedurale Three.js-Modelle wichtiger Trierer Eingänge sowie ein Hilfe-Center auf Basis von Gemini Vision und der Web Speech API – in Echtzeit über Firebase synchronisiert und mit Ziel WCAG 2.2 AA (target) gebaut.",
       whatItDoes: [
         "3D-Stadtmodell von Trier: MapLibre-GL-3D-Extrusionen auf Basis von OpenStreetMap-Gebäudedaten über OpenFreeMap – ohne kostenpflichtige API-Schlüssel – mit Live-Besucherdichte-Heatmap (deutsche Uhrzeit + Community), 3D-Audio-Stadtrundgang und Live-GPS.",
         "Interaktive Leaflet-2D-Karte mit Live-Overpass-API-Ebenen für barrierefreie Toiletten (WC ♿) und Behindertenparkplätze (P ♿) sowie farbcodierten Barrierefreiheits-Scores (1–5) pro Ort.",
@@ -124,6 +124,10 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         "Hilfe-Center für Sinne & Kommunikation: Die KI-Sehhilfe liest Straßenschilder und Amtsaushänge per Gemini Vision und spricht sie vor; Live-Untertitel wandeln Gesprochenes in Behörden und Kliniken in große, kontrastreiche Schrift um; eine UK-Tafel (AAC) spricht deutsche Alltagssätze und zeigt sie als Vollbildkarten.",
         "Community & Sicherheit: Echtzeit-Hindernismeldungen und Orte über Firestore onSnapshot, Community-Bestätigung („Behoben“ / „Noch vorhanden“) zur automatischen Kartenbereinigung und Open-Meteo-Warnungen vor rutschigem Kopfsteinpflaster bei Regen oder Frost.",
         "Barrierefreiheit & Sprachen: Deutsch (Standard), Arabisch (vollständiges RTL), Englisch und Ukrainisch; Hochkontrastmodus, Schriftgrößen A / A+ / A++, Touch-Ziele ≥ 48 px, installierbar und offlinefähig als PWA.",
+        "Panel „Meine Bedürfnisse“: hoher Kontrast, Dark Mode, Textgröße, Einfache Sprache und ein Ruhemodus – pro Nutzer gespeichert.",
+        "Barrierefreier A → B-Router auf echten OpenStreetMap-Straßendaten mit Mobilitätsprofilen (manueller Rollstuhl, E-Rollstuhl, Rollator/Kinderwagen) und Vermeidungsoptionen (Stufen, Kopfsteinpflaster, Baustellen, steile Steigungen) samt Erklärung der Gewichtungen.",
+        "OpenStreetMap-Barrierefreiheits-Datenebene (wheelchair-Tags) neben den detaillierten Beispielorten.",
+        "Skip-Links, Notfallseite (112 / nora-App) und eine ehrliche Erklärung zur Barrierefreiheit.",
       ],
       howItWorks: [
         "Clean Architecture mit domain-, data-, context- und presentation-Schichten – Routing, Datenquellen und UI entwickeln sich unabhängig.",
@@ -135,7 +139,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         "Bereitgestellt auf Vercel mit CI/CD aus GitHub.",
       ],
       decisions: [
-        "Nur offene Kartendaten (OpenStreetMap / OpenFreeMap / Overpass): keine kostenpflichtigen Kartenschlüssel, damit das gemeinnützige Projekt kostenlos läuft.",
+        "Nur offene Kartendaten (OpenStreetMap / OpenFreeMap / Overpass): keine kostenpflichtigen Kartenschlüssel, damit das ehrenamtliche, nicht-kommerzielle Projekt kostenlos läuft.",
         "Die Routing-Gewichte bestrafen Kopfsteinpflaster und aktive Hindernisse statt nur die kürzeste Strecke zu suchen – der sicherste Weg zählt mehr als der schnellste.",
         "Eingangsmodelle nutzen prozedurale Canvas-Texturen statt heruntergeladener 3D-Assets – die PWA bleibt leicht genug für Mobilgeräte und Offline-Nutzung.",
         "Spracherkennung und -ausgabe laufen im Browser über die Web Speech API; KI-Vision wird nur bei der Analyse eines Fotos genutzt, und ein Demo-Modus funktioniert ohne Gemini-Schlüssel.",
@@ -144,6 +148,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       ],
       limitations: [
         "Orte und Hindernismeldungen in der Live-Demo sind Beispieldaten; eine Vor-Ort-Prüfung mit lokalen Partnern ist geplant.",
+        "OSM-Barrierefreiheits-Tags sind Community-Daten und können unvollständig oder veraltet sein.",
         "Straßennetz und Eingangsmodelle decken die Trierer Innenstadt und sechs zentrale Orte ab; weitere Gebäude und Stadtteile sind geplant.",
         "Die Besucherdichte kombiniert Tageszeit-Muster mit Community-Eingaben, keine Live-Sensordaten.",
         "Die Unterstützung von SpeechRecognition unterscheidet sich je nach Browser (am besten in Chromium-Browsern).",
@@ -155,7 +160,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         { id: "m3", value: "0 €", label: "Kosten für Karten-APIs – 100 % offene Daten" },
       ],
       outcomes: [
-        "Kostenlos und Open Source für Einwohner:innen, Studierende und Gäste in Trier – ohne Werbung, ohne trackingbasiertes Geschäftsmodell.",
+        "Kostenloses Open-Source-Portfolioprojekt für Trier (Beispieldaten, kein offizieller Dienst) – ohne Werbung, ohne trackingbasiertes Geschäftsmodell.",
         "Unterstützt fünf Gruppen zugleich: Rollstuhlnutzende, blinde / sehbehinderte, gehörlose / schwerhörige, sprachbeeinträchtigte und ältere Menschen.",
         "Vereint 3D-WebGL, GIS-Routing und multimodale KI in einer installierbaren, offlinefähigen PWA.",
       ],

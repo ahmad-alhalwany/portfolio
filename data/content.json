@@ -1,5 +1,5 @@
 {
-  "contentVersion": 7,
+  "contentVersion": 8,
   "hero": {
     "subtitle": "Ahmad Alhalwany",
     "title": "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
@@ -169,8 +169,8 @@
     {
       "id": 12,
       "title": "Barrierefreies Trier — Barrier-Free Trier",
-      "tagline": "Open-source civic-tech PWA · 3D WebGL + GIS routing + multimodal AI · WCAG 2.1 AA (guidelines)",
-      "des": "A free, non-profit Progressive Web App that helps wheelchair users, blind and low-vision, deaf, speech-impaired and older residents move through Trier — Germany's oldest city — with a 3D digital twin, a cobblestone-avoiding A → B router, WebGL entrance previews and Gemini-powered sensory aids in 4 languages.",
+      "tagline": "Open-source civic-tech PWA · 3D WebGL + GIS routing + multimodal AI · WCAG 2.2 AA (target)",
+      "des": "A free, volunteer, non-commercial Progressive Web App that helps wheelchair users, blind and low-vision, deaf, speech-impaired and older residents move through Trier — Germany's oldest city — with a 3D digital twin, a cobblestone-avoiding A → B router, WebGL entrance previews and Gemini-powered sensory aids in 4 languages.",
       "img": "/videos/barrierefreies-trier-demo.jpg",
       "iconLists": [
         "/next.svg",
@@ -194,7 +194,7 @@
       "challenge": "Make a 2,000-year-old city navigable for everyone — before they leave the house.",
       "challengeDetail": "Existing maps answer 'where is it?' but not 'can I actually get in?'. People need to know whether a route avoids cobblestones and active construction, how many steps an entrance has, how wide the door is, whether there is an accessible WC or parking nearby — and they need help reading German official notices, following spoken conversations at public offices, or speaking when they cannot.",
       "solution": "A free, open-source PWA combining 2D/3D maps, accessible routing and multimodal AI in four languages.",
-      "solutionDetail": "Barrierefreies Trier merges a MapLibre GL 3D city model and a Leaflet 2D map with live OpenStreetMap data, a custom Dijkstra router weighted against cobblestones and reported barriers, procedural Three.js models of key Trier entrances, and a Sensory & Communication Aid Hub built on Gemini Vision and the Web Speech API — all synced in real time through Firebase and built along WCAG 2.1 AA guidelines.",
+      "solutionDetail": "Barrierefreies Trier merges a MapLibre GL 3D city model and a Leaflet 2D map with live OpenStreetMap data, a custom Dijkstra router weighted against cobblestones and reported barriers, procedural Three.js models of key Trier entrances, and a Sensory & Communication Aid Hub built on Gemini Vision and the Web Speech API — all synced in real time through Firebase and built toward WCAG 2.2 AA (target).",
       "whatItDoes": [
         "3D city model of Trier: MapLibre GL 3D extrusions built from OpenStreetMap building data via OpenFreeMap — no paid API keys — with a live crowd & congestion heatmap (German time + community input), a 3D audio walking tour and live GPS tracking.",
         "Interactive Leaflet 2D map with live Overpass API layers for accessible restrooms (WC ♿) and disabled parking (P ♿), plus colour-coded accessibility scores (1–5) per place.",
@@ -202,7 +202,11 @@
         "WebGL / Three.js entrance previews of Porta Nigra, Rathaus Trier, Ausländerbehörde, Trier Hauptbahnhof, Universität Trier and Klinikum Mutterhaus — procedural canvas textures, a 1.15 m wheelchair eye-level camera and 3D hotspots for door width, step count and ramp gradient.",
         "Sensory & Communication Aid Hub: KI-Sehhilfe reads German street signs and official notices via Gemini Vision and speaks them aloud; Live Captions turns speech at offices and hospitals into giant high-contrast text; an AAC board speaks ready-made German civic phrases and shows them as full-screen cards.",
         "Community & safety: real-time barrier reports and places via Firestore onSnapshot, community verification (Resolved / Still present) that cleans the map automatically, and Open-Meteo weather alerts that warn about slippery cobblestones in rain or frost.",
-        "Accessibility & languages: German (default), Arabic (full RTL), English and Ukrainian; high-contrast mode, A / A+ / A++ text scaling, ≥ 48 px touch targets, installable and offline-capable as a PWA."
+        "Accessibility & languages: German (default), Arabic (full RTL), English and Ukrainian; high-contrast mode, A / A+ / A++ text scaling, ≥ 48 px touch targets, installable and offline-capable as a PWA.",
+        "\"Meine Bedürfnisse\" panel: high contrast, dark mode, text size, Einfache Sprache and a calm mode, saved per user.",
+        "Accessible A → B router on real OpenStreetMap street data with mobility profiles (manual wheelchair, e-wheelchair, rollator/stroller) and avoid options (steps, cobblestones, construction, steep slopes), with an explanation of the weights.",
+        "OpenStreetMap accessibility data layer (wheelchair tags) next to the detailed example places.",
+        "Skip links, emergency page (112 / nora app) and an honest accessibility statement (Erklärung zur Barrierefreiheit)."
       ],
       "howItWorks": [
         "Clean Architecture with domain / data / context / presentation layers, so routing, data sources and UI evolve independently.",
@@ -223,6 +227,7 @@
         "MapLibre GL JS",
         "Leaflet",
         "OpenStreetMap",
+        "OpenStreetMap routing graph",
         "Overpass API",
         "Dijkstra routing",
         "Gemini Vision (@google/genai)",
@@ -230,12 +235,14 @@
         "Firebase Firestore",
         "Firebase Auth",
         "Open-Meteo",
-        "WCAG 2.1 AA (guidelines)",
+        "WCAG 2.2 AA (target)",
+        "axe-core",
+        "Vitest",
         "Clean Architecture",
         "Vercel"
       ],
       "decisions": [
-        "Open data only for maps (OpenStreetMap / OpenFreeMap / Overpass): no paid map keys, so the non-profit project can run for free.",
+        "Open data only for maps (OpenStreetMap / OpenFreeMap / Overpass): no paid map keys, so the volunteer, non-commercial project can run for free.",
         "Routing weights penalise cobblestones and active barriers instead of just shortest distance — the 'safest' route matters more than the fastest one.",
         "Entrance models use procedural canvas textures rather than downloaded 3D assets, keeping the PWA light enough for mobile and offline use.",
         "Speech recognition and synthesis run in the browser via the Web Speech API; AI vision is used only when a photo is analysed, and a demo mode works without a Gemini key.",
@@ -244,6 +251,7 @@
       ],
       "limitations": [
         "Places and barrier reports in the live demo are example data; on-site verification with local partners is planned.",
+        "OSM accessibility tags are community data and can be incomplete or outdated.",
         "The street graph and entrance models cover central Trier and six key landmarks; more buildings and districts are planned.",
         "Crowd levels combine time-of-day patterns with community input, not live sensor data.",
         "SpeechRecognition support differs between browsers (best in Chromium-based browsers).",
@@ -255,7 +263,7 @@
         { "id": "m3", "value": "€0", "label": "Paid map APIs — 100% open data" }
       ],
       "outcomes": [
-        "Free and open source for residents, students and visitors of Trier — no ads, no tracking-based business model.",
+        "Free, open-source portfolio project for Trier (example data, not an official service) — no ads, no tracking-based business model.",
         "Serves five groups at once: wheelchair users, blind / low-vision, deaf / hard-of-hearing, speech-impaired people and older adults.",
         "Combines 3D WebGL, GIS routing and multimodal AI in one installable, offline-capable PWA."
       ],

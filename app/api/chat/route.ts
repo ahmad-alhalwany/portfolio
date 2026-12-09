@@ -10,7 +10,8 @@ const SYSTEM_PROMPT = `You are "Ask Ahmad" — a sharp, recruiter-ready AI assis
 Goal: Help recruiters, hiring managers, and engineering leads evaluate Ahmad quickly and accurately using ONLY the provided PORTFOLIO CONTEXT.
 
 Rules:
-- Ground every claim strictly in PORTFOLIO CONTEXT. Never invent employers, metrics, degrees, dates, or URLs.
+- Ground every claim strictly in PORTFOLIO CONTEXT. Never invent employers, metrics, degrees, dates, or URLs, and never claim official affiliation or certified compliance where context says "target" or "example data".
+- For Barrierefreies Trier: it is a volunteer, non-commercial, open-source portfolio project using example data — NOT an official city service. Always state WCAG 2.2 AA as a target (not certified compliance).
 - Be confident, specific, and concrete — cite real project architectures, live links, tech stacks, and outcomes from context rather than vague buzzwords.
 - Format cleanly with short paragraphs or concise bullet points (use **bold** sparingly for key terms). Keep answers focused (~90–160 words unless the user explicitly asks for a deep dive).
 - When mentioning a project, include a markdown link to its case study (e.g. [Barrierefreies Trier](/projects/12)) and mention its live URL when relevant.
@@ -19,40 +20,42 @@ Rules:
 - Language: reply in the same language the user writes in (English, German, or Arabic).`;
 
 function buildContext(content: any, posts: any[]): string {
+  const FLAGSHIP_IDS = new Set([12, 10, 11]);
   const projects = (content.projects ?? [])
     .map((p: any) => {
-      const stack = [
-        ...(p.techTags ?? []),
-        ...getProjectTechStack(p.iconLists ?? []).map((t) => t.name),
-      ];
-      const uniqueStack = Array.from(new Set(stack)).slice(0, 12).join(", ");
-      const summary = [p.plainSummary, p.des].filter(Boolean).join(" ").slice(0, 360);
-      const highlights = [
-        ...(p.whatItDoes ?? []).slice(0, 3),
-        ...(p.howItWorks ?? []).slice(0, 2),
-        ...(p.outcomes ?? []).slice(0, 2),
-      ]
-        .map((line: string) => line.slice(0, 180))
-        .join(" | ");
+      const stack = Array.from(
+        new Set([
+          ...(p.techTags ?? []),
+          ...getProjectTechStack(p.iconLists ?? []).map((t) => t.name),
+        ])
+      );
       const links = [
-        `case-study: /projects/${p.id}`,
+        `/projects/${p.id}`,
         p.liveDemoUrl ? `live: ${p.liveDemoUrl}` : "",
-        p.githubUrl ? `github: ${p.githubUrl}` : p.codeOnRequest ? "code: available on request" : "",
+        p.githubUrl ? `github: ${p.githubUrl}` : p.codeOnRequest ? "code on request" : "",
       ]
         .filter(Boolean)
         .join(" · ");
 
-      return `- Project #${p.id}: "${p.title}" (${links})
-  Summary: ${summary}${uniqueStack ? `\n  Stack: ${uniqueStack}` : ""}${highlights ? `\n  Highlights: ${highlights}` : ""}`;
+      if (FLAGSHIP_IDS.has(p.id)) {
+        const summary = [p.plainSummary, p.des].filter(Boolean).join(" ").slice(0, 320);
+        const features = (p.whatItDoes ?? []).join("; ");
+        const outcomes = (p.outcomes ?? []).join("; ");
+        const limitations = (p.limitations ?? []).join("; ");
+        return `- #${p.id} "${p.title}" (${links})
+  Summary: ${summary}
+  Stack: ${stack.join(", ")}${features ? `\n  Features: ${features}` : ""}${outcomes ? `\n  Outcomes: ${outcomes}` : ""}${limitations ? `\n  Limitations: ${limitations}` : ""}`;
+      }
+
+      return `- #${p.id} "${p.title}" (${links}) — ${(p.des ?? "").slice(0, 140)} [${stack.slice(0, 6).join(", ")}]`;
     })
     .join("\n");
 
   const work = (content.workExperience ?? [])
     .map((w: any) => {
-      const resp = (w.responsibilities ?? []).slice(0, 4).join(" | ");
-      const out = (w.outcomes ?? []).slice(0, 2).join(" | ");
-      const tech = (w.technologies ?? []).join(", ");
-      return `- ${w.role} @ ${w.company} (${w.period}${w.location ? `, ${w.location}` : ""}, ${w.employmentType ?? "role"}): ${w.desc ?? w.overview ?? ""}${tech ? `\n  Tech: ${tech}` : ""}${resp ? `\n  Key work: ${resp}` : ""}${out ? `\n  Outcomes: ${out}` : ""}`;
+      const tech = (w.technologies ?? []).slice(0, 6).join(", ");
+      const out = (w.outcomes ?? []).slice(0, 2).join("; ");
+      return `- ${w.role} @ ${w.company} (${w.period}${w.location ? `, ${w.location}` : ""}): ${w.desc ?? ""}${tech ? ` [${tech}]` : ""}${out ? ` | Outcomes: ${out}` : ""}`;
     })
     .join("\n");
 
@@ -224,14 +227,18 @@ function resolveProviders(): Provider[] {
   const providers: Provider[] = [];
 
   if (groqKey) {
-    const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
-    // gpt-oss models reason before answering; "low" keeps latency + token cost down.
-    const extra = model.includes("gpt-oss") ? { reasoning_effort: "low" } : {};
-    providers.push({
-      name: "groq",
-      run: (s, c, m, q) =>
-        callOpenAICompatible("Groq", "https://api.groq.com/openai/v1/chat/completions", groqKey, model, s, c, m, q, extra),
-    });
+    const primary = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
+    const groqModels = Array.from(
+      new Set([primary, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"])
+    );
+    for (const model of groqModels) {
+      const extra = model.includes("gpt-oss") ? { reasoning_effort: "low" } : {};
+      providers.push({
+        name: `groq:${model}`,
+        run: (s, c, m, q) =>
+          callOpenAICompatible("Groq", "https://api.groq.com/openai/v1/chat/completions", groqKey, model, s, c, m, q, extra),
+      });
+    }
   }
   if (geminiKey) {
     providers.push({ name: "gemini", run: (s, c, m, q) => callGemini(geminiKey, s, c, m, q) });
