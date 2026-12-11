@@ -1,5 +1,5 @@
 {
-  "contentVersion": 8,
+  "contentVersion": 9,
   "hero": {
     "subtitle": "Ahmad Alhalwany",
     "title": "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
@@ -171,7 +171,7 @@
       "title": "Barrierefreies Trier — Barrier-Free Trier",
       "tagline": "Open-source civic-tech PWA · 3D WebGL + GIS routing + multimodal AI · WCAG 2.2 AA (target)",
       "des": "A free, volunteer, non-commercial Progressive Web App that helps wheelchair users, blind and low-vision, deaf, speech-impaired and older residents move through Trier — Germany's oldest city — with a 3D digital twin, a cobblestone-avoiding A → B router, WebGL entrance previews and Gemini-powered sensory aids in 4 languages.",
-      "img": "/videos/barrierefreies-trier-demo.jpg",
+      "img": "/videos/barrierefreies-trier-demo.jpg?v=2",
       "iconLists": [
         "/next.svg",
         "/re.svg",
@@ -185,10 +185,10 @@
       "githubUrl": "https://github.com/ahmad-alhalwany/barrierefreies-trier",
       "featured": true,
       "video": {
-        "src": "/videos/barrierefreies-trier-demo.mp4",
-        "poster": "/videos/barrierefreies-trier-demo.jpg",
-        "label": "HD demo video of Barrierefreies Trier: 4-language accessible PWA, accessible A → B router, live OpenStreetMap WC and disabled-parking layers, 3D city model, WebGL entrance previews with wheelchair eye-level view, Gemini AI vision, live captions, AAC board and community barrier reports (no audio, captions burned in)",
-        "summary": "A 2-minute walkthrough in 7 parts: the multilingual high-contrast UI (DE / AR RTL / EN / UK), live Trier weather and community-verified barrier alerts, the step-free A → B router avoiding cobblestones and construction, live OpenStreetMap WC ♿ and P ♿ layers, the MapLibre 3D city twin with crowd heatmap and audio tour, Three.js entrance models with a 1.15 m wheelchair camera, the Sensory & Communication Aid Hub (AI vision, live captions, AAC board), and real-time community reporting."
+        "src": "/videos/barrierefreies-trier-demo.mp4?v=2",
+        "poster": "/videos/barrierefreies-trier-demo.jpg?v=2",
+        "label": "84-second demo of Barrierefreies Trier: about 1,000 OpenStreetMap places, the Meine Bedürfnisse panel with high contrast and larger text, an accessible wheelchair route that avoids cobblestones with a step-by-step text description, a 3D entrance at 1.15 m wheelchair eye level, the Sehen, Hören and Sprechen help centre with the AAC board, and the Arabic right-to-left version. Example data, not verified on site. No audio.",
+        "summary": "An 84-second walkthrough: about 1,000 OpenStreetMap places in Trier, the 'Meine Bedürfnisse' panel (high contrast and larger text with a reflowing layout), an accessible wheelchair route that avoids cobblestones with a step-by-step text description, a 3D entrance at 1.15 m wheelchair eye level, the Sehen · Hören · Sprechen help centre with the AAC board, and the Arabic right-to-left version. Demo project – example data not verified on site."
       },
       "overview": "Trier is Germany's oldest city, with more than 2,000 years of Roman history. Its historic cobblestone streets (Kopfsteinpflaster), stepped entrances to heritage buildings and temporary excavations create daily barriers for wheelchair users, blind and low-vision people, deaf and hard-of-hearing residents, people with speech impairments and older adults — and traditional municipal portals offer little multilingual support for newcomers.",
       "challenge": "Make a 2,000-year-old city navigable for everyone — before they leave the house.",

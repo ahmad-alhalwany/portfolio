@@ -101,12 +101,12 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       tagline: "Open-Source-Civic-Tech-PWA · 3D-WebGL + GIS-Routing + multimodale KI · WCAG 2.2 AA (target)",
       des: "Eine kostenlose, ehrenamtliche, nicht-kommerzielle Progressive Web App, die Rollstuhlnutzenden, blinden und sehbehinderten, gehörlosen, sprachbeeinträchtigten und älteren Menschen den Weg durch Trier – die älteste Stadt Deutschlands – erleichtert: mit 3D-Digital-Twin, Kopfsteinpflaster-vermeidendem A → B-Routing, WebGL-Eingangsvorschauen und Gemini-gestützten Sinneshilfen in 4 Sprachen.",
       video: {
-        src: "/videos/barrierefreies-trier-demo.mp4",
-        poster: "/videos/barrierefreies-trier-demo.jpg",
+        src: "/videos/barrierefreies-trier-demo.mp4?v=2",
+        poster: "/videos/barrierefreies-trier-demo.jpg?v=2",
         label:
-          "HD-Demovideo von Barrierefreies Trier: barrierefreie PWA in 4 Sprachen, A → B-Routing, OpenStreetMap-Ebenen für WC und Behindertenparkplätze, 3D-Stadtmodell, WebGL-Eingangsvorschau mit Rollstuhlperspektive, KI-Sehhilfe, Live-Untertitel, UK-Tafel und Hindernismeldungen (ohne Ton, Untertitel eingebrannt)",
+          "84-Sekunden-Demo von Barrierefreies Trier: etwa 1.000 OpenStreetMap-Orte, das Panel „Meine Bedürfnisse“ mit hohem Kontrast und größerer Schrift, eine barrierefreie Rollstuhlroute ohne Kopfsteinpflaster mit schrittweiser Textbeschreibung, ein 3D-Eingang auf 1,15 m Rollstuhl-Augenhöhe, das Hilfe-Zentrum Sehen, Hören und Sprechen mit der UK-Tafel und die arabische Rechts-nach-links-Version. Beispieldaten, nicht vor Ort geprüft. Ohne Ton.",
         summary:
-          "Ein 2-minütiger Rundgang in 7 Teilen: mehrsprachige Oberfläche mit Hochkontrast (DE / AR RTL / EN / UK), Live-Wetter und von der Community bestätigte Hindernismeldungen, stufenloses A → B-Routing um Kopfsteinpflaster und Baustellen, OpenStreetMap-Ebenen für WC ♿ und P ♿, das MapLibre-3D-Stadtmodell mit Besucherdichte-Heatmap und Audio-Tour, Three.js-Eingangsmodelle mit 1,15-m-Rollstuhlkamera, das Hilfe-Center (KI-Sehhilfe, Live-Untertitel, UK-Tafel) und Echtzeit-Meldungen.",
+          "Ein 84-Sekunden-Rundgang: etwa 1.000 OpenStreetMap-Orte in Trier, das Panel „Meine Bedürfnisse“ (hoher Kontrast und größere Schrift mit umbrechendem Layout), eine barrierefreie Rollstuhlroute ohne Kopfsteinpflaster mit schrittweiser Textbeschreibung, ein 3D-Eingang auf 1,15 m Rollstuhl-Augenhöhe, das Hilfe-Zentrum Sehen · Hören · Sprechen mit der UK-Tafel und die arabische Rechts-nach-links-Version. Demoprojekt – Beispieldaten, nicht vor Ort geprüft.",
       },
       overview:
         "Trier ist mit über 2.000 Jahren römischer Geschichte die älteste Stadt Deutschlands. Historisches Kopfsteinpflaster, Stufen vor denkmalgeschützten Gebäuden und temporäre Baustellen sind tägliche Hindernisse für Rollstuhlnutzende, blinde und sehbehinderte Menschen, Gehörlose, Menschen mit Sprachbeeinträchtigung und Senior:innen – und klassische kommunale Portale bieten kaum mehrsprachige Unterstützung.",
