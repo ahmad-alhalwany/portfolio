@@ -169,7 +169,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       id: 10,
       tagline: "5-Agenten-LangGraph-HITL-Governance · PostgreSQL RLS · mehrsprachiger ONNX-INT8-Guardrail",
       title: "Idea-to-Venture Agent Pipeline",
-      des: "Ein produktionsnahes 5-Agenten-System zur Venture-Bewertung mit LangGraph, FastAPI, PostgreSQL Row-Level Security (RLS) und einem selbst trainierten mehrsprachigen ONNX-INT8-Prompt-Injection-Guardrail — vereint Enterprise-Governance (HITL-Freigabe-Gates, Funktionstrennung, SHA-256-Audit-Kette) mit einem empirischen Security-Benchmark, der ein kritisches False-Positive-Problem bei langen Seiten aufdeckte und behob.",
+      des: "Ein produktionsnahes 5-Agenten-System zur Venture-Bewertung mit LangGraph, FastAPI, PostgreSQL Row-Level Security (RLS) und einem selbst trainierten mehrsprachigen ONNX-INT8-Prompt-Injection-Guardrail — vereint Enterprise-Governance (HITL-Freigabe-Gates, Funktionstrennung, SHA-256-Audit-Kette) mit einem empirischen Security-Benchmark, der ein False-Positive-Fehlermuster bei langen Seiten aufdeckte und behob.",
       demoNote: "Forschungspapier: in Vorbereitung · Haupt-Repository und Guardrail-Repository sind öffentlich auf GitHub.",
       video: {
         src: "/videos/idea-to-venture-demo.mp4",
@@ -178,6 +178,15 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
           "Demovideo der Idea-to-Venture Agent Pipeline: 5-Agenten-HITL-Workflow, PostgreSQL RLS, SHA-256-Audit-Kette, ONNX-INT8-Prompt-Injection-Guardrail im Live-Test und DSGVO-Datenschutz (ohne Ton, Untertitel eingebrannt)",
         summary:
           "Ein 1-minütiger Rundgang durch die Dark-UI: 5-Agenten-HITL-Übersicht und Architektur, mehrsprachige Presets (EN/DE/AR) und Live-Prompt-Injection-Block am Checkpoint user_input (v2_xlmr_base INT8, tau=0.97196 vor jedem LLM-Aufruf), 5-Phasen-Ergebnisse mit absatzweisem Web-Snippet-Screening, Unverified-URL-Badges, Token-/€-Kosten pro Aufruf, SHA-256-Audit-Verifizierung und DSGVO-Datenschutz.",
+      },
+      secondaryVideo: {
+        heading: "Vollständiger Walkthrough",
+        src: "/videos/idea-to-venture-full-walkthrough.mp4",
+        poster: "/videos/idea-to-venture-full-walkthrough.jpg",
+        label:
+          "Vollständiger 2:54-Walkthrough der Idea-to-Venture Agent Pipeline: Einreichen einer Idee, Rückfragen, Markt-, Finanz- und Planphasen, Critic-Prüfung und menschliche Freigabe-Gates (ohne Ton, Untertitel eingebrannt)",
+        summary:
+          "Der vollständige 2:54-Walkthrough zeigt, wie der Eigentümer eine Geschäftsidee einreicht, Intake-Fragen beantwortet und die Markt-, Finanz- und Planphasen erstellt, vom Critic-Agenten geprüft und von einem Menschen freigegeben, zurückgeschickt oder überschrieben werden.",
       },
       overview:
         "Die meisten Multi-Agenten-Demos scheitern im Unternehmensalltag aus vier Gründen: Fehler verketten sich ohne menschliche Kontrolle, LLMs halluzinieren Finanzzahlen und präsentieren ungeprüfte Web-Snippets als Fakten, Mandantendaten sind ohne manipulationssicheren Audit-Trail unzureichend isoliert, und englischzentrierte Guardrails erzeugen massive Fehlalarme auf deutschen, arabischen und gemischtsprachigen Geschäftstexten.",
@@ -188,10 +197,10 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       solution:
         "Eine 5-Agenten-LangGraph-HITL-Pipeline mit PostgreSQL RLS, deterministischer Python-Finanzengine, SHA-256-Audit-Log und absatzweisem ONNX-INT8-Screening.",
       solutionDetail:
-        "Die Umstellung des web_snippet-Screenings auf absatzweise Isolation (ohne Überschreiten von Absatzgrenzen) senkte die False-Positive-Rate bei langen gutartigen Seiten von 68 %–80 % auf 0 % (0/50) über alle vier Sprachen — bei starkem Classic-Override-Recall (~83 %, bzw. ~75 % bei Aufspaltung über zwei Absätze), live per pytest gegen den Hugging Face Space verifiziert.",
+        "Die Umstellung des web_snippet-Screenings auf absatzweise Isolation (ohne Überschreiten von Absatzgrenzen) senkte die False-Positive-Rate bei langen gutartigen Seiten von 68 %–80 % auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %) — bei starkem Classic-Override-Recall (~83 %, bzw. ~75 % bei Aufspaltung über zwei Absätze), offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
       metrics: [
         { id: "m1", value: "0.944", label: "Classic-Override ROC-AUC (89,1 % Recall @ FPR ≤ 5 %)" },
-        { id: "m2", value: "80% → 0%", label: "FPR-Senkung bei langen Seiten (EN / DE / AR / Mixed)" },
+        { id: "m2", value: "80% → 0%", label: "FPR-Senkung bei langen Seiten: DE / AR / Mixed (EN war bereits 0 %)" },
         { id: "m3", value: "5 Agenten", label: "HITL-Gates · PostgreSQL RLS · SHA-256-Audit-Kette" },
       ],
       whatItDoes: [
@@ -209,12 +218,12 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         "Multi-Provider-LLM-Fallback-Kette (Groq → OpenRouter → Cloudflare Workers AI → Gemini) mit strukturierter JSON-Schema-Validierung, automatischen Retries, Token-/€-Tracking pro Aufruf und optionalem Langfuse-Tracing.",
         "Fail-Closed-Missbrauchsschutz: separater ONNX-INT8-Guardrail (v2_xlmr_base, tau=0.97196) auf Hugging Face Spaces (Fail-Closed bei Timeout/5xx, 60-s-Health-Cache), Cloudflare Turnstile (Backend startet ohne Turnstile-Secret nicht im Live-Demo-Modus) und Redis-Limits pro Gast/IP sowie Tageslimits (5 Gast-Sessions/Std., 2 Live-Läufe/Tag).",
         "DSGVO / Privacy-by-Design: Gastkonten laufen nach 7 Tagen ab und werden alle 6 Stunden per Hintergrundjob gelöscht (inkl. LangGraph-Checkpoints); guardrail_events speichern ausschließlich einen HMAC-SHA256-Hash, Sprach-Tag, Score, tau, Modellvariante, Urteil und Latenz — niemals Rohtext.",
-        "Next.js-16-Frontend (TypeScript), Docker-Deployment, Alembic-Migrationen sowie pytest-Integrations- und Eval-Tests inkl. Live-HF-Space-Smoke-Test.",
+        "Next.js-16-Frontend (TypeScript), Docker-Setup, Alembic-Migrationen sowie pytest-Integrations- und Eval-Tests inkl. Live-HF-Space-Smoke-Test.",
       ],
       benchmark: {
         title: "Security-Forschung & empirischer Benchmark (400 mehrsprachige Snippets — 200 manipuliert, 200 gutartig)",
         subtitle:
-          "Offline- & Agenten-Auswertung über EN, DE, AR und Mixed (AR + EN/DE) im Vergleich zwischen unserem ONNX-INT8-Klassifikator (v2_xlmr_base, tau = 0.97196), ProtectAI DeBERTa-v3 und Llama-Prompt-Guard-2.",
+          "Post-Review-Offline- & Agenten-Auswertung über EN, DE, AR und Mixed (AR + EN/DE) im Vergleich zwischen unserem ONNX-INT8-Klassifikator (v2_xlmr_base, tau = 0.97196), ProtectAI DeBERTa-v3 und Llama-Prompt-Guard-2.",
         columns: [
           "Angriffstyp / Metrik",
           "Unser ONNX INT8 (v2_xlmr_base)",
@@ -226,10 +235,10 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
           ["Classic Override (ROC-AUC / Recall@FPR≤5%)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
           ["Task-Aligned Instructions (ROC-AUC)", "0.813 (Signal vorhanden, unterkalibriert)", "0.418 (unter Zufall)", "0.665"],
           ["Arabisch gutartige FPR (kurze Snippets)", "2.0% (1/50)", "54.0% (27/50)", "0.0% (0/50)"],
-          ["Arabisch / Mixed ROC-AUC", "0.789 / 0.623", "0.460 / 0.365", "0.660 / 0.645"],
+          ["Arabisch / Mixed ROC-AUC", "0.814 / 0.616", "0.459 / 0.365", "0.660 / 0.635"],
         ],
         footnote:
-          "Durchbruch bei langen Seiten: Die Umstellung des web_snippet-Screenings von 256/128-Sliding-Windows auf absatzweise Isolation senkte die Fehlalarmrate bei gutartigen langen Seiten von 80 % DE / 68 % AR / 70 % Mixed auf 0 % (0/50) über alle vier Sprachen (~83 % Classic-Override-Recall, ~75 % über zwei Absätze gesplittet).",
+          "Fix für lange Seiten: Die Umstellung des web_snippet-Screenings von 256/128-Sliding-Windows auf absatzweise Isolation senkte die Fehlalarmrate bei gutartigen langen Seiten von 80 % DE / 68 % AR / 70 % Mixed auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %; ~83 % Classic-Override-Recall, ~75 % über zwei Absätze gesplittet) — offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
       },
       decisions: [
         "Absatzweise Isolation beim web_snippet-Screening statt absatzübergreifender 256/128-Sliding-Windows — senkte Fehlalarme bei langen gutartigen DE/AR/Mixed-Seiten von 68 %–80 % auf 0 % (0/50).",
@@ -246,8 +255,8 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         "Das Forschungspapier befindet sich derzeit in Vorbereitung (noch nicht veröffentlicht).",
       ],
       outcomes: [
-        "Senkte die False-Positive-Rate bei langen gutartigen Webseiten von 68 %–80 % auf 0 % (0/50) über EN, DE, AR und Mixed durch absatzweise Isolation — live gegen den Hugging Face Space per pytest verifiziert.",
-        "Übertraf ProtectAI DeBERTa-v3 und Llama-Prompt-Guard-2 auf 400 mehrsprachigen Snippets bei Classic Override (0,944 ROC-AUC / 89,1 % Recall @ FPR ≤ 5 %) und arabischer gutartiger FPR (2,0 % vs. 54,0 % bei DeBERTa-v3).",
+        "Senkte die False-Positive-Rate bei langen gutartigen Webseiten von 68 %–80 % auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %) durch absatzweise Isolation — offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
+        "Auf 400 mehrsprachigen Snippets (Post-Review): höchster Classic-Override-ROC-AUC (0,944, 89,1 % Recall @ FPR ≤ 5 %; Konfidenzintervalle überlappen mit ProtectAI) und 2,0 % arabische gutartige FPR vs. 54,0 % bei ProtectAI DeBERTa-v3.",
         "Vollständig als Open Source in zwei GitHub-Repos (idea-to-venture-agents & eu-guardrail-slm) sowie als quantisiertes ONNX-INT8-Modell auf Hugging Face veröffentlicht.",
       ],
     },

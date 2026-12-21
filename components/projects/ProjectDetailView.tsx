@@ -109,8 +109,16 @@ export function ProjectDetailView({ project, projects }: Props) {
           transition={{ duration: 0.5, delay: 0.05 }}
         >
           {project.video ? (
-            <div className="relative order-1 min-w-0 lg:order-2">
+            <div className="relative order-1 min-w-0 space-y-6 lg:order-2">
               <ProjectDemoVideo video={project.video} />
+              {project.secondaryVideo ? (
+                <div className="inner-panel min-w-0 space-y-3 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-widest text-purple">
+                    {project.secondaryVideo.heading || "Full walkthrough"}
+                  </p>
+                  <ProjectDemoVideo video={project.secondaryVideo} />
+                </div>
+              ) : null}
             </div>
           ) : !isCompact && project.img ? (
             <div className="relative order-1 min-w-0 lg:order-2">

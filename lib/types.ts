@@ -110,6 +110,8 @@ export type Project = {
   cards?: ProjectCard[];
   /** Demo video (no audio, captions burned in) — switches the card/detail page to the video write-up layout */
   video?: ProjectVideo;
+  /** Optional second video shown below the primary video on the case-study page */
+  secondaryVideo?: ProjectVideo & { heading?: string };
   whatItDoes?: string[];
   howItWorks?: string[];
   techTags?: string[];
