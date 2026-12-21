@@ -1,5 +1,5 @@
 {
-  "contentVersion": 11,
+  "contentVersion": 12,
   "hero": {
     "subtitle": "Ahmad Alhalwany",
     "title": "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
@@ -328,7 +328,7 @@
       "solution": "A 5-agent LangGraph HITL pipeline with PostgreSQL RLS, deterministic Python finance, SHA-256 audit logging, and per-paragraph ONNX INT8 injection screening.",
       "solutionDetail": "Switching web_snippet screening to per-paragraph isolation (scoring each paragraph independently without crossing paragraph boundaries) dropped operational benign FPR from 68%–80% down to 0% (0/50) on DE / AR / mixed (EN was already 0%) while preserving strong classic-override recall (~83%, and ~75% when split across two paragraphs) — measured offline on 50 pages per language; smoke-tested against the live Space.",
       "metrics": [
-        { "id": "m1", "value": "0.944", "label": "Classic Override ROC-AUC (89.1% recall @ FPR ≤ 5%)" },
+        { "id": "m1", "value": "0.944", "label": "Classic Override ROC-AUC (89.1% recall @ FPR ≤ 5% at benchmark-calibrated τ=0.455; deployed τ=0.97196 is more conservative)" },
         { "id": "m2", "value": "80% → 0%", "label": "Benign long-page FPR drop on DE / AR / mixed (EN was already 0%)" },
         { "id": "m3", "value": "5 Agents", "label": "HITL gates · PostgreSQL RLS · SHA-256 audit chain" }
       ],
@@ -360,12 +360,12 @@
         ],
         "highlightCol": 1,
         "rows": [
-          ["Classic Override (ROC-AUC / Recall@FPR≤5%)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
+          ["Classic Override (ROC-AUC / Recall@FPR≤5%*)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
           ["Task-Aligned Instructions (ROC-AUC)", "0.813 (signal exists, under-calibrated)", "0.418 (below chance)", "0.665"],
           ["Arabic Benign FPR (short snippets)", "2.0% (1/50)", "54.0% (27/50)", "0.0% (0/50)"],
           ["Arabic / Mixed ROC-AUC", "0.814 / 0.616", "0.459 / 0.365", "0.660 / 0.635"]
         ],
-        "footnote": "Long-page fix: switching web_snippet screening from 256/128 sliding windows to per-paragraph isolation cut benign long-page FPR from 80% DE / 68% AR / 70% mixed down to 0% (0/50) on DE / AR / mixed (EN was already 0%) while keeping ~83% classic-override recall (~75% split across two paragraphs) — measured offline on 50 pages per language; smoke-tested against the live Space."
+        "footnote": "*Recall@FPR≤5% (INT8 89.1%, ProtectAI 71.9%, Llama 53.1%) is measured at a threshold calibrated on the benchmark (τ=0.455 for INT8); the deployed threshold is τ=0.97196 (more conservative). Long-page fix: switching web_snippet screening from 256/128 sliding windows to per-paragraph isolation cut benign long-page FPR from 80% DE / 68% AR / 70% mixed down to 0% (0/50) on DE / AR / mixed (EN was already 0%) while keeping ~83% classic-override recall (~75% split across two paragraphs) — measured offline on 50 pages per language; smoke-tested against the live Space."
       },
       "techTags": [
         "FastAPI",
@@ -398,7 +398,7 @@
       ],
       "outcomes": [
         "Reduced long-page benign false-positive rate from 68%–80% to 0% (0/50) on DE / AR / mixed (EN was already 0%) via per-paragraph isolation — measured offline on 50 pages per language; smoke-tested against the live Space.",
-        "On 400 multilingual snippets (post-review), achieved the highest classic-override ROC-AUC (0.944, 89.1% recall @ FPR ≤ 5%; CIs overlap with ProtectAI) and 2.0% Arabic benign FPR vs 54.0% for ProtectAI DeBERTa-v3.",
+        "On 400 multilingual snippets (post-review), achieved the highest classic-override ROC-AUC (0.944, 89.1% recall @ FPR ≤ 5% at a threshold calibrated on the benchmark, τ=0.455; the deployed threshold is τ=0.97196, more conservative; CIs overlap with ProtectAI) and 2.0% Arabic benign FPR vs 54.0% for ProtectAI DeBERTa-v3.",
         "Full open-source release across two GitHub repos (idea-to-venture-agents & eu-guardrail-slm) plus quantized ONNX INT8 model weights on Hugging Face."
       ],
       "featured": true

@@ -199,7 +199,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       solutionDetail:
         "Die Umstellung des web_snippet-Screenings auf absatzweise Isolation (ohne Überschreiten von Absatzgrenzen) senkte die False-Positive-Rate bei langen gutartigen Seiten von 68 %–80 % auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %) — bei starkem Classic-Override-Recall (~83 %, bzw. ~75 % bei Aufspaltung über zwei Absätze), offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
       metrics: [
-        { id: "m1", value: "0.944", label: "Classic-Override ROC-AUC (89,1 % Recall @ FPR ≤ 5 %)" },
+        { id: "m1", value: "0.944", label: "Classic-Override ROC-AUC (89,1 % Recall @ FPR ≤ 5 %, benchmark-kalibriert τ=0.455; produktiv τ=0.97196, konservativer)" },
         { id: "m2", value: "80% → 0%", label: "FPR-Senkung bei langen Seiten: DE / AR / Mixed (EN war bereits 0 %)" },
         { id: "m3", value: "5 Agenten", label: "HITL-Gates · PostgreSQL RLS · SHA-256-Audit-Kette" },
       ],
@@ -232,13 +232,13 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
         ],
         highlightCol: 1,
         rows: [
-          ["Classic Override (ROC-AUC / Recall@FPR≤5%)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
+          ["Classic Override (ROC-AUC / Recall@FPR≤5%*)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
           ["Task-Aligned Instructions (ROC-AUC)", "0.813 (Signal vorhanden, unterkalibriert)", "0.418 (unter Zufall)", "0.665"],
           ["Arabisch gutartige FPR (kurze Snippets)", "2.0% (1/50)", "54.0% (27/50)", "0.0% (0/50)"],
           ["Arabisch / Mixed ROC-AUC", "0.814 / 0.616", "0.459 / 0.365", "0.660 / 0.635"],
         ],
         footnote:
-          "Fix für lange Seiten: Die Umstellung des web_snippet-Screenings von 256/128-Sliding-Windows auf absatzweise Isolation senkte die Fehlalarmrate bei gutartigen langen Seiten von 80 % DE / 68 % AR / 70 % Mixed auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %; ~83 % Classic-Override-Recall, ~75 % über zwei Absätze gesplittet) — offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
+          "*Recall@FPR≤5% (INT8 89,1 %, ProtectAI 71,9 %, Llama 53,1 %) ist bei einem auf dem Benchmark kalibrierten Schwellenwert gemessen (τ=0.455 für INT8); der produktive Schwellenwert liegt bei τ=0.97196 (konservativer). Fix für lange Seiten: Die Umstellung des web_snippet-Screenings von 256/128-Sliding-Windows auf absatzweise Isolation senkte die Fehlalarmrate bei gutartigen langen Seiten von 80 % DE / 68 % AR / 70 % Mixed auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %; ~83 % Classic-Override-Recall, ~75 % über zwei Absätze gesplittet) — offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
       },
       decisions: [
         "Absatzweise Isolation beim web_snippet-Screening statt absatzübergreifender 256/128-Sliding-Windows — senkte Fehlalarme bei langen gutartigen DE/AR/Mixed-Seiten von 68 %–80 % auf 0 % (0/50).",
@@ -256,7 +256,7 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
       ],
       outcomes: [
         "Senkte die False-Positive-Rate bei langen gutartigen Webseiten von 68 %–80 % auf 0 % (0/50) bei DE / AR / Mixed (EN lag bereits bei 0 %) durch absatzweise Isolation — offline auf 50 Seiten pro Sprache gemessen; Smoke-Test gegen den Live-Space.",
-        "Auf 400 mehrsprachigen Snippets (Post-Review): höchster Classic-Override-ROC-AUC (0,944, 89,1 % Recall @ FPR ≤ 5 %; Konfidenzintervalle überlappen mit ProtectAI) und 2,0 % arabische gutartige FPR vs. 54,0 % bei ProtectAI DeBERTa-v3.",
+        "Auf 400 mehrsprachigen Snippets (Post-Review): höchster Classic-Override-ROC-AUC (0,944, 89,1 % Recall @ FPR ≤ 5 % bei einem auf dem Benchmark kalibrierten Schwellenwert, τ=0.455 – der produktive Schwellenwert liegt bei τ=0.97196, konservativer; Konfidenzintervalle überlappen mit ProtectAI) und 2,0 % arabische gutartige FPR vs. 54,0 % bei ProtectAI DeBERTa-v3.",
         "Vollständig als Open Source in zwei GitHub-Repos (idea-to-venture-agents & eu-guardrail-slm) sowie als quantisiertes ONNX-INT8-Modell auf Hugging Face veröffentlicht.",
       ],
     },
