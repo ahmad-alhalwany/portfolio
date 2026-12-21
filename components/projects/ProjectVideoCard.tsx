@@ -76,6 +76,18 @@ export function ProjectLinks({ project }: { project: Project }) {
           {t("projects.liveSite")}
         </a>
       ) : null}
+      {project.extraLinks?.map((item) => (
+        <a
+          key={item.url}
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(linkBase, "inner-panel section-title hover:border-purple/50")}
+        >
+          <FaExternalLinkAlt className="h-3 w-3 text-purple" />
+          {item.label}
+        </a>
+      ))}
     </div>
   );
 }
@@ -140,6 +152,65 @@ export function ProjectWriteup({ project }: { project: Project }) {
       ) : null}
       <WriteupBlock label="projects.whatItDoes" items={project.whatItDoes} />
       <WriteupBlock label="projects.howItWorks" items={project.howItWorks} />
+      {project.benchmark ? (
+        <div className="inner-panel p-5 md:col-span-2 md:p-6">
+          <h4 className="text-xs font-bold uppercase tracking-widest text-purple">
+            {project.benchmark.title}
+          </h4>
+          {project.benchmark.subtitle ? (
+            <p className="section-body mt-2 text-sm leading-relaxed">
+              {project.benchmark.subtitle}
+            </p>
+          ) : null}
+          <div className="mt-4 overflow-x-auto rounded-xl border border-page dark:border-slate-800">
+            <table className="w-full min-w-[540px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-page bg-page-elevated/70 dark:border-slate-800 dark:bg-slate-950/80">
+                  {project.benchmark.columns.map((col, idx) => (
+                    <th
+                      key={col}
+                      className={cn(
+                        "px-3.5 py-2.5 font-semibold",
+                        idx === project.benchmark!.highlightCol
+                          ? "text-purple"
+                          : "text-page-fg dark:text-slate-200"
+                      )}
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-page dark:divide-slate-800/80">
+                {project.benchmark.rows.map((row, rIdx) => (
+                  <tr key={rIdx} className="hover:bg-purple/5">
+                    {row.map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={cn(
+                          "px-3.5 py-2.5 align-top",
+                          cIdx === 0
+                            ? "font-medium text-page-fg dark:text-slate-100"
+                            : cIdx === project.benchmark!.highlightCol
+                              ? "font-semibold text-purple"
+                              : "section-body"
+                        )}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {project.benchmark.footnote ? (
+            <p className="section-body mt-3 text-xs leading-relaxed sm:text-sm">
+              {project.benchmark.footnote}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       {project.techTags?.length ? (
         <div className="inner-panel p-5 md:col-span-2">
           <h4 className="text-xs font-bold uppercase tracking-widest text-purple">{t("projects.techStack")}</h4>

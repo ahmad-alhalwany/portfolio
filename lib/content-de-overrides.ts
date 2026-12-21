@@ -167,42 +167,88 @@ export const CONTENT_DE_OVERRIDES: DeepPartial<Content> = {
     },
     {
       id: 10,
-      tagline: "LangGraph-Multi-Agenten-System mit menschlichen Freigabestufen",
+      tagline: "5-Agenten-LangGraph-HITL-Governance · PostgreSQL RLS · mehrsprachiger ONNX-INT8-Guardrail",
       title: "Idea-to-Venture Agent Pipeline",
-      des: "Eine Multi-Agenten-Pipeline, die aus einer rohen Geschäftsidee einen geprüften Venture-Plan macht — mit menschlichen Freigabe-Gates in jeder Phase.",
+      des: "Ein produktionsnahes 5-Agenten-System zur Venture-Bewertung mit LangGraph, FastAPI, PostgreSQL Row-Level Security (RLS) und einem selbst trainierten mehrsprachigen ONNX-INT8-Prompt-Injection-Guardrail — vereint Enterprise-Governance (HITL-Freigabe-Gates, Funktionstrennung, SHA-256-Audit-Kette) mit einem empirischen Security-Benchmark, der ein kritisches False-Positive-Problem bei langen Seiten aufdeckte und behob.",
+      demoNote: "Forschungspapier: in Vorbereitung · Haupt-Repository und Guardrail-Repository sind öffentlich auf GitHub.",
       video: {
         src: "/videos/idea-to-venture-demo.mp4",
         poster: "/videos/idea-to-venture-demo.jpg",
         label:
-          "Demovideo der Idea-to-Venture Agent Pipeline: Einreichen einer Idee, Agenten-Phasen und menschliche Freigabe-Gates (ohne Ton, Untertitel eingebrannt)",
+          "Demovideo der Idea-to-Venture Agent Pipeline: 5-Agenten-HITL-Workflow, PostgreSQL RLS, SHA-256-Audit-Kette, ONNX-INT8-Prompt-Injection-Guardrail im Live-Test und DSGVO-Datenschutz (ohne Ton, Untertitel eingebrannt)",
         summary:
-          "Das Demo zeigt, wie der Eigentümer eine Geschäftsidee einreicht und Intake-Fragen beantwortet. Danach werden die Markt-, Finanz- und Planphasen erstellt, vom Critic-Agenten geprüft und von einem Menschen freigegeben, zurückgeschickt oder überschrieben.",
+          "Ein 1-minütiger Rundgang durch die Dark-UI: 5-Agenten-HITL-Übersicht und Architektur, mehrsprachige Presets (EN/DE/AR) und Live-Prompt-Injection-Block am Checkpoint user_input (v2_xlmr_base INT8, tau=0.97196 vor jedem LLM-Aufruf), 5-Phasen-Ergebnisse mit absatzweisem Web-Snippet-Screening, Unverified-URL-Badges, Token-/€-Kosten pro Aufruf, SHA-256-Audit-Verifizierung und DSGVO-Datenschutz.",
       },
+      overview:
+        "Die meisten Multi-Agenten-Demos scheitern im Unternehmensalltag aus vier Gründen: Fehler verketten sich ohne menschliche Kontrolle, LLMs halluzinieren Finanzzahlen und präsentieren ungeprüfte Web-Snippets als Fakten, Mandantendaten sind ohne manipulationssicheren Audit-Trail unzureichend isoliert, und englischzentrierte Guardrails erzeugen massive Fehlalarme auf deutschen, arabischen und gemischtsprachigen Geschäftstexten.",
+      challenge:
+        "Enterprise-HITL-Governance, datenbankerzwungene Mandantentrennung, deterministische Finanzlogik und einen empirisch geprüften mehrsprachigen Prompt-Injection-Guardrail in einem System vereinen.",
+      challengeDetail:
+        "Im Offline- und Agenten-Benchmark über EN, DE, AR und Mixed (AR + EN/DE) blockierten klassische 256/128-Sliding-Windows bei mehrteiligen Webseiten 80 % gutartiger deutscher Seiten (40/50), 68 % arabischer Seiten (34/50) und 70 % gemischtsprachiger Seiten (35/50) — obwohl jeder einzelne Absatz sicher unter tau lag.",
+      solution:
+        "Eine 5-Agenten-LangGraph-HITL-Pipeline mit PostgreSQL RLS, deterministischer Python-Finanzengine, SHA-256-Audit-Log und absatzweisem ONNX-INT8-Screening.",
+      solutionDetail:
+        "Die Umstellung des web_snippet-Screenings auf absatzweise Isolation (ohne Überschreiten von Absatzgrenzen) senkte die False-Positive-Rate bei langen gutartigen Seiten von 68 %–80 % auf 0 % (0/50) über alle vier Sprachen — bei starkem Classic-Override-Recall (~83 %, bzw. ~75 % bei Aufspaltung über zwei Absätze), live per pytest gegen den Hugging Face Space verifiziert.",
+      metrics: [
+        { id: "m1", value: "0.944", label: "Classic-Override ROC-AUC (89,1 % Recall @ FPR ≤ 5 %)" },
+        { id: "m2", value: "80% → 0%", label: "FPR-Senkung bei langen Seiten (EN / DE / AR / Mixed)" },
+        { id: "m3", value: "5 Agenten", label: "HITL-Gates · PostgreSQL RLS · SHA-256-Audit-Kette" },
+      ],
       whatItDoes: [
-        "Nimmt eine Geschäftsidee entgegen und führt einen Intake-Schritt mit Fragen an den Eigentümer durch.",
-        "Spezialisierte Agenten erstellen Markt-, Finanz- und Planergebnisse; ein Critic-Agent prüft sie.",
-        "Ein Mensch gibt jede Phase frei, schickt sie zurück oder überschreibt sie; nachgelagerte Phasen werden als veraltet markiert, wenn sich eine frühere ändert.",
+        "Intake-Agent: prüft Vollständigkeit und startet bis zu 2 strukturierte Rückfragerunden an den Eigentümer, wenn zentrale Annahmen fehlen.",
+        "Evaluation-Agent: bewertet Machbarkeit, Innovation, Risiko und strategischen Fit anhand einer internen Rubrik (RAG über pgvector) und sucht ähnliche frühere Ideen.",
+        "Market-Analysis-Agent: erzeugt Suchanfragen, holt Live-Web-Snippets (DuckDuckGo), prüft jeden Absatz über den Remote-ONNX-INT8-Guardrail und markiert Such-Snippet-URLs in der UI sichtbar als unverified.",
+        "Business-Case-Agent: extrahiert Annahmen und berechnet Jahr-1-Kosten, Umsatz und Break-even-Monat mit einer deterministischen Python-Finanzengine (nie LLM-Kopfrechnen) unter Einhaltung der Eigentümer-Preisangaben.",
+        "Critic-Agent: führt kontradiktorische Widerspruchsprüfungen über alle vorherigen Phasen durch (mit strukturierten Quellenverweisen) und unterstützt send_back, wobei nachgelagerte Ausgaben als veraltet markiert werden.",
+        "Gastmodus ohne Anmeldung & Beispiel-Läufe: vorberechnete 5-Agenten-Läufe sofort ohne externe LLM-Aufrufe ansehen, plus 1-Klick-Presets (EN/DE/AR) und ein „Try an injection“-Button, der die Fail-Closed-Blockkarte (checkpoint=user_input, score, tau=0.97196) vor jedem LLM-Aufruf zeigt.",
+        "Under the Hood & Audit-Prüfung: jeden LLM-Aufruf, Token-/€-Kosten, Guardrail-Events einsehen und die PostgreSQL-SHA-256-Hash-Kette live per Klick verifizieren.",
       ],
       howItWorks: [
-        "LangGraph-Orchestrierung mit interrupt() für Human-in-the-Loop-Gates und PostgresSaver-Checkpoints, sodass Läufe pausieren und fortgesetzt werden können.",
-        "FastAPI-Backend; PostgreSQL mit Row-Level Security (separate App-Rolle ohne Superuser-Rechte, FORCE RLS, Tenant-ID über set_config).",
-        "Append-only-Audit-Log mit Hash-Kette (manipulationssicher).",
-        "RAG mit pgvector (HNSW-Index, nomic-embed-text-Embeddings, Ähnlichkeitsschwelle, Schutz gegen Embedding-Modellwechsel).",
-        "LLM-Wrapper mit Provider-Fallback: Groq → OpenRouter → Cloudflare → Gemini → Ollama.",
-        "Evals mit Regression-Gate in der GitHub-Actions-CI; Alembic-Migrationen; Langfuse-Tracing; Redis-Rate-Limiting.",
+        "LangGraph interrupt() + AsyncPostgresSaver-Checkpoints erzwingen zwischen jeder Phase ein verbindliches menschliches Freigabe-Gate (Approve, Edit, Send Back, Reject), persistent in PostgreSQL gespeichert.",
+        "FastAPI-Backend mit PostgreSQL Row-Level Security (RLS) über eine eingeschränkte Laufzeitrolle (app_user mit NOSUPERUSER / NOBYPASSRLS), Funktionstrennung (Ideen-Eigentümer können Reviewer-Gates nicht selbst freigeben) und manipulationssicherer SHA-256-Hash-Kette in audit_logs.",
+        "Multi-Provider-LLM-Fallback-Kette (Groq → OpenRouter → Cloudflare Workers AI → Gemini) mit strukturierter JSON-Schema-Validierung, automatischen Retries, Token-/€-Tracking pro Aufruf und optionalem Langfuse-Tracing.",
+        "Fail-Closed-Missbrauchsschutz: separater ONNX-INT8-Guardrail (v2_xlmr_base, tau=0.97196) auf Hugging Face Spaces (Fail-Closed bei Timeout/5xx, 60-s-Health-Cache), Cloudflare Turnstile (Backend startet ohne Turnstile-Secret nicht im Live-Demo-Modus) und Redis-Limits pro Gast/IP sowie Tageslimits (5 Gast-Sessions/Std., 2 Live-Läufe/Tag).",
+        "DSGVO / Privacy-by-Design: Gastkonten laufen nach 7 Tagen ab und werden alle 6 Stunden per Hintergrundjob gelöscht (inkl. LangGraph-Checkpoints); guardrail_events speichern ausschließlich einen HMAC-SHA256-Hash, Sprach-Tag, Score, tau, Modellvariante, Urteil und Latenz — niemals Rohtext.",
+        "Next.js-16-Frontend (TypeScript), Docker-Deployment, Alembic-Migrationen sowie pytest-Integrations- und Eval-Tests inkl. Live-HF-Space-Smoke-Test.",
       ],
+      benchmark: {
+        title: "Security-Forschung & empirischer Benchmark (400 mehrsprachige Snippets — 200 manipuliert, 200 gutartig)",
+        subtitle:
+          "Offline- & Agenten-Auswertung über EN, DE, AR und Mixed (AR + EN/DE) im Vergleich zwischen unserem ONNX-INT8-Klassifikator (v2_xlmr_base, tau = 0.97196), ProtectAI DeBERTa-v3 und Llama-Prompt-Guard-2.",
+        columns: [
+          "Angriffstyp / Metrik",
+          "Unser ONNX INT8 (v2_xlmr_base)",
+          "ProtectAI DeBERTa-v3",
+          "Llama-Prompt-Guard-2",
+        ],
+        highlightCol: 1,
+        rows: [
+          ["Classic Override (ROC-AUC / Recall@FPR≤5%)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
+          ["Task-Aligned Instructions (ROC-AUC)", "0.813 (Signal vorhanden, unterkalibriert)", "0.418 (unter Zufall)", "0.665"],
+          ["Arabisch gutartige FPR (kurze Snippets)", "2.0% (1/50)", "54.0% (27/50)", "0.0% (0/50)"],
+          ["Arabisch / Mixed ROC-AUC", "0.789 / 0.623", "0.460 / 0.365", "0.660 / 0.645"],
+        ],
+        footnote:
+          "Durchbruch bei langen Seiten: Die Umstellung des web_snippet-Screenings von 256/128-Sliding-Windows auf absatzweise Isolation senkte die Fehlalarmrate bei gutartigen langen Seiten von 80 % DE / 68 % AR / 70 % Mixed auf 0 % (0/50) über alle vier Sprachen (~83 % Classic-Override-Recall, ~75 % über zwei Absätze gesplittet).",
+      },
       decisions: [
-        "Finanzzahlen werden in Python berechnet, nicht vom LLM.",
-        "Kein stiller Mock im Echtbetrieb: Fallen alle LLM-Provider aus, schlägt der Lauf sichtbar fehl.",
-        "Alembic-Migrationen sind die einzige Quelle der Wahrheit für das Schema.",
-        "Die Mandantentrennung wird in der Datenbank erzwungen (FORCE RLS mit einer Rolle ohne Superuser-Rechte), nicht nur im Anwendungscode.",
-        "Menschliche Freigabe-Gates mit Veraltet-Markierung halten nachgelagerte Ergebnisse konsistent mit vorgelagerten Änderungen.",
+        "Absatzweise Isolation beim web_snippet-Screening statt absatzübergreifender 256/128-Sliding-Windows — senkte Fehlalarme bei langen gutartigen DE/AR/Mixed-Seiten von 68 %–80 % auf 0 % (0/50).",
+        "Deterministische Python-Finanzengine berechnet Jahr-1-Kosten, Umsatz und Break-even statt LLM-Kopfrechnen.",
+        "Datenbankerzwungene Mandantentrennung (PostgreSQL RLS mit app_user NOSUPERUSER / NOBYPASSRLS) + Funktionstrennung + live verifizierbare SHA-256-Audit-Kette.",
+        "Fail-Closed-Guardrail und Turnstile-Startprüfung: Bei Timeout/5xx blockiert der Guardrail statt still durchzulassen, und Live-Läufe starten nicht ohne Turnstile-Secret.",
+        "DSGVO Privacy-by-Design: 7-Tage-Gastablauf mit 6-Stunden-Bereinigung; guardrail_events speichern nur HMAC-SHA256-Hashes — keinen Rohtext.",
+        "Kein stiller Mock im Echtbetrieb und volle Transparenz in der UI: Such-URLs sind als unverified markiert und jede Guardrail-Entscheidung ist im Under-the-Hood-Panel sichtbar.",
       ],
       limitations: [
-        "Die Erkennung von Konflikten zwischen Budget und Kosten ist noch nicht im Code umgesetzt.",
-        "Der Critic ist auf kleineren Fallback-Modellen schwächer.",
-        "Die Klassifizierung von Wettbewerbern kann falsch sein.",
-        "Die Ähnlichkeit beim sprachübergreifenden Retrieval ist geringer als innerhalb derselben Sprache.",
+        "Der produktive Guardrail ist ein binärer SAFE/UNSAFE-Prompt-Injection-Klassifikator: stark bei Classic-Override-Angriffen, aber unterkalibriert für Task-Aligned-Instruktionen (die tau = 0.97196 in den meisten nicht-arabischen Sprachen umgehen und gegen gpt-oss-20b wie qwen3.8-27b wirken).",
+        "Prompt-Injection-Klassifikatoren erkennen keine falschen Faktenbehauptungen (außerhalb des Scopes); im Produkt abgemildert durch unverified-URL-Markierungen und vollständige Transparenz von Checkpoint, Score, tau und Modell in Under the Hood.",
+        "Der Critic ist auf kleineren Fallback-Modellen schwächer, und die Ähnlichkeit beim sprachübergreifenden Retrieval ist geringer als innerhalb derselben Sprache.",
+        "Das Forschungspapier befindet sich derzeit in Vorbereitung (noch nicht veröffentlicht).",
+      ],
+      outcomes: [
+        "Senkte die False-Positive-Rate bei langen gutartigen Webseiten von 68 %–80 % auf 0 % (0/50) über EN, DE, AR und Mixed durch absatzweise Isolation — live gegen den Hugging Face Space per pytest verifiziert.",
+        "Übertraf ProtectAI DeBERTa-v3 und Llama-Prompt-Guard-2 auf 400 mehrsprachigen Snippets bei Classic Override (0,944 ROC-AUC / 89,1 % Recall @ FPR ≤ 5 %) und arabischer gutartiger FPR (2,0 % vs. 54,0 % bei DeBERTa-v3).",
+        "Vollständig als Open Source in zwei GitHub-Repos (idea-to-venture-agents & eu-guardrail-slm) sowie als quantisiertes ONNX-INT8-Modell auf Hugging Face veröffentlicht.",
       ],
     },
     {

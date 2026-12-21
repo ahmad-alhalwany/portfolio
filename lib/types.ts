@@ -115,6 +115,17 @@ export type Project = {
   techTags?: string[];
   decisions?: string[];
   limitations?: string[];
+  /** Optional secondary links (e.g. companion repo, Hugging Face model) */
+  extraLinks?: Array<{ label: string; url: string }>;
+  /** Optional empirical benchmark table rendered in the case study */
+  benchmark?: {
+    title: string;
+    subtitle?: string;
+    columns: string[];
+    rows: string[][];
+    highlightCol?: number;
+    footnote?: string;
+  };
 };
 
 export type ProjectVideo = {

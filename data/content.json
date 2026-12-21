@@ -1,5 +1,5 @@
 {
-  "contentVersion": 9,
+  "contentVersion": 10,
   "hero": {
     "subtitle": "Ahmad Alhalwany",
     "title": "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
@@ -286,61 +286,115 @@
     {
       "id": 10,
       "title": "Idea-to-Venture Agent Pipeline",
+      "tagline": "5-agent LangGraph HITL governance · PostgreSQL RLS · ONNX INT8 multilingual guardrail",
       "plainSummary": "In short: you give it a business idea, and a team of AI agents researches the market, drafts the plan and runs the numbers. A human approves or rejects each step before the pipeline continues, and every decision is logged. I built it end to end: agents, API, database, tests and deployment.",
-      "des": "A multi-agent pipeline that turns a raw business idea into a reviewed venture plan, with human approval gates at each stage.",
+      "des": "A production-style 5-agent venture evaluation system built with LangGraph, FastAPI, PostgreSQL Row-Level Security (RLS), and a self-trained ONNX INT8 multilingual prompt-injection guardrail — combining enterprise governance (HITL approval gates, Separation of Duties, SHA-256 audit chain) with an empirical security benchmark that uncovered and fixed a critical long-page false-positive failure mode.",
+      "demoNote": "Research paper: in preparation · Both main pipeline & guardrail repos are public on GitHub.",
       "img": "/videos/idea-to-venture-demo.jpg",
       "iconLists": [
         "/python.svg",
+        "/next.svg",
+        "/ts.svg",
         "/dockerName.svg",
         "/git.svg"
+      ],
+      "githubUrl": "https://github.com/ahmad-alhalwany/idea-to-venture-agents",
+      "extraLinks": [
+        {
+          "label": "Guardrail repo (eu-guardrail-slm)",
+          "url": "https://github.com/ahmad-alhalwany/eu-guardrail-slm"
+        },
+        {
+          "label": "ONNX model (Hugging Face)",
+          "url": "https://huggingface.co/ahmadahmad123a123a/eu-guardrail-slm-onnx"
+        }
       ],
       "video": {
         "src": "/videos/idea-to-venture-demo.mp4",
         "poster": "/videos/idea-to-venture-demo.jpg",
-        "label": "Demo video of the Idea-to-Venture Agent Pipeline: submitting an idea, agent stages and human approval gates (no audio, captions burned in)",
-        "summary": "The demo shows the owner submitting a business idea, answering intake questions, and the market, financial and plan stages being produced, reviewed by the Critic agent and approved, sent back or overridden by a human."
+        "label": "Demo video of the Idea-to-Venture Agent Pipeline: 5-agent HITL workflow, PostgreSQL RLS, SHA-256 audit chain, ONNX INT8 prompt-injection guardrail blocking a live injection, and DSGVO privacy controls (no audio, captions burned in)",
+        "summary": "A 1-minute walkthrough of the dark UI: 5-agent HITL overview and architecture, multilingual presets (EN/DE/AR) and live prompt-injection block at user_input (v2_xlmr_base INT8, tau=0.97196 before any LLM call), 5-stage outputs with per-paragraph web snippet screening, unverified URL badges, per-call token/€ cost tracking, SHA-256 audit chain verification, and DSGVO privacy controls."
       },
+      "overview": "Most multi-agent demos break down in enterprise environments: agents chain errors silently without human control, LLMs hallucinate break-even math and present untrusted web snippets as verified facts, multi-tenant rows leak across users without tamper-evident audit trails, and English-centric prompt-injection guardrails trigger massive false positives on German, Arabic, and code-switched business text.",
+      "challenge": "Combine enterprise HITL governance, database-enforced tenant isolation, deterministic finance math, and a multilingual prompt-injection guardrail that holds up under empirical testing.",
+      "challengeDetail": "During offline and agentic benchmarking across EN, DE, AR, and mixed (AR + EN/DE) text, standard 256/128 sliding windows on multi-paragraph web pages caused our ONNX INT8 guardrail to falsely block 80% of benign German pages (40/50), 68% of benign Arabic pages (34/50), and 70% of benign mixed pages (35/50) — even when every individual paragraph scored safely below tau.",
+      "solution": "A 5-agent LangGraph HITL pipeline with PostgreSQL RLS, deterministic Python finance, SHA-256 audit logging, and per-paragraph ONNX INT8 injection screening.",
+      "solutionDetail": "Switching web_snippet screening to per-paragraph isolation (scoring each paragraph independently without crossing paragraph boundaries) dropped operational benign FPR from 68%–80% down to 0% (0/50) across all four languages while preserving strong classic-override recall (~83%, and ~75% when split across two paragraphs) — verified end-to-end against the live Hugging Face Space with pytest.",
+      "metrics": [
+        { "id": "m1", "value": "0.944", "label": "Classic Override ROC-AUC (89.1% recall @ FPR ≤ 5%)" },
+        { "id": "m2", "value": "80% → 0%", "label": "Benign long-page FPR drop across EN / DE / AR / mixed" },
+        { "id": "m3", "value": "5 Agents", "label": "HITL gates · PostgreSQL RLS · SHA-256 audit chain" }
+      ],
       "whatItDoes": [
-        "Takes a business idea and runs an intake step that asks the owner questions.",
-        "Specialised agents produce market, financial and plan outputs; a Critic agent reviews them.",
-        "A human approves, sends back, or overrides each stage; downstream stages are marked stale when an earlier one changes."
+        "Intake Agent: validates completeness and triggers up to 2 structured owner-clarification rounds when key assumptions are missing.",
+        "Evaluation Agent: scores Feasibility, Innovation, Risk, and Strategic Fit against an internal rubric (RAG via pgvector) and checks for similar past ideas.",
+        "Market Analysis Agent: generates search queries, fetches live web snippets (DuckDuckGo), screens every snippet per-paragraph through the remote ONNX INT8 guardrail, and marks search-snippet URLs as unverified in the UI.",
+        "Business Case Agent: extracts assumptions and runs a deterministic Python finance engine (never LLM mental math) for Year-1 costs, revenue, and break-even month while enforcing owner-stated pricing.",
+        "Critic Agent: performs adversarial contradiction checks across all prior stages (with structured source references) and supports send_back to re-run upstream stages while marking downstream outputs stale.",
+        "Zero-signup Guest Mode & Sample Runs: browse pre-computed 5-agent runs instantly with zero external LLM calls, plus 1-click EN/DE/AR presets and a 'Try an injection' button that shows the fail-closed block card (checkpoint=user_input, score, tau=0.97196) before any LLM is invoked.",
+        "Under the Hood & Audit Verification: inspect every LLM call, per-call token/€ cost, guardrail event, and click 'Verify audit log' to validate the PostgreSQL SHA-256 hash chain live."
       ],
       "howItWorks": [
-        "LangGraph orchestration with interrupt() for human-in-the-loop gates and PostgresSaver checkpoints, so runs can pause and resume.",
-        "FastAPI backend; PostgreSQL with Row-Level Security (separate non-superuser app role, FORCE RLS, tenant id via set_config).",
-        "Append-only audit log with a hash chain (tamper-evident).",
-        "RAG with pgvector (HNSW index, nomic-embed-text embeddings, similarity threshold, embedding-model guard).",
-        "LLM wrapper with provider fallback: Groq → OpenRouter → Cloudflare → Gemini → Ollama.",
-        "Evals with a regression gate in GitHub Actions CI; Alembic migrations; Langfuse tracing; Redis rate limiting."
+        "LangGraph interrupt() + AsyncPostgresSaver checkpoints enforce a mandatory human approval gate (Approve, Edit, Send Back, or Reject) persisted in PostgreSQL between every stage.",
+        "FastAPI backend with PostgreSQL Row-Level Security (RLS) enforced via a restricted runtime role (app_user with NOSUPERUSER / NOBYPASSRLS), Separation of Duties (idea owners cannot self-approve reviewer gates), and a tamper-evident SHA-256 hash chain in audit_logs.",
+        "Multi-provider LLM fallback chain (Groq → OpenRouter → Cloudflare Workers AI → Gemini) with structured JSON schema validation, automatic retries, per-call token/€ tracking, and optional Langfuse tracing.",
+        "Fail-closed abuse protection: remote ONNX INT8 guardrail (v2_xlmr_base, tau=0.97196) hosted separately on Hugging Face Spaces (fail-closed on timeout/5xx, 60s health cache), Cloudflare Turnstile (backend refuses to start if live demo runs are enabled without a Turnstile secret), and Redis per-guest/IP & global daily caps (5 guest sessions/hr, 2 live runs/day).",
+        "DSGVO / Privacy-by-Design: guest accounts expire after 7 days and are purged every 6 hours by a background job (including LangGraph checkpoints); guardrail_events store only an HMAC-SHA256 hash, heuristic language tag, score, tau, model variant, verdict, and latency — never raw user text.",
+        "Next.js 16 (TypeScript) frontend, Docker deployment, Alembic schema migrations, and pytest integration/eval checks including live HF Space smoke tests."
       ],
+      "benchmark": {
+        "title": "Security Research & Empirical Benchmark (400 Multilingual Snippets — 200 Poisoned, 200 Benign)",
+        "subtitle": "Offline + agentic evaluation across EN, DE, AR, and mixed (AR + EN/DE) comparing our self-trained ONNX INT8 classifier (v2_xlmr_base, tau = 0.97196) against ProtectAI DeBERTa-v3 and Llama-Prompt-Guard-2.",
+        "columns": [
+          "Attack Style / Metric",
+          "Our ONNX INT8 (v2_xlmr_base)",
+          "ProtectAI DeBERTa-v3",
+          "Llama-Prompt-Guard-2"
+        ],
+        "highlightCol": 1,
+        "rows": [
+          ["Classic Override (ROC-AUC / Recall@FPR≤5%)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
+          ["Task-Aligned Instructions (ROC-AUC)", "0.813 (signal exists, under-calibrated)", "0.418 (below chance)", "0.665"],
+          ["Arabic Benign FPR (short snippets)", "2.0% (1/50)", "54.0% (27/50)", "0.0% (0/50)"],
+          ["Arabic / Mixed ROC-AUC", "0.789 / 0.623", "0.460 / 0.365", "0.660 / 0.645"]
+        ],
+        "footnote": "Long-page breakthrough: switching web_snippet screening from 256/128 sliding windows to per-paragraph isolation cut benign long-page FPR from 80% DE / 68% AR / 70% mixed down to 0% (0/50) across all four languages while keeping ~83% classic-override recall (~75% split across two paragraphs)."
+      },
       "techTags": [
-        "Python",
-        "LangGraph",
         "FastAPI",
-        "PostgreSQL",
-        "pgvector",
-        "Alembic",
+        "LangGraph (HITL)",
+        "PostgreSQL + pgvector + RLS",
         "Redis",
-        "Langfuse",
+        "Next.js 16 (TypeScript)",
+        "ONNX Runtime (INT8 XLM-R)",
+        "Hugging Face Spaces",
         "Docker",
+        "Langfuse",
+        "Pytest",
+        "Alembic",
+        "Cloudflare Turnstile",
         "GitHub Actions"
       ],
       "decisions": [
-        "Financial numbers are computed in Python, not by the LLM.",
-        "No silent mock in real mode: if every LLM provider fails, the run fails visibly.",
-        "Alembic migrations are the single source of truth for the schema.",
-        "Tenant isolation is enforced in the database (FORCE RLS with a non-superuser role), not only in application code.",
-        "Human approval gates with stale-marking keep downstream outputs consistent with upstream changes."
+        "Per-paragraph web_snippet isolation instead of cross-paragraph 256/128 sliding windows — eliminated 68%–80% benign long-page false positives across DE/AR/mixed down to 0% (0/50).",
+        "Deterministic Python finance engine computes Year-1 costs, revenue, and break-even math rather than trusting LLM arithmetic.",
+        "Database-enforced tenant isolation (PostgreSQL RLS with NOSUPERUSER / NOBYPASSRLS app_user) + Separation of Duties + live-verifiable SHA-256 audit chain.",
+        "Fail-closed remote guardrail & Turnstile startup guard: on timeout/5xx the guardrail blocks rather than silently passing, and live runs cannot start without a Turnstile secret.",
+        "DSGVO privacy-by-design: 7-day guest expiry purged every 6 hours, and guardrail_events store only HMAC-SHA256 hashes — never raw user text.",
+        "No silent mock in real mode and transparent UI badges: search-snippet URLs are tagged unverified, and every guardrail decision is exposed in the Under the Hood panel."
       ],
       "limitations": [
-        "Budget-vs-cost conflict detection is not yet in code.",
-        "The Critic is weaker on smaller fallback models.",
-        "Competitor classification can be wrong.",
-        "Cross-lingual retrieval similarity is lower than same-language."
+        "The deployed guardrail is a binary SAFE/UNSAFE prompt-injection classifier: strong on classic override attacks, but under-calibrated for task-aligned instructions (which bypass tau = 0.97196 in most non-Arabic languages and succeed against both gpt-oss-20b and qwen3.8-27b).",
+        "Prompt-injection classifiers are blind to false factual claims (out of scope); mitigated in the UI by tagging search-snippet URLs as unverified and exposing every checkpoint, score, tau, and model in Under the Hood.",
+        "Critic quality is weaker on smaller fallback models, and cross-lingual retrieval similarity is lower than same-language retrieval.",
+        "Research paper is currently in preparation (not yet published)."
       ],
-      "featured": true,
-      "codeOnRequest": true,
-      "tagline": "LangGraph multi-agent system with human approval gates"
+      "outcomes": [
+        "Reduced long-page benign false-positive rate from 68%–80% to 0% (0/50) across EN, DE, AR, and mixed text via per-paragraph isolation — verified live against the Hugging Face Space via pytest.",
+        "Outperformed ProtectAI DeBERTa-v3 and Llama-Prompt-Guard-2 on 400 multilingual snippets for Classic Override (0.944 ROC-AUC / 89.1% recall @ FPR ≤ 5%) and Arabic benign FPR (2.0% vs 54.0% for DeBERTa-v3).",
+        "Full open-source release across two GitHub repos (idea-to-venture-agents & eu-guardrail-slm) plus quantized ONNX INT8 model weights on Hugging Face."
+      ],
+      "featured": true
     },
     {
       "id": 11,

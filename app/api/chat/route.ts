@@ -33,6 +33,7 @@ function buildContext(content: any, posts: any[]): string {
         `/projects/${p.id}`,
         p.liveDemoUrl ? `live: ${p.liveDemoUrl}` : "",
         p.githubUrl ? `github: ${p.githubUrl}` : p.codeOnRequest ? "code on request" : "",
+        ...(p.extraLinks ?? []).map((l: any) => `${l.label}: ${l.url}`),
       ]
         .filter(Boolean)
         .join(" · ");
