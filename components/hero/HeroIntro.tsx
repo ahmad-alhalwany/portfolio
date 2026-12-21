@@ -111,7 +111,7 @@ export function HeroIntro({ hero, projectCount, className }: Props) {
       </div>
 
       {/* Primary headline */}
-      <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-page-fg sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+      <h1 className="w-full break-words font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-page-fg sm:text-5xl md:text-6xl lg:text-[4.25rem]">
         {useFlip ? (
           <>
             <span className="block">{hero.headlineLead}</span>
@@ -216,16 +216,16 @@ export function HeroIntro({ hero, projectCount, className }: Props) {
       </div>
 
       {/* Recruiter quick-scan snapshot bar */}
-      <div className="mt-12 grid w-full grid-cols-2 gap-3 text-left sm:grid-cols-4">
+      <div className="mt-10 grid w-full grid-cols-1 gap-3 text-left min-[420px]:grid-cols-2 sm:mt-12 sm:grid-cols-4">
         {snapshotItems.map((item) => {
           const Icon = item.icon;
           const cardContent = (
-            <div className="surface-panel group flex h-full flex-col justify-between rounded-2xl p-4 transition duration-200 hover:border-purple/40">
+            <div className="surface-panel group flex h-full min-w-0 flex-col justify-between rounded-2xl p-3.5 transition duration-200 hover:border-purple/40 sm:p-4">
               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-page-muted">
                 <Icon className="h-3.5 w-3.5 shrink-0 text-purple" />
-                <span>{item.label}</span>
+                <span className="truncate">{item.label}</span>
               </div>
-              <p className="mt-2 font-display text-sm font-semibold leading-snug text-page-fg">
+              <p className="mt-2 break-words font-display text-sm font-semibold leading-snug text-page-fg">
                 {item.value}
               </p>
             </div>

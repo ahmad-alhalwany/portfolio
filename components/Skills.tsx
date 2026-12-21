@@ -17,11 +17,11 @@ const Skills = ({ skillsSection }: { skillsSection: SkillsSection }) => {
         </p>
       ) : null}
 
-      <div className="mx-auto mt-10 grid max-w-5xl gap-4 px-4 sm:grid-cols-2">
+      <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 px-0 sm:grid-cols-2 sm:px-4">
         {categories.map((category, idx) => (
           <div
             key={category.id}
-            className="surface-panel rounded-2xl p-5 transition duration-200 hover:border-purple/40 sm:p-6"
+            className="surface-panel min-w-0 rounded-2xl p-4 transition duration-200 hover:border-purple/40 sm:p-6"
           >
             <div className="mb-4 flex items-center justify-between gap-2">
               <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-purple">

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function ProjectDemoVideo({ video }: { video: ProjectVideo }) {
   const { t } = useLocale();
   return (
-    <figure className="w-full">
+    <figure className="min-w-0 w-full">
       <video
         className="aspect-video w-full rounded-2xl border border-page bg-black dark:border-slate-800"
         src={video.src}
@@ -28,7 +28,7 @@ export function ProjectDemoVideo({ video }: { video: ProjectVideo }) {
           {t("projects.watchDemo")}
         </a>
       </video>
-      <figcaption className="section-body mt-3 text-sm leading-relaxed">
+      <figcaption className="section-body mt-3 break-words text-sm leading-relaxed">
         <span className="font-semibold text-purple">{t("projects.videoSummary")}: </span>
         {video.summary}
       </figcaption>
@@ -37,7 +37,7 @@ export function ProjectDemoVideo({ video }: { video: ProjectVideo }) {
 }
 
 const linkBase =
-  "btn-press focus-ring inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition";
+  "btn-press focus-ring inline-flex max-w-full items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:px-5 sm:py-3 sm:text-sm";
 
 /** Source / live links; `codeOnRequest` covers private repos (set `githubUrl` and drop the flag to publish). */
 export function ProjectLinks({ project }: { project: Project }) {
@@ -96,13 +96,13 @@ function WriteupBlock({ label, items }: { label: UiKey; items?: string[] }) {
   const { t } = useLocale();
   if (!items?.length) return null;
   return (
-    <div className="inner-panel p-5">
+    <div className="inner-panel min-w-0 overflow-hidden p-4 sm:p-5">
       <h4 className="text-xs font-bold uppercase tracking-widest text-purple">{t(label)}</h4>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-3 space-y-2.5">
         {items.map((item, i) => (
-          <li key={i} className="section-body flex gap-3 text-sm leading-relaxed">
+          <li key={i} className="section-body flex min-w-0 gap-3 text-sm leading-relaxed">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-purple" aria-hidden />
-            <span>{item}</span>
+            <span className="min-w-0 flex-1 break-words">{item}</span>
           </li>
         ))}
       </ul>
@@ -115,37 +115,51 @@ export function ProjectWriteup({ project }: { project: Project }) {
   const hasProblem = Boolean(project.overview || project.challenge || project.challengeDetail);
   const metrics = project.metrics ?? [];
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
       {hasProblem ? (
-        <div className="inner-panel border-amber-500/30 p-5 md:col-span-2 md:p-6">
+        <div className="inner-panel min-w-0 overflow-hidden border-amber-500/30 p-4 sm:p-5 md:col-span-2 md:p-6">
           <h4 className="text-xs font-bold uppercase tracking-widest text-amber-500">{t("projects.problem")}</h4>
           {project.challenge ? (
-            <p className="section-title mt-3 text-lg font-semibold leading-snug">{project.challenge}</p>
+            <p className="section-title mt-3 break-words text-base font-semibold leading-snug sm:text-lg">
+              {project.challenge}
+            </p>
           ) : null}
           {project.overview ? (
-            <p className="section-body mt-3 text-sm leading-relaxed md:text-base">{project.overview}</p>
+            <p className="section-body mt-3 break-words text-sm leading-relaxed md:text-base">
+              {project.overview}
+            </p>
           ) : null}
           {project.challengeDetail ? (
-            <p className="section-body mt-3 text-sm leading-relaxed md:text-base">{project.challengeDetail}</p>
+            <p className="section-body mt-3 break-words text-sm leading-relaxed md:text-base">
+              {project.challengeDetail}
+            </p>
           ) : null}
           {project.solution || project.solutionDetail ? (
             <div className="mt-5 border-t border-purple/20 pt-4">
               {project.solution ? (
-                <p className="text-base font-semibold leading-snug text-purple">{project.solution}</p>
+                <p className="break-words text-base font-semibold leading-snug text-purple">
+                  {project.solution}
+                </p>
               ) : null}
               {project.solutionDetail ? (
-                <p className="section-body mt-2 text-sm leading-relaxed md:text-base">{project.solutionDetail}</p>
+                <p className="section-body mt-2 break-words text-sm leading-relaxed md:text-base">
+                  {project.solutionDetail}
+                </p>
               ) : null}
             </div>
           ) : null}
         </div>
       ) : null}
       {metrics.length ? (
-        <ul className="grid gap-4 sm:grid-cols-3 md:col-span-2">
+        <ul className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:col-span-2">
           {metrics.map((metric) => (
-            <li key={metric.id} className="inner-panel p-5 text-center">
-              <p className="section-title text-3xl font-bold tracking-tight md:text-4xl">{metric.value}</p>
-              <p className="section-body mt-2 text-xs leading-snug md:text-sm">{metric.label}</p>
+            <li key={metric.id} className="inner-panel min-w-0 p-4 text-center sm:p-5">
+              <p className="section-title break-words text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                {metric.value}
+              </p>
+              <p className="section-body mt-1.5 break-words text-xs leading-snug md:text-sm">
+                {metric.label}
+              </p>
             </li>
           ))}
         </ul>
@@ -153,16 +167,53 @@ export function ProjectWriteup({ project }: { project: Project }) {
       <WriteupBlock label="projects.whatItDoes" items={project.whatItDoes} />
       <WriteupBlock label="projects.howItWorks" items={project.howItWorks} />
       {project.benchmark ? (
-        <div className="inner-panel p-5 md:col-span-2 md:p-6">
-          <h4 className="text-xs font-bold uppercase tracking-widest text-purple">
+        <div className="inner-panel min-w-0 overflow-hidden p-4 sm:p-5 md:col-span-2 md:p-6">
+          <h4 className="break-words text-xs font-bold uppercase tracking-widest text-purple">
             {project.benchmark.title}
           </h4>
           {project.benchmark.subtitle ? (
-            <p className="section-body mt-2 text-sm leading-relaxed">
+            <p className="section-body mt-2 break-words text-sm leading-relaxed">
               {project.benchmark.subtitle}
             </p>
           ) : null}
-          <div className="mt-4 overflow-x-auto rounded-xl border border-page dark:border-slate-800">
+
+          {/* Mobile stacked cards (zero horizontal overflow on narrow phones) */}
+          <div className="mt-4 space-y-3 sm:hidden">
+            {project.benchmark.rows.map((row, rIdx) => (
+              <div
+                key={rIdx}
+                className="rounded-xl border border-page bg-page-elevated/50 p-3.5 dark:border-slate-800 dark:bg-slate-950/70"
+              >
+                <p className="break-words text-xs font-semibold text-page-fg dark:text-white">
+                  {row[0]}
+                </p>
+                <dl className="mt-2.5 space-y-1.5 text-xs">
+                  {project.benchmark!.columns.slice(1).map((col, idx) => {
+                    const colIndex = idx + 1;
+                    const isHighlight = colIndex === project.benchmark!.highlightCol;
+                    return (
+                      <div key={col} className="flex flex-col gap-0.5 border-t border-page/60 pt-1.5 dark:border-slate-800/70">
+                        <dt className="text-[11px] text-page-muted">{col}</dt>
+                        <dd
+                          className={cn(
+                            "break-words",
+                            isHighlight
+                              ? "font-semibold text-purple"
+                              : "section-body"
+                          )}
+                        >
+                          {row[colIndex]}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet/Desktop comparison table */}
+          <div className="mt-4 hidden overflow-x-auto rounded-xl border border-page dark:border-slate-800 sm:block">
             <table className="w-full min-w-[540px] border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-page bg-page-elevated/70 dark:border-slate-800 dark:bg-slate-950/80">
@@ -205,20 +256,20 @@ export function ProjectWriteup({ project }: { project: Project }) {
             </table>
           </div>
           {project.benchmark.footnote ? (
-            <p className="section-body mt-3 text-xs leading-relaxed sm:text-sm">
+            <p className="section-body mt-3 break-words text-xs leading-relaxed sm:text-sm">
               {project.benchmark.footnote}
             </p>
           ) : null}
         </div>
       ) : null}
       {project.techTags?.length ? (
-        <div className="inner-panel p-5 md:col-span-2">
+        <div className="inner-panel min-w-0 overflow-hidden p-4 sm:p-5 md:col-span-2">
           <h4 className="text-xs font-bold uppercase tracking-widest text-purple">{t("projects.techStack")}</h4>
           <ul className="mt-3 flex flex-wrap gap-2">
             {project.techTags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-purple/30 bg-purple/10 px-3 py-1 text-xs font-medium text-purple"
+                className="max-w-full break-words rounded-full border border-purple/30 bg-purple/10 px-3 py-1 text-xs font-medium text-purple"
               >
                 {tag}
               </li>
@@ -229,7 +280,7 @@ export function ProjectWriteup({ project }: { project: Project }) {
       <WriteupBlock label="projects.decisions" items={project.decisions} />
       <WriteupBlock label="projects.limitations" items={project.limitations} />
       {project.outcomes?.length ? (
-        <div className="md:col-span-2">
+        <div className="min-w-0 md:col-span-2">
           <WriteupBlock label="projects.impact" items={project.outcomes} />
         </div>
       ) : null}
@@ -245,14 +296,14 @@ export function ProjectVideoCard({ project, index }: { project: Project; index?:
   const num = index != null ? String(index).padStart(2, "0") : null;
 
   return (
-    <article className="surface-panel group relative overflow-hidden p-5 transition duration-300 hover:border-purple/40 md:p-7">
+    <article className="surface-panel group relative overflow-hidden p-4 transition duration-300 hover:border-purple/40 sm:p-5 md:p-7">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-purple/10 opacity-0 blur-[80px] transition-opacity duration-500 group-hover:opacity-100"
       />
 
-      <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="lg:col-span-7">
+      <div className="relative z-10 grid min-w-0 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="min-w-0 lg:col-span-7">
           <div className="rounded-2xl bg-gradient-to-br from-purple/25 via-transparent to-cyan-500/20 p-[1px]">
             <div className="rounded-[15px] bg-page-card-solid p-2 dark:bg-slate-950/90">
               <ProjectDemoVideo video={project.video} />
@@ -260,7 +311,7 @@ export function ProjectVideoCard({ project, index }: { project: Project; index?:
           </div>
         </div>
 
-        <div className="flex flex-col justify-between space-y-4 lg:col-span-5">
+        <div className="flex min-w-0 flex-col justify-between space-y-4 lg:col-span-5">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               {num ? (

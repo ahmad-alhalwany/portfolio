@@ -172,17 +172,17 @@ export default function HireMeSection({ contact }: { contact: ContactSection }) 
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-950 px-6 py-3 text-sm font-medium text-slate-200 transition hover:border-purple/40"
+              className="inline-flex max-w-full items-center gap-2 rounded-xl border border-slate-600 bg-slate-950 px-4 py-3 text-xs font-medium text-slate-200 transition hover:border-purple/40 sm:px-6 sm:text-sm"
             >
               {copied ? (
                 <>
-                  <FaCheck className="text-emerald-400" />
+                  <FaCheck className="shrink-0 text-emerald-400" />
                   Copied
                 </>
               ) : (
                 <>
-                  <FaCopy className="text-purple" />
-                  {contact.email}
+                  <FaCopy className="shrink-0 text-purple" />
+                  <span className="break-all">{contact.email}</span>
                 </>
               )}
             </button>
@@ -198,12 +198,12 @@ export default function HireMeSection({ contact }: { contact: ContactSection }) 
           </div>
         </motion.div>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div className="mt-16 grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="min-w-0 space-y-6"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple/30 bg-purple/10">

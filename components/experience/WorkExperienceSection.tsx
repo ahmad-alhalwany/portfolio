@@ -23,7 +23,7 @@ export function WorkExperienceSection({ items }: Props) {
         {t("work.titleLead")} <span className="text-purple">{t("work.titleAccent")}</span>
       </SectionHeading>
 
-      <div className="relative mx-auto mt-10 max-w-4xl px-4">
+      <div className="relative mx-auto mt-10 max-w-4xl px-0 sm:px-4">
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-6 left-[1.65rem] top-6 hidden w-px bg-gradient-to-b from-purple via-purple/35 to-transparent sm:block"
@@ -31,7 +31,7 @@ export function WorkExperienceSection({ items }: Props) {
 
         <ol className="space-y-4">
           {items.map((item, idx) => (
-            <li key={item.id} className="relative sm:pl-10">
+            <li key={item.id} className="relative min-w-0 sm:pl-10">
               <span
                 aria-hidden
                 className={`absolute left-0.5 top-6 hidden h-3 w-3 rounded-full border-2 sm:block ${
@@ -40,13 +40,13 @@ export function WorkExperienceSection({ items }: Props) {
                     : "border-purple/60 bg-page"
                 }`}
               />
-              <div className="surface-panel group rounded-2xl p-5 transition duration-200 hover:border-purple/40 sm:p-6">
+              <div className="surface-panel group min-w-0 overflow-hidden rounded-2xl p-4 transition duration-200 hover:border-purple/40 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <h3 className="font-display text-base font-bold tracking-tight text-page-fg md:text-lg">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                    <h3 className="break-words font-display text-base font-bold tracking-tight text-page-fg md:text-lg">
                       {getRole(item)}
                     </h3>
-                    <span className="rounded-full border border-purple/30 bg-purple/10 px-2.5 py-0.5 text-xs font-semibold text-purple">
+                    <span className="max-w-full break-words rounded-xl border border-purple/30 bg-purple/10 px-2.5 py-0.5 text-xs font-semibold text-purple">
                       {getCompany(item)}
                     </span>
                   </div>
@@ -56,7 +56,7 @@ export function WorkExperienceSection({ items }: Props) {
                     </span>
                   ) : null}
                 </div>
-                <p className="section-body mt-2.5 text-sm leading-relaxed md:text-[15px]">
+                <p className="section-body mt-2.5 break-words text-sm leading-relaxed md:text-[15px]">
                   {item.desc || item.overview}
                 </p>
               </div>

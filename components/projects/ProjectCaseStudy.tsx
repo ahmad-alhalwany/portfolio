@@ -24,9 +24,9 @@ function BulletList({ items, dotClass }: { items: string[]; dotClass: string }) 
   return (
     <ul className="mt-4 space-y-3">
       {items.map((item, i) => (
-        <li key={i} className="flex gap-3 text-sm leading-relaxed text-slate-300 md:text-base">
+        <li key={i} className="flex min-w-0 gap-3 text-sm leading-relaxed text-slate-300 md:text-base">
           <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dotClass}`} />
-          <span>{item}</span>
+          <span className="min-w-0 flex-1 break-words">{item}</span>
         </li>
       ))}
     </ul>
@@ -142,23 +142,23 @@ export function ProjectCaseStudy({ project, tech }: Props) {
             <p className="mb-5 text-sm text-slate-400">
               Tools chosen for speed, maintainability, and fit with the product constraints above.
             </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-4">
               {tech.map((item) => (
                 <div
                   key={item.icon}
-                  className="interactive-card flex items-center gap-3 bg-slate-950/90 p-4"
+                  className="interactive-card flex min-w-0 items-center gap-3 bg-slate-950/90 p-3.5 sm:p-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 sm:h-11 sm:w-11">
                     <OptimizedImage
                       src={item.icon}
                       alt={item.name}
                       width={28}
                       height={28}
                       sizes={SIZES.icon}
-                      className="h-7 w-7 object-contain"
+                      className="h-6 w-6 object-contain sm:h-7 sm:w-7"
                     />
                   </div>
-                  <span className="text-sm font-medium text-slate-200">{item.name}</span>
+                  <span className="min-w-0 break-words text-sm font-medium text-slate-200">{item.name}</span>
                 </div>
               ))}
             </div>

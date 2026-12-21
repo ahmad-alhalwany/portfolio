@@ -106,10 +106,12 @@
 
   html {
     @apply bg-[var(--page-bg)] text-[var(--page-fg)];
+    overflow-x: clip;
   }
 
   body {
     @apply min-h-screen bg-[var(--page-bg)] text-[var(--page-fg)] antialiased transition-colors duration-300;
+    overflow-x: clip;
   }
 
   button {
