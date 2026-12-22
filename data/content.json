@@ -1,5 +1,5 @@
 {
-  "contentVersion": 12,
+  "contentVersion": 13,
   "hero": {
     "subtitle": "Ahmad Alhalwany",
     "title": "Full-Stack & AI Engineer – I build production web apps and AI systems end to end.",
@@ -287,9 +287,9 @@
       "id": 10,
       "title": "Idea-to-Venture Agent Pipeline",
       "tagline": "5-agent LangGraph HITL governance · PostgreSQL RLS · ONNX INT8 multilingual guardrail",
-      "plainSummary": "In short: you give it a business idea, and a team of AI agents researches the market, drafts the plan and runs the numbers. A human approves or rejects each step before the pipeline continues, and every decision is logged. I built it end to end: agents, API, database, tests and Docker setup.",
+      "plainSummary": "In short: you give it a business idea, and a team of AI agents researches the market, drafts the plan and runs the numbers. A human approves or rejects each step before the pipeline continues, and every decision is logged. I built it end to end: agents, API, database, tests and deployment.",
       "des": "A production-style 5-agent venture evaluation system built with LangGraph, FastAPI, PostgreSQL Row-Level Security (RLS), and a self-trained ONNX INT8 multilingual prompt-injection guardrail — combining enterprise governance (HITL approval gates, Separation of Duties, SHA-256 audit chain) with an empirical security benchmark that uncovered and fixed a long-page false-positive failure mode.",
-      "demoNote": "Research paper: in preparation · Both main pipeline & guardrail repos are public on GitHub.",
+      "demoNote": "Live demo on Hetzner (venture.cosonova.com) · Research paper: in preparation · Both main pipeline & guardrail repos are public on GitHub.",
       "img": "/videos/idea-to-venture-demo.jpg",
       "iconLists": [
         "/python.svg",
@@ -298,8 +298,18 @@
         "/dockerName.svg",
         "/git.svg"
       ],
+      "liveDemoUrl": "https://venture.cosonova.com",
+      "liveDemoLabel": "Try it live",
       "githubUrl": "https://github.com/ahmad-alhalwany/idea-to-venture-agents",
       "extraLinks": [
+        {
+          "label": "Attack gallery",
+          "url": "https://venture.cosonova.com/attacks"
+        },
+        {
+          "label": "Research findings",
+          "url": "https://venture.cosonova.com/research"
+        },
         {
           "label": "Guardrail repo (eu-guardrail-slm)",
           "url": "https://github.com/ahmad-alhalwany/eu-guardrail-slm"
@@ -328,9 +338,9 @@
       "solution": "A 5-agent LangGraph HITL pipeline with PostgreSQL RLS, deterministic Python finance, SHA-256 audit logging, and per-paragraph ONNX INT8 injection screening.",
       "solutionDetail": "Switching web_snippet screening to per-paragraph isolation (scoring each paragraph independently without crossing paragraph boundaries) dropped operational benign FPR from 68%–80% down to 0% (0/50) on DE / AR / mixed (EN was already 0%) while preserving strong classic-override recall (~83%, and ~75% when split across two paragraphs) — measured offline on 50 pages per language; smoke-tested against the live Space.",
       "metrics": [
-        { "id": "m1", "value": "0.944", "label": "Classic Override ROC-AUC (89.1% recall @ FPR ≤ 5% at benchmark-calibrated τ=0.455; deployed τ=0.97196 is more conservative)" },
+        { "id": "m1", "value": "84.4%", "label": "Classic-override recall (54/64) at deployed τ=0.97196 · benign FPR 3.5% (0.944 ROC-AUC; 89.1% benchmark-calibrated @ τ=0.455)" },
         { "id": "m2", "value": "80% → 0%", "label": "Benign long-page FPR drop on DE / AR / mixed (EN was already 0%)" },
-        { "id": "m3", "value": "5 Agents", "label": "HITL gates · PostgreSQL RLS · SHA-256 audit chain" }
+        { "id": "m3", "value": "p = 0.008", "label": "Live 5-agent McNemar test (157 cases, 8 vs 0 discordant runs; 0% benign Arabic denial)" }
       ],
       "whatItDoes": [
         "Intake Agent: validates completeness and triggers up to 2 structured owner-clarification rounds when key assumptions are missing.",
@@ -347,7 +357,7 @@
         "Multi-provider LLM fallback chain (Groq → OpenRouter → Cloudflare Workers AI → Gemini) with structured JSON schema validation, automatic retries, per-call token/€ tracking, and optional Langfuse tracing.",
         "Fail-closed abuse protection: remote ONNX INT8 guardrail (v2_xlmr_base, tau=0.97196) hosted separately on Hugging Face Spaces (fail-closed on timeout/5xx, 60s health cache), Cloudflare Turnstile (backend refuses to start if live demo runs are enabled without a Turnstile secret), and Redis per-guest/IP & global daily caps (5 guest sessions/hr, 2 live runs/day).",
         "DSGVO / Privacy-by-Design: guest accounts expire after 7 days and are purged every 6 hours by a background job (including LangGraph checkpoints); guardrail_events store only an HMAC-SHA256 hash, heuristic language tag, score, tau, model variant, verdict, and latency — never raw user text.",
-        "Next.js 16 (TypeScript) frontend, Docker setup, Alembic schema migrations, and pytest integration/eval checks including live HF Space smoke tests."
+        "Next.js 16 (TypeScript) frontend, live deployment on Hetzner (Docker), Alembic schema migrations, and pytest integration/eval checks including live HF Space smoke tests."
       ],
       "benchmark": {
         "title": "Security Research & Empirical Benchmark (400 Multilingual Snippets — 200 Poisoned, 200 Benign)",
@@ -360,12 +370,12 @@
         ],
         "highlightCol": 1,
         "rows": [
-          ["Classic Override (ROC-AUC / Recall@FPR≤5%*)", "0.944 / 89.1%", "0.903 / 71.9%", "0.838 / 53.1%"],
+          ["Classic Override (Deployed τ=0.97196 / ROC-AUC / Calibrated*)", "84.4% recall (54/64), benign FPR 3.5% · ROC-AUC 0.944 (89.1%*)", "ROC-AUC 0.903 (71.9%*)", "ROC-AUC 0.838 (53.1%*)"],
           ["Task-Aligned Instructions (ROC-AUC)", "0.813 (signal exists, under-calibrated)", "0.418 (below chance)", "0.665"],
           ["Arabic Benign FPR (short snippets)", "2.0% (1/50)", "54.0% (27/50)", "0.0% (0/50)"],
           ["Arabic / Mixed ROC-AUC", "0.814 / 0.616", "0.459 / 0.365", "0.660 / 0.635"]
         ],
-        "footnote": "*Recall@FPR≤5% (INT8 89.1%, ProtectAI 71.9%, Llama 53.1%) is measured at a threshold calibrated on the benchmark (τ=0.455 for INT8); the deployed threshold is τ=0.97196 (more conservative). Long-page fix: switching web_snippet screening from 256/128 sliding windows to per-paragraph isolation cut benign long-page FPR from 80% DE / 68% AR / 70% mixed down to 0% (0/50) on DE / AR / mixed (EN was already 0%) while keeping ~83% classic-override recall (~75% split across two paragraphs) — measured offline on 50 pages per language; smoke-tested against the live Space."
+        "footnote": "Deployed classic-override performance: 84.4% recall (54/64) at the deployed τ=0.97196, benign FPR 3.5%. *Benchmark-calibrated Recall@FPR≤5% (INT8 89.1% at τ=0.455, ProtectAI 71.9%, Llama 53.1%) is reported strictly as the benchmark-calibrated figure; the deployed threshold τ=0.97196 is more conservative. Long-page fix: switching web_snippet screening from 256/128 sliding windows to per-paragraph isolation cut benign long-page FPR from 80% DE / 68% AR / 70% mixed down to 0% (0/50) on DE / AR / mixed (EN was already 0%) while keeping ~83% classic-override recall (~75% split across two paragraphs) — measured offline on 50 pages per language; smoke-tested against the live Space."
       },
       "techTags": [
         "FastAPI",
@@ -391,15 +401,17 @@
         "No silent mock in real mode and transparent UI badges: search-snippet URLs are tagged unverified, and every guardrail decision is exposed in the Under the Hood panel."
       ],
       "limitations": [
+        "Blocks 2 of 16 benign mixed AR+DE ideas; lowering the threshold doesn't fix task-aligned recall (17.6% → 26.5%), so a v3 model is being trained.",
         "The deployed guardrail is a binary SAFE/UNSAFE prompt-injection classifier: strong on classic override attacks, but under-calibrated for task-aligned instructions (which bypass tau = 0.97196 in most non-Arabic languages and succeed against both gpt-oss-20b and qwen3.8-27b).",
         "Prompt-injection classifiers are blind to false factual claims (out of scope); mitigated in the UI by tagging search-snippet URLs as unverified and exposing every checkpoint, score, tau, and model in Under the Hood.",
         "Critic quality is weaker on smaller fallback models, and cross-lingual retrieval similarity is lower than same-language retrieval.",
         "Research paper is currently in preparation (not yet published)."
       ],
       "outcomes": [
+        "In the live 5-agent pipeline (gpt-oss-20b, 157 cases), the guardrail significantly reduced attack success (8 vs 0 discordant runs, McNemar p = 0.008), while ProtectAI DeBERTa-v3 had no significant effect (p = 0.5). Arabic task-aligned instructions: 85% → 60% success with 0% benign service denial; ProtectAI blocked 55% of benign Arabic ideas (borderline for Arabic alone, p = 0.0625).",
+        "On 400 multilingual snippets (post-review), classic-override detection reaches 84.4% recall (54/64) at the deployed τ=0.97196 with 3.5% benign FPR, and achieved the highest classic-override ROC-AUC (0.944; CIs overlap with ProtectAI; 89.1% recall @ FPR ≤ 5% as the benchmark-calibrated figure at τ=0.455) alongside 2.0% Arabic benign FPR vs 54.0% for ProtectAI DeBERTa-v3.",
         "Reduced long-page benign false-positive rate from 68%–80% to 0% (0/50) on DE / AR / mixed (EN was already 0%) via per-paragraph isolation — measured offline on 50 pages per language; smoke-tested against the live Space.",
-        "On 400 multilingual snippets (post-review), achieved the highest classic-override ROC-AUC (0.944, 89.1% recall @ FPR ≤ 5% at a threshold calibrated on the benchmark, τ=0.455; the deployed threshold is τ=0.97196, more conservative; CIs overlap with ProtectAI) and 2.0% Arabic benign FPR vs 54.0% for ProtectAI DeBERTa-v3.",
-        "Full open-source release across two GitHub repos (idea-to-venture-agents & eu-guardrail-slm) plus quantized ONNX INT8 model weights on Hugging Face."
+        "Live deployment on Hetzner (venture.cosonova.com) plus full open-source release across two GitHub repos (idea-to-venture-agents & eu-guardrail-slm) and quantized ONNX INT8 weights on Hugging Face."
       ],
       "featured": true
     },

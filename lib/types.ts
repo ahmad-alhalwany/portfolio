@@ -100,6 +100,8 @@ export type Project = {
   /** Text-only listing — no screenshots, compact case study layout */
   compact?: boolean;
   liveDemoUrl?: string;
+  /** Optional custom label for the primary live button (e.g. "Try it live") */
+  liveDemoLabel?: string;
   githubUrl?: string;
   /** Repo is private: render "Code available on request" instead of a source link */
   codeOnRequest?: boolean;

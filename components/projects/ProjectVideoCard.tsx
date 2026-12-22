@@ -46,6 +46,20 @@ export function ProjectLinks({ project }: { project: Project }) {
   const live = project.liveDemoUrl?.trim();
   return (
     <div className="flex flex-wrap gap-3">
+      {live ? (
+        <a
+          href={live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            linkBase,
+            "bg-gradient-to-r from-purple to-violet-600 text-white shadow-lg shadow-purple/20 hover:opacity-95"
+          )}
+        >
+          <FaExternalLinkAlt className="h-3.5 w-3.5" />
+          {project.liveDemoLabel || t("projects.liveSite")}
+        </a>
+      ) : null}
       {github ? (
         <a
           href={github}
@@ -61,20 +75,6 @@ export function ProjectLinks({ project }: { project: Project }) {
           <FaLock className="h-3.5 w-3.5 text-purple" />
           {t("projects.codeOnRequest")}
         </Link>
-      ) : null}
-      {live ? (
-        <a
-          href={live}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            linkBase,
-            "bg-gradient-to-r from-purple to-violet-600 text-white shadow-lg shadow-purple/20 hover:opacity-95"
-          )}
-        >
-          <FaExternalLinkAlt className="h-3.5 w-3.5" />
-          {t("projects.liveSite")}
-        </a>
       ) : null}
       {project.extraLinks?.map((item) => (
         <a

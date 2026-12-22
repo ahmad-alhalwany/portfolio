@@ -35,9 +35,11 @@ function projectNeighbors(projects: Project[], currentId: number) {
   return { prev, next, index: index + 1, total: projects.length };
 }
 
-export function ProjectDetailView({ project, projects }: Props) {
+export function ProjectDetailView({ project: initialProject, projects: initialProjects }: Props) {
   const router = useRouter();
-  const { t } = useLocale();
+  const { t, content } = useLocale();
+  const projects = content?.projects?.length ? content.projects : initialProjects;
+  const project = projects.find((p) => p.id === initialProject.id) ?? initialProject;
   const isCompact = Boolean(project.compact);
   const tech = getProjectTechStack(project.iconLists);
   const galleryImages = isCompact
